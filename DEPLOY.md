@@ -1,0 +1,29 @@
+# Charades scoreboard: deploy and test
+
+## Deploy (your laptop, ~5 min)
+1. Install Node.js if `node -v` fails: https://nodejs.org (LTS)
+2. Run:
+   ```
+   git clone -b ccr-7a9d075d-2e925z https://github.com/SanskarGosavi2003/agent-poc-project.git
+   cd agent-poc-project
+   npm i -g firebase-tools
+   firebase login                       # browser opens, sign in with gosavisanskar@gmail.com
+   firebase deploy --only hosting,database
+   ```
+3. It should print `Hosting URL: https://anniversary-d8030.web.app`.
+
+## Test (phone A = you logged in, phone B = not logged in)
+1. B shows "● Live", no controls.
+2. A: Moderator login → controls + "Editing as ...".
+3. A: Santosh's turn → Santosh card glows on both.
+4. A: Start → clocks match on both, bulbs chase. Stop/Start resumes.
+5. Guessed at ~0:30 = +10, ~1:30 = +7, ~2:30 = +5, after 3:00 = 0. Timer resets after each.
+6. Swap −1 → -1, timer keeps running.
+7. Undo last → entry gone on both.
+8. +10 until 50 → winner banner on both, score buttons grey out.
+9. New game → 0–0 on both. Do this last so the real game starts clean.
+
+## If something fails
+- Login popup error "unauthorized domain": Firebase console → Authentication → Settings → Authorized domains → add `anniversary-d8030.web.app`.
+- "Not saved: permission denied": you're signed in with a different Google account; Sign out and log in with the editor Gmail.
+- Deploy error about Realtime Database: open Firebase console → Realtime Database once to confirm it exists, then rerun deploy.
