@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dumb Charades: Santosh vs Savita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&family=Playball&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f3c77a;--gold2:#c8913f;--wine:#2a0a10;--wine2:#3b0f18;--cream:#f6e7c8;--muted:#cfae86}
+*{box-sizing:border-box}
+html{background:#1a0509}
+body{margin:0;min-height:100vh;color:var(--cream);text-align:center;font-family:"Oswald",system-ui,sans-serif;
+  background:radial-gradient(ellipse 70% 45% at 50% 0,rgba(255,220,160,.18),transparent 70%),
+             linear-gradient(#2a0a10,#3a0c16 60%,#4a0f1b);background-attachment:fixed}
+/* curtains */
+body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:clamp(14px,7vw,90px);z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#5e0a17 0 8px,#9b1a2c 8px 16px,#7a1020 16px 22px);
+  box-shadow:inset -10px 0 20px rgba(0,0,0,.55)}
+body::before{left:0}
+body::after{right:0;transform:scaleX(-1)}
+.valance{position:fixed;top:0;left:0;right:0;height:22px;z-index:2;pointer-events:none;
+  background:linear-gradient(#e9c07a,#a9762e);
+  -webkit-mask:radial-gradient(circle 11px at 11px 11px,#000 98%,transparent) 0 0/22px 22px repeat-x,linear-gradient(#000,#000) 0 0/100% 11px no-repeat;
+          mask:radial-gradient(circle 11px at 11px 11px,#000 98%,transparent) 0 0/22px 22px repeat-x,linear-gradient(#000,#000) 0 0/100% 11px no-repeat}
+main{position:relative;z-index:1;max-width:520px;margin:auto;padding:40px calc(clamp(14px,7vw,90px) + 8px) 28px}
+@media(min-width:700px){main{padding-left:16px;padding-right:16px}}
+.pill{display:inline-block;padding:8px 22px;border-radius:40px;letter-spacing:.35em;font-weight:700;font-size:.95rem;color:var(--cream);
+  background:#3a0c16;border:3px dotted var(--gold);box-shadow:0 0 18px rgba(243,199,122,.35)}
+.presents{margin:14px 0 2px;letter-spacing:.35em;font-size:.72rem;color:var(--muted);font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1{margin:0;font-family:"Playball","Brush Script MT",cursive;font-weight:400;font-size:clamp(2.6rem,12vw,3.6rem);line-height:1.1;
+  background:linear-gradient(180deg,#fff1c9 0%,#f3c77a 45%,#b07a2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.tag{margin:4px 0 18px;letter-spacing:.3em;font-size:.75rem;color:var(--gold)}
+.teams{display:flex;gap:10px}
+.team{flex:1;padding:12px 8px 10px;border-radius:10px;background:linear-gradient(#4a1220,#2d0a12);
+  border:3px solid var(--gold2);box-shadow:0 0 0 2px #2a0a10,0 0 0 4px rgba(243,199,122,.35),0 6px 20px rgba(0,0,0,.5);transition:.25s}
+.team .nm{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:600;color:var(--cream)}
+.team .lbl{font-size:.62rem;letter-spacing:.3em;color:var(--muted)}
+.team.sel{border-color:#ffe3a6;box-shadow:0 0 0 2px #2a0a10,0 0 0 4px var(--gold),0 0 28px rgba(255,214,140,.65)}
+.team.sel .lbl::after{content:" · ON STAGE";color:var(--gold)}
+.score{font-size:4rem;font-weight:700;line-height:1;margin-top:4px;
+  background:linear-gradient(#fff1c9,#e0a84e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#winner{font-family:"Playball",cursive;font-size:1.9rem;color:var(--gold);min-height:0;margin:14px 0 0;text-shadow:0 0 18px rgba(243,199,122,.6)}
+#winner:empty{margin:0}
+.box{margin:16px 0;padding:14px;border:3px dotted var(--gold);border-radius:12px;background:rgba(42,10,16,.75)}
+#clock{font-size:3.6rem;font-weight:600;letter-spacing:.05em;font-variant-numeric:tabular-nums;color:var(--cream);line-height:1}
+#worth{color:var(--muted);letter-spacing:.12em;font-size:.85rem;min-height:1.2em;margin-top:6px;text-transform:uppercase}
+.bulbs{height:12px;margin:14px -4px 0;background:radial-gradient(circle 5px,#ffe9b8 0,#f3c77a 55%,rgba(243,199,122,.25) 70%,transparent 75%) 0 0/24px 12px repeat-x;
+  filter:drop-shadow(0 0 4px rgba(255,214,140,.8))}
+.running .bulbs{animation:chase .8s steps(2) infinite}
+@keyframes chase{to{background-position:12px 0}}
+#mod p{margin:6px 0}
+button{font:inherit;letter-spacing:.08em;border-radius:8px;border:0;padding:11px 13px;margin:3px;cursor:pointer;text-transform:uppercase;font-size:.85rem}
+button{background:linear-gradient(#f7d58f,#c8913f);color:#2a0a10;font-weight:700;box-shadow:0 2px 0 #7a5420}
+button.alt{background:#4a1220;color:var(--cream);border:1px solid rgba(243,199,122,.45);box-shadow:none}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.35;cursor:default}
+#guess{font-size:1rem;padding:13px 20px}
+h3{margin:22px 0 6px;letter-spacing:.35em;font-size:.8rem;color:var(--gold);font-weight:600}
+ol{list-style:none;padding:0;margin:0;text-align:left;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.1rem}
+li{padding:8px 4px;border-bottom:1px dotted rgba(243,199,122,.35)}
+#status,#who{color:var(--muted);min-height:1.2em;letter-spacing:.1em;font-size:.8rem}
+footer{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.65rem;letter-spacing:.18em;color:var(--muted);text-align:left}
+.ua{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:0}
+[hidden]{display:none!important}
+</style></head><body><div class="valance"></div><main>
+<span class="pill">NOW SHOWING</span>
+<p class="presents">SANSKAR GOSAVI PRESENTS</p>
+<h1>Dumb Charades</h1>
+<p class="tag">FIRST TO 50 WINS</p>
+<div class="teams">
+<div class="team" id="c-santosh"><div class="lbl">TEAM</div><div class="nm">Santosh</div><div class="score" id="s-santosh">0</div></div>
+<div class="team" id="c-savita"><div class="lbl">TEAM</div><div class="nm">Savita</div><div class="score" id="s-savita">0</div></div>
+</div>
+<p id="winner"></p>
+<div class="box" id="stage"><div id="clock">3:00</div><div id="worth"></div><div class="bulbs"></div></div>
+<section id="mod" hidden>
+<p><button class="alt" data-team="santosh">Santosh's turn</button><button class="alt" data-team="savita">Savita's turn</button></p>
+<p><button id="start">Start</button><button id="stop" class="alt">Stop</button><button id="reset" class="alt">Reset timer</button></p>
+<p><button id="guess" class="score-btn">Guessed! (points from timer)</button></p>
+<p><button class="alt score-btn" data-pts="10">+10</button><button class="alt score-btn" data-pts="7">+7</button><button class="alt score-btn" data-pts="5">+5</button><button class="alt score-btn" data-pts="0">0</button><button class="alt score-btn" data-pts="-1">Swap −1</button></p>
+<p><button id="undo" class="alt">Undo last</button><button id="new" class="alt">New game</button></p>
+</section>
+<h3>POINTS LOG</h3><ol id="log"></ol>
+<p id="status"></p><p id="who"></p>
+<p><button id="login" class="alt" hidden>Moderator login with Google</button><button id="logout" class="alt" hidden>Sign out</button></p>
+<footer><span class="ua">U/A</span><span>CERTIFIED FOR<br>UNLIMITED AFFECTION</span></footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBNryoUEv7E-fatkBancLcCs2pp0x67W38",
+  authDomain: "anniversary-d8030.firebaseapp.com",
+  databaseURL: "https://anniversary-d8030-default-rtdb.firebaseio.com",
+  projectId: "anniversary-d8030",
+  appId: "1:577197138461:web:498d0c5f6fe6a5e0959cf4"
+};
+const EDITOR="gosavisanskar@gmail.com", TARGET=50, ROUND=180000;
+
+const $=id=>document.getElementById(id);
+const fresh=()=>({log:{},timer:{base:0,start:0},turn:null});
+let game=fresh(), offset=0, winner=null;
+const now=()=>Date.now()+offset;
+const elapsed=()=>game.timer.base+(game.timer.start?now()-game.timer.start:0);
+const entries=()=>Object.entries(game.log||{}).sort((a,b)=>a[0]<b[0]?-1:1);
+const worth=ms=>ms<60000?10:ms<120000?7:ms<=ROUND?5:0;
+const names={santosh:"Santosh",savita:"Savita"};
+
+firebase.initializeApp(firebaseConfig);
+const db=firebase.database(), ref=db.ref("game"), auth=firebase.auth();
+
+function render(){
+  const sc={santosh:0,savita:0}; winner=null; $("log").textContent="";
+  for(const [,e] of entries()){
+    sc[e.team]+=e.pts; if(!winner&&sc[e.team]>=TARGET)winner=e.team;
+    const li=document.createElement("li");
+    li.textContent=`Team ${names[e.team]}: ${e.pts>0?"+":""}${e.pts}${e.pts===-1?" (swap)":""} → ${sc[e.team]}`;
+    $("log").prepend(li);
+  }
+  for(const t in sc){$("s-"+t).textContent=sc[t];$("c-"+t).classList.toggle("sel",game.turn===t)}
+  $("winner").textContent=winner?`🏆 Team ${names[winner]} wins!`:"";
+  document.querySelectorAll(".score-btn").forEach(b=>b.disabled=!!winner);
+}
+function tick(){
+  $("stage").classList.toggle("running",!!game.timer.start&&!winner);
+  const ms=elapsed(), left=Math.max(0,Math.ceil((ROUND-ms)/1000));
+  $("clock").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;
+  $("worth").textContent=winner?"":ms>ROUND?"Time up! No points":`A guess now = ${worth(ms)} points`;
+}
+setInterval(tick,200);
+
+const save=()=>{ref.set(game).catch(e=>alert("Not saved: "+e.message));render()};
+function add(pts){
+  if(winner)return alert("Game over. Undo or start a new game.");
+  if(!game.turn)return alert("Pick whose turn it is first");
+  game.log=game.log||{};
+  game.log[ref.child("log").push().key]={team:game.turn,pts}; // push keys sort chronologically by server time
+  if(pts!==-1)game.timer={base:0,start:0};
+  save();
+}
+document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{game.turn=b.dataset.team;save()});
+document.querySelectorAll("[data-pts]").forEach(b=>b.onclick=()=>add(+b.dataset.pts));
+$("start").onclick=()=>{if(!game.timer.start){game.timer={base:game.timer.base,start:now()};save()}};
+$("stop").onclick=()=>{game.timer={base:elapsed(),start:0};save()};
+$("reset").onclick=()=>{game.timer={base:0,start:0};save()};
+$("guess").onclick=()=>{if(elapsed()===0)return alert("Start the timer first");add(worth(elapsed()))};
+$("undo").onclick=()=>{const l=entries().pop();if(l){delete game.log[l[0]];save()}};
+$("new").onclick=()=>{if(confirm("Erase all points?")){game=fresh();save()}};
+
+db.ref(".info/serverTimeOffset").on("value",s=>offset=s.val()||0);
+db.ref(".info/connected").on("value",s=>$("status").textContent=s.val()?"● Live":"Reconnecting…");
+ref.on("value",s=>{const v=s.val()||{};game={log:v.log||{},timer:v.timer||{base:0,start:0},turn:v.turn||null};render()},
+  e=>$("status").textContent="Can't load scores: "+e.message);
+auth.onAuthStateChanged(u=>{
+  const me=!!u&&u.email===EDITOR;
+  $("mod").hidden=!me; $("login").hidden=!!u; $("logout").hidden=!u;
+  $("who").textContent=u?(me?`Editing as ${u.email}`:`${u.email} can view but not edit`):"";
+});
+$("login").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(x=>alert(x.message));
+$("logout").onclick=()=>auth.signOut();
+render();tick();
+</script></body></html>
