@@ -18,7 +18,7 @@
 3. A: Start before picking a team → "Pick which team starts first". Tap Santosh starts → Santosh card glows on both. Team buttons disappear once the timer starts.
 4. A: Start → clocks match on both, bulbs chase. Stop/Start resumes.
 5. Guessed at ~0:30 = +10, ~1:30 = +7, ~2:30 = +5, after 3:00 = 0. Timer resets and the turn passes to the other team after each.
-6. Swap −1 → -1, timer keeps running.
+6. Spin for a movie on A → wheel spins, lands on a movie, shows title + stars. B never sees it. Swap −1 → -1, timer keeps running, wheel reopens for a new movie.
 7. Undo last → entry gone on both, turn goes back to that team.
 8. Winner = fewest turns to 50. If the first team hits 50, the other gets one last turn ("... gets one last turn to match it"). If both reach it in the same number of turns, the target rises by 10. Once decided: winner banner on both, score buttons grey out.
 9. New game → 0–0 on both. Do this last so the real game starts clean.

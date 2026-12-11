@@ -65,6 +65,18 @@ li{padding:8px 4px;border-bottom:1px dotted rgba(243,199,122,.35)}
 #status,#who{color:var(--muted);min-height:1.2em;letter-spacing:.1em;font-size:.8rem}
 footer{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.65rem;letter-spacing:.18em;color:var(--muted);text-align:left}
 .ua{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:0}
+#wheelbox{position:fixed;inset:0;z-index:10;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#4a0f1b,#1a0509 75%)}
+.wb{max-width:440px;margin:auto;padding:28px 16px}
+.wheelwrap{position:relative;width:min(84vw,360px);margin:26px auto 0}
+.wheelwrap canvas{width:100%;display:block;filter:drop-shadow(0 0 22px rgba(243,199,122,.35))}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;z-index:1;
+  border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #fff1c9;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+#ticker{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;font-weight:600;min-height:2.2em;margin:14px 0 4px;color:var(--cream)}
+#pick{margin:6px 0 10px;padding:16px;border:3px dotted var(--gold);border-radius:12px;background:rgba(42,10,16,.85);box-shadow:0 0 30px rgba(243,199,122,.3)}
+#pick .pt{font-size:2rem;font-weight:700;line-height:1.15;background:linear-gradient(#fff1c9,#e0a84e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pick .pm{margin-top:8px;color:var(--muted);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.05rem}
+#spin{font-size:1.1rem;padding:14px 34px}
+.small{font-size:.7rem;padding:8px 10px}
 [hidden]{display:none!important}
 </style></head><body><div class="valance"></div><main>
 <span class="pill">NOW SHOWING</span>
@@ -79,6 +91,7 @@ footer{margin-top:18px;display:flex;align-items:center;justify-content:center;ga
 <div class="box" id="stage"><div id="clock">3:00</div><div id="worth"></div><div class="bulbs"></div></div>
 <section id="mod" hidden>
 <p><button class="alt" data-team="santosh">Santosh starts</button><button class="alt" data-team="savita">Savita starts</button></p>
+<p><button id="openwheel">🎬 Spin for a movie</button></p>
 <p><button id="start">Start</button><button id="stop" class="alt">Stop</button><button id="reset" class="alt">Reset timer</button></p>
 <p><button id="guess" class="score-btn">Guessed! (points from timer)</button></p>
 <p><button class="alt score-btn" data-pts="10">+10</button><button class="alt score-btn" data-pts="7">+7</button><button class="alt score-btn" data-pts="5">+5</button><button class="alt score-btn" data-pts="0">0</button><button class="alt score-btn" data-pts="-1">Swap −1</button></p>
@@ -89,6 +102,15 @@ footer{margin-top:18px;display:flex;align-items:center;justify-content:center;ga
 <p><button id="login" class="alt" hidden>Moderator login with Google</button><button id="logout" class="alt" hidden>Sign out</button></p>
 <footer><span class="ua">U/A</span><span>CERTIFIED FOR<br>UNLIMITED AFFECTION</span></footer>
 </main>
+<div id="wheelbox" hidden><div class="wb">
+<span class="pill">PICK YOUR PICTURE</span>
+<div class="wheelwrap"><div class="pointer"></div><canvas id="wheel" width="720" height="720"></canvas></div>
+<div id="ticker">Tap Spin, then keep the name secret!</div>
+<div id="pick" hidden><div class="pt" id="pt"></div><div class="pm" id="pm"></div></div>
+<p><button id="spin">Spin</button><button id="wclose" class="alt">Done</button></p>
+<p class="lbl" id="left"></p>
+<p><button id="wreset" class="alt small">Put all movies back</button></p>
+</div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -159,7 +181,7 @@ function add(pts){
   save();
 }
 document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{game.turn=b.dataset.team;save()});
-document.querySelectorAll("[data-pts]").forEach(b=>b.onclick=()=>add(+b.dataset.pts));
+document.querySelectorAll("[data-pts]").forEach(b=>b.onclick=()=>{const p=+b.dataset.pts,n=entries().length;add(p);if(p===-1&&entries().length>n)openWheel()});
 $("start").onclick=()=>{if(winner)return;if(!game.turn)return alert("Pick which team starts first");if(!game.timer.start){game.timer={base:game.timer.base,start:now()};save()}};
 $("stop").onclick=()=>{game.timer={base:elapsed(),start:0};save()};
 $("reset").onclick=()=>{game.timer={base:0,start:0};save()};
@@ -178,5 +200,48 @@ auth.onAuthStateChanged(u=>{
 });
 $("login").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(x=>alert(x.message));
 $("logout").onclick=()=>auth.signOut();
+// ---- Movie wheel: moderator's device only. Picks are never written to Firebase,
+// so viewers on the public scoreboard can't see the movie.
+const MOVIES=[["Aashiqui", 1990, "Rahul Roy, Anu Aggarwal"], ["Dil", 1990, "Aamir Khan, Madhuri Dixit"], ["Saajan", 1991, "Sanjay Dutt, Salman Khan, Madhuri Dixit"], ["Dil Hai Ke Manta Nahin", 1991, "Aamir Khan, Pooja Bhatt"], ["Lamhe", 1991, "Anil Kapoor, Sridevi"], ["Henna", 1991, "Rishi Kapoor, Zeba Bakhtiar"], ["Deewana", 1992, "Rishi Kapoor, Shah Rukh Khan, Divya Bharti"], ["Jo Jeeta Wohi Sikandar", 1992, "Aamir Khan, Ayesha Jhulka"], ["Darr", 1993, "Shah Rukh Khan, Sunny Deol, Juhi Chawla"], ["Hum Hain Rahi Pyar Ke", 1993, "Aamir Khan, Juhi Chawla"], ["Hum Aapke Hain Koun..!", 1994, "Salman Khan, Madhuri Dixit"], ["1942: A Love Story", 1994, "Anil Kapoor, Manisha Koirala"], ["Kabhi Haan Kabhi Naa", 1994, "Shah Rukh Khan, Suchitra Krishnamoorthi"], ["Dilwale Dulhania Le Jayenge", 1995, "Shah Rukh Khan, Kajol"], ["Rangeela", 1995, "Aamir Khan, Jackie Shroff, Urmila Matondkar"], ["Raja Hindustani", 1996, "Aamir Khan, Karisma Kapoor"], ["Khamoshi", 1996, "Salman Khan, Manisha Koirala"], ["Dil To Pagal Hai", 1997, "Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor"], ["Pardes", 1997, "Shah Rukh Khan, Mahima Chaudhry"], ["Ishq", 1997, "Aamir Khan, Ajay Devgn, Juhi Chawla, Kajol"], ["Yes Boss", 1997, "Shah Rukh Khan, Juhi Chawla"], ["Kuch Kuch Hota Hai", 1998, "Shah Rukh Khan, Kajol, Rani Mukerji"], ["Dil Se", 1998, "Shah Rukh Khan, Manisha Koirala"], ["Pyaar To Hona Hi Tha", 1998, "Ajay Devgn, Kajol"], ["Jab Pyaar Kisise Hota Hai", 1998, "Salman Khan, Twinkle Khanna"], ["Pyaar Kiya To Darna Kya", 1998, "Salman Khan, Kajol"], ["Hum Dil De Chuke Sanam", 1999, "Salman Khan, Ajay Devgn, Aishwarya Rai"], ["Taal", 1999, "Akshaye Khanna, Anil Kapoor, Aishwarya Rai"], ["Hum Aapke Dil Mein Rehte Hain", 1999, "Anil Kapoor, Kajol"], ["Kaho Naa... Pyaar Hai", 2000, "Hrithik Roshan, Ameesha Patel"], ["Mohabbatein", 2000, "Shah Rukh Khan, Aishwarya Rai"], ["Dhadkan", 2000, "Akshay Kumar, Suniel Shetty, Shilpa Shetty"], ["Har Dil Jo Pyar Karega", 2000, "Salman Khan, Rani Mukerji, Preity Zinta"], ["Rehnaa Hai Terre Dil Mein", 2001, "R. Madhavan, Dia Mirza"], ["Dil Chahta Hai", 2001, "Aamir Khan, Preity Zinta"], ["Kabhi Khushi Kabhie Gham", 2001, "Shah Rukh Khan, Hrithik Roshan, Kajol, Kareena Kapoor"], ["Mujhe Kucch Kehna Hai", 2001, "Tusshar Kapoor, Kareena Kapoor"], ["Devdas", 2002, "Shah Rukh Khan, Aishwarya Rai, Madhuri Dixit"], ["Saathiya", 2002, "Vivek Oberoi, Rani Mukerji"], ["Humraaz", 2002, "Bobby Deol, Akshaye Khanna, Ameesha Patel"], ["Mujhse Dosti Karoge!", 2002, "Hrithik Roshan, Kareena Kapoor, Rani Mukerji"], ["Kal Ho Naa Ho", 2003, "Shah Rukh Khan, Saif Ali Khan, Preity Zinta"], ["Tere Naam", 2003, "Salman Khan, Bhumika Chawla"], ["Chalte Chalte", 2003, "Shah Rukh Khan, Rani Mukerji"], ["Ishq Vishk", 2003, "Shahid Kapoor, Amrita Rao"], ["Main Prem Ki Diwani Hoon", 2003, "Hrithik Roshan, Abhishek Bachchan, Kareena Kapoor"], ["Veer-Zaara", 2004, "Shah Rukh Khan, Preity Zinta"], ["Hum Tum", 2004, "Saif Ali Khan, Rani Mukerji"], ["Salaam Namaste", 2005, "Saif Ali Khan, Preity Zinta"], ["Parineeta", 2005, "Saif Ali Khan, Vidya Balan"], ["Roja", 1992, "Arvind Swamy, Madhoo"], ["Raju Ban Gaya Gentleman", 1992, "Shah Rukh Khan, Juhi Chawla"], ["Dil Tera Aashiq", 1993, "Salman Khan, Madhuri Dixit"], ["Baazigar", 1993, "Shah Rukh Khan, Kajol, Shilpa Shetty"], ["Aaina", 1993, "Jackie Shroff, Juhi Chawla, Amrita Singh"], ["Andaz Apna Apna", 1994, "Aamir Khan, Salman Khan, Raveena Tandon, Karisma Kapoor"], ["Yeh Dillagi", 1994, "Akshay Kumar, Saif Ali Khan, Kajol"], ["Akele Hum Akele Tum", 1995, "Aamir Khan, Manisha Koirala"], ["Barsaat", 1995, "Bobby Deol, Twinkle Khanna"], ["Raja", 1995, "Sanjay Kapoor, Madhuri Dixit"], ["Coolie No. 1", 1995, "Govinda, Karisma Kapoor"], ["Bombay", 1995, "Arvind Swamy, Manisha Koirala"], ["Diljale", 1996, "Ajay Devgn, Sonali Bendre"], ["Jeet", 1996, "Sunny Deol, Salman Khan, Karisma Kapoor"], ["Judaai", 1997, "Anil Kapoor, Sridevi, Urmila Matondkar"], ["Hero No. 1", 1997, "Govinda, Karisma Kapoor"], ["Ghulam", 1998, "Aamir Khan, Rani Mukerji"], ["Soldier", 1998, "Bobby Deol, Preity Zinta"], ["Kareeb", 1998, "Bobby Deol, Neha"], ["Mann", 1999, "Aamir Khan, Manisha Koirala"], ["Sirf Tum", 1999, "Sanjay Kapoor, Priya Gill"], ["Aa Ab Laut Chalen", 1999, "Akshaye Khanna, Aishwarya Rai"], ["Kya Kehna", 2000, "Saif Ali Khan, Preity Zinta, Chandrachur Singh"], ["Refugee", 2000, "Abhishek Bachchan, Kareena Kapoor"], ["Hamara Dil Aapke Paas Hai", 2000, "Anil Kapoor, Aishwarya Rai"], ["Phir Bhi Dil Hai Hindustani", 2000, "Shah Rukh Khan, Juhi Chawla"], ["Josh", 2000, "Shah Rukh Khan, Aishwarya Rai, Chandrachur Singh"], ["Dhai Akshar Prem Ke", 2000, "Abhishek Bachchan, Aishwarya Rai"], ["Lagaan", 2001, "Aamir Khan, Gracy Singh"], ["Gadar: Ek Prem Katha", 2001, "Sunny Deol, Ameesha Patel"], ["Chori Chori Chupke Chupke", 2001, "Salman Khan, Rani Mukerji, Preity Zinta"], ["Tum Bin", 2001, "Priyanshu Chatterjee, Sandali Sinha"], ["Yaadein", 2001, "Hrithik Roshan, Kareena Kapoor"], ["Asoka", 2001, "Shah Rukh Khan, Kareena Kapoor"], ["Raaz", 2002, "Dino Morea, Bipasha Basu"], ["Na Tum Jaano Na Hum", 2002, "Hrithik Roshan, Saif Ali Khan, Esha Deol"], ["Dil Hai Tumhaara", 2002, "Arjun Rampal, Preity Zinta, Mahima Chaudhry"], ["Kuch Naa Kaho", 2003, "Abhishek Bachchan, Aishwarya Rai"], ["Koi... Mil Gaya", 2003, "Hrithik Roshan, Preity Zinta"], ["Baghban", 2003, "Amitabh Bachchan, Hema Malini"], ["Dil Ka Rishta", 2003, "Arjun Rampal, Aishwarya Rai"], ["Main Hoon Na", 2004, "Shah Rukh Khan, Sushmita Sen, Zayed Khan, Amrita Rao"], ["Mujhse Shaadi Karogi", 2004, "Salman Khan, Akshay Kumar, Priyanka Chopra"], ["Swades", 2004, "Shah Rukh Khan, Gayatri Joshi"], ["Hulchul", 2004, "Akshaye Khanna, Kareena Kapoor"], ["Kyun! Ho Gaya Na...", 2004, "Vivek Oberoi, Aishwarya Rai"], ["Bunty Aur Babli", 2005, "Abhishek Bachchan, Rani Mukerji"], ["Paheli", 2005, "Shah Rukh Khan, Rani Mukerji"], ["Aashiq Banaya Aapne", 2005, "Emraan Hashmi, Tanushree Dutta"], ["Maine Pyaar Kyun Kiya", 2005, "Salman Khan, Katrina Kaif, Sushmita Sen"]];
+const W=$("wheel"), wx=W.getContext("2d"), TAU=2*Math.PI, md=x=>((x%TAU)+TAU)%TAU;
+let used=new Set(JSON.parse(localStorage.getItem("charades-used")||"[]")), pool=[], rot=0, spinning=false;
+const saveUsed=()=>localStorage.setItem("charades-used",JSON.stringify([...used]));
+function refill(){
+  pool=MOVIES.filter(m=>!used.has(m[0]));
+  if(!pool.length){used.clear();saveUsed();pool=MOVIES.slice()}
+  $("left").textContent=`${pool.length} OF ${MOVIES.length} MOVIES LEFT`;
+}
+function drawWheel(){
+  const n=pool.length, a=TAU/n, R=W.width/2, cols=["#8e1527","#e0a84e","#55101e","#f3c77a","#6e0f1f","#c8913f"];
+  wx.clearRect(0,0,W.width,W.height); wx.save(); wx.translate(R,R); wx.rotate(rot);
+  for(let i=0;i<n;i++){wx.beginPath();wx.moveTo(0,0);wx.arc(0,0,R-14,-Math.PI/2+i*a,-Math.PI/2+(i+1)*a);wx.closePath();
+    wx.fillStyle=cols[(i%cols.length===0&&i===n-1)?2:i%cols.length];wx.fill();wx.strokeStyle="rgba(26,5,9,.55)";wx.lineWidth=1.5;wx.stroke()}
+  wx.restore();
+  wx.beginPath();wx.arc(R,R,R-8,0,TAU);wx.lineWidth=14;wx.strokeStyle="#f3c77a";wx.stroke();
+  for(let i=0;i<24;i++){const t=i*TAU/24;wx.beginPath();wx.arc(R+(R-8)*Math.cos(t),R+(R-8)*Math.sin(t),5,0,TAU);wx.fillStyle="#fff6dc";wx.fill()}
+  wx.beginPath();wx.arc(R,R,R*.17,0,TAU);wx.fillStyle="#2a0a10";wx.fill();wx.lineWidth=8;wx.strokeStyle="#f3c77a";wx.stroke();
+  wx.font=`${R*.15}px serif`;wx.textAlign="center";wx.textBaseline="middle";wx.fillText("🎬",R,R+2);
+}
+const under=()=>Math.floor(md(-rot)/(TAU/pool.length))%pool.length;
+function openWheel(){if(winner)return;refill();drawWheel();$("pick").hidden=true;$("ticker").textContent="Tap Spin, then keep the name secret!";$("wheelbox").hidden=false}
+function spin(){
+  if(spinning)return; spinning=true; refill(); drawWheel(); $("pick").hidden=true;
+  const n=pool.length, a=TAU/n, t=crypto.getRandomValues(new Uint32Array(1))[0]%n;
+  const goal=md(-(t+.5)*a+(Math.random()-.5)*a*.7), r0=rot, r1=r0+6*TAU+md(goal-r0), T=5200, t0=performance.now();
+  let last=-1;
+  (function f(nw){
+    const k=Math.min(1,(nw-t0)/T); rot=r0+(r1-r0)*(1-Math.pow(1-k,4)); drawWheel();
+    const i=under(); if(i!==last){last=i;$("ticker").textContent=pool[i][0];navigator.vibrate&&navigator.vibrate(4)}
+    if(k<1)return requestAnimationFrame(f);
+    const m=pool[i]; used.add(m[0]); saveUsed(); spinning=false;
+    $("pt").textContent=m[0]; $("pm").textContent=`${m[1]} · ${m[2]}`; $("pick").hidden=false;
+    $("ticker").textContent="🤫 Act it out!"; $("left").textContent=`${MOVIES.length-used.size} OF ${MOVIES.length} MOVIES LEFT`;
+  })(t0);
+}
+$("openwheel").onclick=openWheel;
+$("spin").onclick=spin;
+$("wclose").onclick=()=>{if(!spinning)$("wheelbox").hidden=true};
+$("wreset").onclick=()=>{if(!spinning&&confirm("Put all 100 movies back in the wheel?")){used.clear();saveUsed();refill();drawWheel()}};
+
 render();tick();
 </script></body></html>
