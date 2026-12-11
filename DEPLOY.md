@@ -20,7 +20,7 @@
 5. Guessed at ~0:30 = +10, ~1:30 = +7, ~2:30 = +5, after 3:00 = 0. Timer resets and the turn passes to the other team after each.
 6. Swap −1 → -1, timer keeps running.
 7. Undo last → entry gone on both, turn goes back to that team.
-8. +10 until 50 → winner banner on both, score buttons grey out.
+8. Winner = fewest turns to 50. If the first team hits 50, the other gets one last turn ("... gets one last turn to match it"). If both reach it in the same number of turns, the target rises by 10. Once decided: winner banner on both, score buttons grey out.
 9. New game → 0–0 on both. Do this last so the real game starts clean.
 
 ## If something fails
