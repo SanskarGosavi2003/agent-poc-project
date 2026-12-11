@@ -15,12 +15,12 @@
 ## Test (phone A = you logged in, phone B = not logged in)
 1. B shows "● Live", no controls.
 2. A: Moderator login → controls + "Editing as ...".
-3. A: Santosh's turn → Santosh card glows on both.
+3. A: Start before picking a team → "Pick which team starts first". Tap Santosh starts → Santosh card glows on both. Team buttons disappear once the timer starts.
 4. A: Start → clocks match on both, bulbs chase. Stop/Start resumes.
-5. Guessed at ~0:30 = +10, ~1:30 = +7, ~2:30 = +5, after 3:00 = 0. Timer resets after each.
+5. Guessed at ~0:30 = +10, ~1:30 = +7, ~2:30 = +5, after 3:00 = 0. Timer resets and the turn passes to the other team after each.
 6. Swap −1 → -1, timer keeps running.
-7. Undo last → entry gone on both.
-8. +10 until 30 → winner banner on both, score buttons grey out.
+7. Undo last → entry gone on both, turn goes back to that team.
+8. +10 until 50 → winner banner on both, score buttons grey out.
 9. New game → 0–0 on both. Do this last so the real game starts clean.
 
 ## If something fails
