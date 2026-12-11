@@ -20,7 +20,7 @@
 5. Guessed at ~0:20 = +10, ~0:45 = +7, ~1:30 = +5, after 2:00 = 0. Timer resets after each.
 6. Swap −1 → -1, timer keeps running.
 7. Undo last → entry gone on both.
-8. +10 until 50 → winner banner on both, score buttons grey out.
+8. +10 until 30 → winner banner on both, score buttons grey out.
 9. New game → 0–0 on both. Do this last so the real game starts clean.
 
 ## If something fails
