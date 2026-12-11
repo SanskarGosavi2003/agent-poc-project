@@ -17,7 +17,7 @@
 2. A: Moderator login → controls + "Editing as ...".
 3. A: Santosh's turn → Santosh card glows on both.
 4. A: Start → clocks match on both, bulbs chase. Stop/Start resumes.
-5. Guessed at ~0:30 = +10, ~1:30 = +7, ~2:30 = +5, after 3:00 = 0. Timer resets after each.
+5. Guessed at ~0:20 = +10, ~0:45 = +7, ~1:30 = +5, after 2:00 = 0. Timer resets after each.
 6. Swap −1 → -1, timer keeps running.
 7. Undo last → entry gone on both.
 8. +10 until 50 → winner banner on both, score buttons grey out.
