@@ -77,6 +77,11 @@ footer{margin-top:18px;display:flex;align-items:center;justify-content:center;ga
 #pick .pm{margin-top:8px;color:var(--muted);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.05rem}
 #spin{font-size:1.1rem;padding:14px 34px}
 .small{font-size:.7rem;padding:8px 10px}
+#cur{margin:4px 0 8px;padding:12px;border:2px solid var(--gold2);border-radius:12px;background:rgba(42,10,16,.8)}
+#cur .ct{font-size:1.6rem;font-weight:700;line-height:1.15;margin-top:6px;color:#fff1c9}
+#cur .pm{color:var(--muted);font-family:"Cormorant Garamond",Georgia,serif;font-size:1rem;margin-top:4px}
+#curhidden{color:var(--muted);margin-top:8px;letter-spacing:.1em;font-size:.85rem}
+#cur .lbl .small{margin:0 0 0 8px;padding:4px 10px}
 [hidden]{display:none!important}
 </style></head><body><div class="valance"></div><main>
 <span class="pill">NOW SHOWING</span>
@@ -91,6 +96,8 @@ footer{margin-top:18px;display:flex;align-items:center;justify-content:center;ga
 <div class="box" id="stage"><div id="clock">3:00</div><div id="worth"></div><div class="bulbs"></div></div>
 <section id="mod" hidden>
 <p><button class="alt" data-team="santosh">Santosh starts</button><button class="alt" data-team="savita">Savita starts</button></p>
+<div id="cur" hidden><div class="lbl">THIS TURN'S MOVIE <button id="curhide" class="alt small">Hide</button></div>
+<div id="curbody"><div class="ct" id="ct"></div><div class="pm" id="cm"></div></div><div id="curhidden" hidden>Hidden · tap Show</div></div>
 <p><button id="openwheel">🎬 Spin for a movie</button></p>
 <p><button id="start">Start</button><button id="stop" class="alt">Stop</button><button id="reset" class="alt">Reset timer</button></p>
 <p><button id="guess" class="score-btn">Guessed! (points from timer)</button></p>
@@ -209,7 +216,15 @@ let used=new Set(JSON.parse(localStorage.getItem("charades-used")||"[]")), pool=
 let lastPick=JSON.parse(localStorage.getItem("charades-pick")||"null");
 const roundNo=()=>entries().filter(([,e])=>e.pts!==-1).length;
 const pickedThisRound=()=>!!lastPick&&lastPick.round===roundNo();
-function setPick(m){lastPick=m?{round:roundNo(),movie:m}:null;localStorage.setItem("charades-pick",JSON.stringify(lastPick))}
+function setPick(m){lastPick=m?{round:roundNo(),movie:m}:null;localStorage.setItem("charades-pick",JSON.stringify(lastPick));showCur()}
+// Moderator-only card with this turn's movie (never synced to Firebase)
+let curHidden=false;
+function showCur(){
+  const on=!!game.turn&&pickedThisRound()&&!winner; $("cur").hidden=!on; if(!on)return;
+  $("ct").textContent=lastPick.movie[0]; $("cm").textContent=`${lastPick.movie[1]} · ${lastPick.movie[2]}`;
+  $("curbody").hidden=curHidden; $("curhidden").hidden=!curHidden; $("curhide").textContent=curHidden?"Show":"Hide";
+}
+$("curhide").onclick=()=>{curHidden=!curHidden;showCur()};
 const spinLabel=()=>$("spin").textContent=pickedThisRound()?"Respin (−1 point)":"Spin";
 const saveUsed=()=>localStorage.setItem("charades-used",JSON.stringify([...used]));
 function refill(){
@@ -266,5 +281,6 @@ $("spin").onclick=()=>{
 $("wclose").onclick=()=>{if(!spinning)$("wheelbox").hidden=true};
 $("wreset").onclick=()=>{if(!spinning&&confirm("Put all 100 movies back in the wheel?")){used.clear();saveUsed();refill();drawWheel()}};
 
+const _render=render; render=function(){_render();showCur()};
 render();tick();
 </script></body></html>
