@@ -1,3 +1,4 @@
 node_modules/
 .qodo/
-.envposters_out/
+.env
+seen-it/posters_out/
