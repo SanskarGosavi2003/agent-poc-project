@@ -17,7 +17,7 @@ r("s>0&&r[4]=='Khandwala Road'&&A[1]<-331&&A[1]>-388","r[4]=='Khandwala Road'&&(
 r("PK[i].z>-392&&PK[i].z<-326)PK.splice","PK[i].z>-392&&PK[i].z<-309)PK.splice")
 r("X>1112&&X<1134&&Z>-392&&Z<-326","X>1106&&X<1134&&Z>-392&&Z<-309")
 row=r"""
- rowKit({a:[1110.2,-310],b:[1113.8,-362],road:1117.5,K:78,up:.44,walls:[[8.5,52],[3.3,5.7,3.4],[9.3,12.4,3.4]],V:{w:[-356.4,630,90],m:[-344.3,630,90],n:[-332.3,630,90],k:[-370,630,90]}},({F,u,v,B,pic,lay,layS,box,rect,wall,shut,tx,win,cage,roof,body,pipe,bush,rod,jali,fold,rail,g,q,qr})=>{
+ rowKit({a:[1110.2,-310],b:[1113.8,-362],road:1117.5,K:78,up:.44,walls:[[8.5,52],[3.3,5.7,3.4],[9.3,12.4,3.4]],V:{w:[-356.4,630,90],m:[-344.3,630,90],n:[-332.3,630,90],k:[-370,630,90]}},({limb,wire,litter,F,u,v,B,pic,lay,layS,box,rect,wall,shut,tx,win,cage,roof,body,pipe,bush,rod,jali,fold,rail,g,q,qr})=>{
   const WH='#cfcfc8',PKC='#b98a78',UP=[3.3,6.6,9.9],pc='#c9cac4';
   // upper floors: the first floor as photographed, repeated upwards
   const flat=(x0,x1)=>{lay(x0,x1,-20,326,.0);for(const h of UP)lay(x0,x1,-20,277,.0,0,h)},cages=L=>{for(const h of[0,...UP])for(const[a,b,c,d,w,n,m]of L)F&&(B0(h,a,b,c,d,w,n,m))},B0=(h,a,b,c,d,w,n,m)=>{const y=h*90;cage(a,b,c-y,d-y,w,'#3a3632',n,m);B('metal','#8d8a83',a-6,b+6,c-y-7,c-y-3,0,w+.12)};
@@ -59,7 +59,9 @@ row=r"""
   for(const[a,y0,w,b,y1,c]of[[575,700,2,548,-20,'#a08a62'],[545,632,1.7,470,250,'#8a6a4a'],[1088,632,2,1068,200,'#8a6a4a']])rod(F,[u(a),max(0,v(y0)),w],[u(b),v(y1),w],.03,c);for(const[x,y]of[[478,262],[1080,205]]){const s=new THREE.Shape;s.moveTo(0,0);s.lineTo(.36,-.75);s.lineTo(.3,-1.15);s.lineTo(-.02,-1.1);const P=new THREE.ShapeGeometry(s);F.G('plain','#ea6a22',P.clone().translate(u(x),v(y),1.75));F.G('plain','#ea6a22',P.rotateY(PI).translate(u(x)+.34,v(y),1.74))}
 
   // ashoka trees: thin trunk, leaves hanging close to it
-  for(const[z,h,lean]of[[-332.9,8.5,.2],[-331.9,7.5,-.15],[-344.8,9,0],[-338.4,6.5,.9]]){const X=-310-z;rod(F,[X-lean,0,1.9],[X,h,1.9],.1,'#5d5247');for(let i=0;i<17;i++){const y=2.5+(h-2.1)*i/17,a=i*2.4,R0=.34*(1-i/26);bush(F,X-lean*(1-y/h)+Math.cos(a)*R0,y,1.9+Math.sin(a)*R0)}}
+  for(const[z,h,lean]of[[-332.9,8.5,.2],[-331.9,7.5,-.15],[-344.8,9,0],[-338.4,6.5,.9]]){const X=-310-z;limb([[X-lean,-.1,1.9],[X-lean*.45,h*.45,1.95],[X,h,1.9]],.12,.05);for(let i=0;i<17;i++){const y=2.5+(h-2.1)*i/17,a=i*2.4,R0=.34*(1-i/26);bush(F,X-lean*(1-y/h)+Math.cos(a)*R0,y,1.9+Math.sin(a)*R0)}}
+
+  for(const[y,w,s,n]of[[5.4,.95,.5,3],[6.3,1.6,.8,2],[8.6,2.7,1.1,2]])for(const[a,b]of[[8,19],[19,31.5],[31.5,43],[43,52]])wire([a,y,w],[b,y+.1*Math.sin(b),w],s,n);wire([31.5,8.4,2.7],[25,3.4,.2],.6,2);wire([31.5,8.4,2.7],[40,3.5,.2],.7,2);wire([31.5,7.9,2.7],[31.7,3,2.75],-.05,3);litter(8,52,.4,4.5,260);
 
   // ---- Priti Apartment gate: arched name pillar, driveway, double pillar, watchman's room
   pic('k');{const A=3.3,W=2.35,Hb=1.35,Rr=W/2,w=3.4,px=x=>600+(x-60)*90,py=y=>630-y*90,band=(a,b,h)=>{for(let k=0;k<h/.19;k++)for(let i=0;i<(b-a)/.38;i++){const x=a+i*.38,y=k*.19;rect(k%2?'#c79b62':'#25282a',px(x),px(min(b,x+.37)),py(min(h,y+.18)),py(y))}};
@@ -70,7 +72,7 @@ row=r"""
    const D=9.3;band(D,D+3.1,1.25);for(const a of[D,D+1.55]){rect('#2d3234',px(a),px(a+1.55),py(1.25+.78),py(1.25));rect('#b98f5c',px(a),px(a+1.55),py(1.55),py(1.38));layS(new THREE.ShapeGeometry(arch(a,1.55,1.25,.775),20),w);solid(arch(a,1.55,1.25,.775),'#4a4f51')}
    F.B('plain','#d3d0c6',.1,1.9,0,2.5,.2,2.4);F.B('plain','#8f8d85',0,2,2.5,2.62,0,2.7);F.B('gl','#2f383b',.5,1.4,1,1.9,2.4,2.43);for(let i=0;i<5;i++){F.B('plain','#c2b9a8',-.1,.1,0,1.3,-1.3-i*1.5,.1-i*1.5)}
    for(const x of[2.35,2.95]){F.B('plain','#8a5f55',x,x+.45,.42,.47,1.2,1.65);F.B('plain','#8a5f55',x,x+.45,.47,.9,1.2,1.25);for(const a of[0,.4])for(const b of[1.2,1.6])F.B('plain','#8a5f55',x+a,x+a+.05,0,.42,b,b+.05)}}
-  for(let k=0;k<52;k+=1.5)F.B('plain',['#97948b','#918e86','#9c998f'][k*2%3|0],k,k+1.485,-.9,0,-.1,4.6);F.B('stone','#aeaba2',0,52,-.9,.02,4.6,4.78)
+  for(let k=0;k<52;k+=1.5)F.B('pave',['#97948b','#918e86','#9c998f'][k*2%3|0],k,k+1.485,-.9,0,-.1,4.6);F.B('stone','#aeaba2',0,52,-.9,.02,4.6,4.78)
  });
 """
 a="\n /* teal curved glass front and white blade below the flats at z -89 */"
