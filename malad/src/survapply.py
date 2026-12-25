@@ -43,4 +43,9 @@ for t,okb in TAGS:
 for i in range(48000,len(B)):
     b=B[i]
     if i not in SEEN and b[5][0]!=-36300:b[5]=[-36300,-20900,-36298,-20900,-36298,-20898];b[1]=5;b[0]=0;n['infill removed']+=1
-json.dump(B,open(W+'buildings.json','w'),separators=(',',':'),ensure_ascii=False);json.dump(E,open(W+'survey.json','w'),separators=(',',':'));print(dict(n))
+json.dump(B,open(W+'buildings.json','w'),separators=(',',':'),ensure_ascii=False)
+# the GMLR flyover has opened since these photos (22 Oct 2026): its work barricades are gone
+for i in(11046,11296,11306,11548,11914,11863):
+    for v in E.get(str(i),E.get(i,{})).values():
+        if isinstance(v,list) and v[2]=='yellowbmc':v[:]=['yellowblack','none','none']
+json.dump(E,open(W+'survey.json','w'),separators=(',',':'));print(dict(n))
