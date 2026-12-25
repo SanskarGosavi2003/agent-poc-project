@@ -168,6 +168,42 @@
 "ground": "shops",
 "note": "cream 3-floor block, dark window hoods, shops below; first floor on"
 },
+"14748": {
+"p": "1685432576502206",
+"sure": 2,
+"floors": 0,
+"type": "building_site",
+"wall": "#2c80b8",
+"trim": "#ddd9cf",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "plot closed by tall blue tin on a white wall with diamond tiles; no building seen above it"
+},
+"14750": {
+"p": "1388452902589399",
+"sure": 2,
+"floors": 0,
+"type": "building_site",
+"wall": "#26292a",
+"trim": "#3f5a35",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "sales hoarding: black perforated panels and artificial green wall; tower pictures on it in 2026"
+},
+"14752": {
+"p": "644946594888104",
+"sure": 2,
+"floors": 1,
+"type": "shed",
+"wall": "#d99a80",
+"trim": "#2f5d4a",
+"roof": "sheet",
+"age": "worn",
+"ground": "plain",
+"note": "car-service shed with long faded banner on its side"
+},
 "14755": {
 "p": "475948928828454",
 "sure": 3,
@@ -204,6 +240,30 @@
 "ground": "plain",
 "note": "low grey gate cabin with steps, not 3 floors"
 },
+"14797": {
+"p": "29489494647321625",
+"sure": 2,
+"floors": 0,
+"type": "building_site",
+"wall": "#2f7cb4",
+"trim": "#c9c4b8",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "plot behind gate, closed by blue and green tin; old plaster gate cabin at the edge"
+},
+"14801": {
+"p": "1673822484171180",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#e8b81c",
+"trim": "#2b2a28",
+"roof": "sheet",
+"age": "new",
+"ground": "shops",
+"note": "low yellow and black clinic front with banners; no tall building seen"
+},
 "14802": {
 "p": "1257193178856280",
 "sure": 2,
@@ -227,6 +287,30 @@
 "age": "worn",
 "ground": "plain",
 "note": "side road and footpath corner, no building"
+},
+"14804": {
+"p": "4383977771915092",
+"sure": 2,
+"floors": 1,
+"type": "hut",
+"wall": "#ead9a0",
+"trim": "#46221f",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "low pale-yellow building with dark maroon base; nothing 4 floors high is seen there"
+},
+"14805": {
+"p": "28677188641902140",
+"sure": 2,
+"floors": 0,
+"type": "building_site",
+"wall": "#1f2021",
+"trim": "#8a8d8f",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "plot screened by black sheet hoarding (blue tin in 2024)"
 },
 "14841": {
 "p": "1832111151547296",
@@ -263,6 +347,30 @@
 "age": "worn",
 "ground": "wall",
 "note": "college block: white panels, red accents, grey stair tower; black and grey granite boundary wall. Not 17 floors"
+},
+"14847": {
+"p": "1747072699188412",
+"sure": 1,
+"floors": 5,
+"type": "flats",
+"wall": "#dcd0b9",
+"trim": "#8d7b68",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "cream flats with AC boxes; at least 5 floors, top out of frame; kiosks in front"
+},
+"14848": {
+"p": "641980732120028",
+"sure": 1,
+"floors": 5,
+"type": "shopsflats",
+"wall": "#e3d6bd",
+"trim": "#7c5a45",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream flats behind a big hoarding, medical shop at the road corner; at least 5 floors, top out of frame"
 },
 "14849": {
 "p": "943569571880608",
@@ -552,6 +660,18 @@
 "ground": "shops",
 "note": "row of small shops: salon, medical store"
 },
+"47148": {
+"p": "2586748965174803",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "footpath and tree beside the chemist shop"
+},
 "47149": {
 "p": "411123295400681",
 "sure": 2,
@@ -623,6 +743,18 @@
 "age": "worn",
 "ground": "shops",
 "note": "milk kiosk with striped awning"
+},
+"47162": {
+"p": "1714718620171627",
+"sure": 3,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "road surface"
 },
 "47163": {
 "p": "4100179003451788",
