@@ -46,6 +46,11 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - corner.sh compares with the pictures. Check run: 2 of 40 posts passed through, at (1145,-196) and (1225,-222), not in the new work; vehicle overlaps 11 in 4,228 (was 2 in 3,624), counted around (1300,-160).
 - Daftary Road end of the lane: pictures k200, k192, k184 (Bata, Anupam, Sweet Drip kiosk) look west along Daftary Road; that front is building 20822.
 
+### up64 (south mouth, Daftary Road front, building 20822)
+- Three-storey block: two unnamed shops, Anupam, Bata, Alibhoy; sweet kiosk under tarpaulin; compound wall with leaning grille. mouth.sh compares with the pictures. West side of the block is not seen in any picture and is left plain.
+- Estimated: east side beyond the first windows, back, sheds towards the reading room. The planted divider of Daftary Road seen in k184 is not built yet (next: Daftary Road).
+- Lane leftovers: some sacks in up55 look like eggs, tree crowns thin, brick strip by the reading room.
+
 ### up62 (south end, z -246 to -183 west, -221 to -207 east)
 - Rajdeep Society stalls and flats, the path to Hari Smruti with its open gate, hoarding with cement board, sacks and hand cart, reading room, tea stall, Sargam. Parked two-wheelers are placed by eye.
 - Estimated: upper floors, the path beyond about 20 m, all behind the sheet stalls.

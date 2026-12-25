@@ -1,0 +1,45 @@
+---
+name: road-checkpoints
+description: Checkpoints every road in the Malad 3D page must pass, from first pictures to publishing. Use when starting, resuming or finishing any road, lane, junction or compound in malad/, and before saying a road is done.
+---
+
+# Road checkpoints
+
+`street-match` says how to model one front. This says what must be true of a whole road, in order. Khandwala Lane (up55 to up64) is the worked example. Copy the list into `src/HANDOFF.md` under the road's name and tick it there; a road is done only when every box is ticked or its gap is written down.
+
+## 1. Before modelling
+- [ ] Overhead picture taken; road line, width, junctions and dividers compared with `roads.json` and corrected first.
+- [ ] Street views saved for both sides, both ends, every side lane, gate and compound mouth. Few at a time; stop if throttled. List the stretches with no view.
+- [ ] Every picture labelled with what it really shows. The view may look another way than asked: check with the road's vanishing line, which side the row is on, and a landmark already built.
+- [ ] Generated things there listed: outlines, boards, trees, stalls, lamps, parked vehicles, pavement, weeds.
+
+## 2. Measuring
+- [ ] Camera spot solved (`cams.py`, `fit.py`), then proved: render the page from it, and road, far buildings and poles must line up before anything is built.
+- [ ] Shop edges agree within 0.3 m between two views. If not, trust posts' feet and overhead outlines.
+- [ ] Heights checked against something known: a person 1.7 m, a door 2.1 m, a shutter 2.4 to 2.7 m.
+
+## 3. Building
+- [ ] Every front in order, no gaps, none twice. Each has its own depth, roof edge, awning, step and wear.
+- [ ] Open shops have a real inside (back wall, shelves, counter), not a dark sheet. No solid block standing in front of it.
+- [ ] Compounds, side lanes, gates and stairs built as far as pictures show, with the same care as the fronts. Open gates are open.
+- [ ] Corners: both faces of the corner building, and what is seen down the other road.
+- [ ] Ground matches: earth, concrete, tiles, kerb, drains, manholes. No generated brick showing through.
+- [ ] Small things from the pictures: poles, cables, meters, bins, tables, sacks, plants, parked two-wheelers. Nothing added because it is "typical".
+- [ ] Words only where readable. Unreadable boards get marks. No phone, tax or licence numbers, no personal names, no faces, no copied artwork.
+- [ ] What stands behind the front, and the roofs from above, are believable.
+
+## 4. Looking
+- [ ] Each picture beside a render from the same spot (one script per stretch: `south.sh`, `corner.sh`, `mouth.sh`). First view is a warm-up and is not judged.
+- [ ] Also from above, close up at walking height, and along the road both ways: these show floating, buried, doubled and smeared things the matched view hides.
+- [ ] Compare in this order: outline, height, position, colour, wear, words, small things. Fix the largest; repeat until no large difference is left.
+- [ ] Look for: board painted twice, name hidden by its awning, stripes or stains too strong, smears (two random numbers used for one edge), whites too white, props inside walls, people or cars standing in props.
+
+## 5. Checks
+- [ ] `chk.sh` prints the page size; page loads; `allchk.sh` run after the last change. If one check times out because others are running, run that one again alone.
+- [ ] Every number worse than last time explained by place (`turnwhere.js`, position of posts passed through), not waved away. New faults on this road are fixed; old ones elsewhere are written down.
+- [ ] Never say results match the last version without comparing them.
+
+## 6. Finishing
+- [ ] `streets.json` stretch marked done; HANDOFF lists what was seen, what is estimated, what is open.
+- [ ] Commit and push to the working branch; read the live version, publish over it, run `host.py`.
+- [ ] Show own renders (never the reference pictures) and say what is estimated. Then start the next road without waiting.
