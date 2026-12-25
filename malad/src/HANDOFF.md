@@ -18,3 +18,7 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - up53: vehicles, parked vehicles, stalls and posts collide with mass and friction; struck traffic slides and then returns to its lane. `crash.js` tests it.
 - up54: Pulsar, RX and Dio with separate turning wheels. `vehicles/conv2.js` with `veh2.cfg.json` converts, `pack2.py` packs, `view3.js` pictures them. Riders re-seated in `people/ride.py`.
 - up55: Khandwala Lane east row, z -386 to -331, traced from square-on views. `lane_road.py` moved the lane to its real line and 9 m width. Seen: every front, board and roofline. Estimated: building depths, the hidden left end of the jeweller, small print. The store's first word cannot be read and is left as marks.
+- up55 `rowKit(o,draw)`: every traced row is one call. Plain blocks are always there; the painted sheet and small parts are made within 230 m and freed beyond 420 m (`rowsNear`). Bodies use `body`, collision uses `walls`.
+- up56: Khandwala Lane west side, z -310 to -362 (Priti gate, A.V.S. Mart, Sanghvi, Sunhearrt, Parag Tiles, Karan Textiles, clinic, mandal). Seen: ground and first floor, boards, gate. Estimated: floors above the first, depth, gap at the gate, blank south end.
+- `host.py` builds `malad/site` (git-ignored) for a static host, with three.js included. Run it after every build.
+- `move.js` compares consecutive frames only; `node move.js <page>` tests another build.
