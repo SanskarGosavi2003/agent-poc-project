@@ -104,7 +104,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 /* ---------- data ---------- */
-const SIZE=15777026;let got=0;
+const SIZE=15810522;let got=0;
 async function load(f){const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);const rd=r.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;document.getElementById('prog').style.setProperty('--p',Math.min(100,got/SIZE*100)+'%')}return JSON.parse(await new Blob(ch).text())}
 const [base,BL,RD,TR,PLC,SITE,LAND]=await Promise.all(['base.json','buildings.json','roads.json','trees.json','places.json','site.json','land.json'].map(load));
 const img=f=>new Promise((k,x)=>{const i=new Image;i.onload=()=>k(i);i.onerror=()=>x(Error(f));i.src=f});
@@ -1260,8 +1260,8 @@ function stepDrive(dt){const G=GAR[pc.car],pad=[...(navigator.getGamepads?.()??[
   // solid things
   // on the road surface itself nothing solid can stand, so there the body slims down to the gap that is left
   const RR=o=>{const s=surf(o.x,o.z,pc.y);return s.r?clamp(s.w-s.d+.03,s.w<2.6?.2:.6,G.w):G.w};
-  const cs=[-1,0,1].map(i=>i*(G.len/2-G.w));for(const c of cs){const o={x:pc.x+fx*c,z:pc.z+fz*c},X=o.x,Zz=o.z;if(push(o,RR(o),pc.y+.5)){pc.why='wall';const dx=o.x-X,dz=o.z-Zz,l=hypot(dx,dz)||1,ux=dx/l,uz=dz/l;pc.x+=dx;pc.z+=dz;if(c)pc.h+=clamp((ux*fz-uz*fx)*c*.02*l*min(1,abs(pc.v)*.3),-.04,.04);const vn=pc.vx*ux+pc.vz*uz;if(vn<0){pc.vx-=ux*vn*1.15;pc.vz-=uz*vn*1.15;pc.vx*=.985;pc.vz*=.985;bump(-vn)}}}
-  const box2=(ox,oz,a,hw,hl,vx,vz,c)=>{const ax=sin(a),az=cos(a);for(const k of cs){const X=pc.x+fx*k-ox,Zz=pc.z+fz*k-oz,lf=X*ax+Zz*az,ls=-X*az+Zz*ax,cx=clamp(lf,-hl,hl),cy=clamp(ls,-hw,hw);let nx=lf-cx,ny=ls-cy,d=hypot(nx,ny);if(d>G.w)continue;let dp;if(d<1e-4){const p1=hl-abs(lf),p2=hw-abs(ls);if(p2<p1){nx=0;ny=Math.sign(ls)||1;dp=p2+G.w}else{nx=Math.sign(lf)||1;ny=0;dp=p1+G.w}}else{nx/=d;ny/=d;dp=G.w-d}const wx=nx*ax-ny*az,wz=nx*az+ny*ax;pc.x+=wx*dp;pc.z+=wz*dp;const vn=(pc.vx-vx)*wx+(pc.vz-vz)*wz;if(vn<0){pc.vx-=wx*vn*1.2;pc.vz-=wz*vn*1.2;bump(-vn);pc.why=c?'traffic':'parked';if(c)c.v=min(c.v,.5)}}};
+  const cs=[-1,0,1].map(i=>i*(G.len/2-G.w));for(const c of cs){const o={x:pc.x+fx*c,z:pc.z+fz*c},X=o.x,Zz=o.z;if(push(o,RR(o),pc.y+.5)){pc.why='wall';const dx=o.x-X,dz=o.z-Zz,l=hypot(dx,dz)||1,ux=dx/l,uz=dz/l;pc.x+=dx;pc.z+=dz;if(c)pc.h+=clamp((ux*fz-uz*fx)*c*.02*l*min(1,abs(pc.v)*.3),-.04,.04)+(g||b?(ux*fz-uz*fx)*Math.sign(c)*1.1*dt:0);const vn=pc.vx*ux+pc.vz*uz;if(vn<0){pc.vx-=ux*vn*1.15;pc.vz-=uz*vn*1.15;pc.vx*=.985;pc.vz*=.985;bump(-vn)}}}
+  const box2=(ox,oz,a,hw,hl,vx,vz,c)=>{const ax=sin(a),az=cos(a);for(const k of cs){const X=pc.x+fx*k-ox,Zz=pc.z+fz*k-oz,lf=X*ax+Zz*az,ls=-X*az+Zz*ax,cx=clamp(lf,-hl,hl),cy=clamp(ls,-hw,hw);let nx=lf-cx,ny=ls-cy,d=hypot(nx,ny);if(d>G.w)continue;let dp;if(d<1e-4){const p1=hl-abs(lf),p2=hw-abs(ls);if(p2<p1){nx=0;ny=Math.sign(ls)||1;dp=p2+G.w}else{nx=Math.sign(lf)||1;ny=0;dp=p1+G.w}}else{nx/=d;ny/=d;dp=G.w-d}const wx=nx*ax-ny*az,wz=nx*az+ny*ax;pc.x+=wx*dp;pc.z+=wz*dp;if(k&&(g||b)&&!c)pc.h+=(wx*fz-wz*fx)*Math.sign(k)*1.1*dt;const vn=(pc.vx-vx)*wx+(pc.vz-vz)*wz;if(vn<0){pc.vx-=wx*vn*1.2;pc.vz-=wz*vn*1.2;bump(-vn);pc.why=c?'traffic':'parked';if(c)c.v=min(c.v,.5)}}};
   for(const c of cars)if(c.x!=null&&abs(c.x-pc.x)<9&&abs(c.z-pc.z)<9&&abs(c.y-pc.y)<2.6)box2(c.x,c.z,c.ry,HWT[c.t],c.len/2,sin(c.ry)*c.v,cos(c.ry)*c.v,c);
   if(pc.y-ter(pc.x,pc.z)<1.5)for(const p of pkN)if(abs(p.x-pc.x)<6&&abs(p.z-pc.z)<6)box2(p.x,p.z,p.a,HWT[p.k],p.V.len/2,0,0);
   // a scrape can hand back a push into a wall, so walls get the last word
