@@ -1,5 +1,27 @@
 {
 "b": {
+"10347": {
+"p": "247706164782831",
+"sure": 2,
+"type": "glass",
+"wall": "#cfd3d4",
+"trim": "#a8202c",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "glass office block, white bands, red car showroom strip at ground; top cut off, at least 6 floors"
+},
+"10348": {
+"p": "247706164782831",
+"sure": 2,
+"type": "glass",
+"wall": "#cfd3d4",
+"trim": "#a8202c",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "same glass block, map has 1 floor here"
+},
 "10390": {
 "p": "886987240557804",
 "sure": 3,
@@ -89,6 +111,17 @@
 "age": "worn",
 "ground": "wall",
 "note": "white flats with grilled windows behind mossy wall"
+},
+"10573": {
+"p": "133389559797711",
+"sure": 2,
+"type": "tower",
+"wall": "#e0d3cc",
+"trim": "#a89c94",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "pinkish-white flats with rounded bays; top cut off"
 },
 "10620": {
 "p": "634166978674135",
@@ -283,6 +316,64 @@
 "ground": "plain",
 "note": "grey curved front, dark board"
 },
+"14245": {
+"p": "1283450690468749",
+"sure": 2,
+"type": "flats",
+"wall": "#e4e2dc",
+"trim": "#4a4a50",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "white flats with curved balconies behind trees; map has 1 floor"
+},
+"14247": {
+"p": "1283450690468749",
+"sure": 3,
+"type": "flats",
+"wall": "#d8c39c",
+"trim": "#8a7a5a",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "cream flats with louvres behind stained wall; top cut off, map has 1 floor"
+},
+"14354": {
+"p": "879446151110916",
+"sure": 2,
+"floors": 2,
+"type": "hut",
+"wall": "#cfc6b8",
+"trim": "#8f8a84",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "end of the same long chawl; map has 1 floor"
+},
+"14394": {
+"p": "879446151110916",
+"sure": 2,
+"floors": 2,
+"type": "hut",
+"wall": "#cfc6b8",
+"trim": "#8f8a84",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "long two-storey cream chawl, window bands, sloping sheet roof"
+},
+"14480": {
+"p": "1562596364388921",
+"sure": 3,
+"floors": 1,
+"type": "shops",
+"wall": "#c0392f",
+"trim": "#6f6a64",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "tin-roofed building-material shops with big sign boards, map has 2 floors"
+},
 "14494": {
 "p": "952262483315341",
 "sure": 2,
@@ -327,6 +418,16 @@
 "ground": "shutters",
 "note": "row of steel roller shutters, white pillars, top cut off"
 },
+"14509": {
+"p": "1982357508920128",
+"sure": 2,
+"type": "shops",
+"wall": "#ecebe6",
+"trim": "#d2362c",
+"age": "new",
+"ground": "shops",
+"note": "white snack counter"
+},
 "14525": {
 "p": "948521303784272",
 "sure": 2,
@@ -368,6 +469,95 @@
 "age": "worn",
 "ground": "shops",
 "note": "shop row full of sign boards, top cut off"
+},
+"14665": {
+"p": "1618852959121764",
+"sure": 3,
+"type": "building_site",
+"wall": "#2f6fc0",
+"trim": "#2f6fc0",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "tall blue tin, trees in front"
+},
+"14669": {
+"p": "859084470045281",
+"sure": 2,
+"type": "building_site",
+"wall": "#d9dbdb",
+"trim": "#b0b4b6",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "white tin hoarding behind black railing"
+},
+"14750": {
+"p": "543133191529691",
+"sure": 3,
+"type": "office",
+"wall": "#c9ac8c",
+"trim": "#4a4f58",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "beige stone front with big dark glass, bank at ground; top cut off, map has 3 floors"
+},
+"14800": {
+"p": "1201157614511881",
+"sure": 3,
+"type": "building_site",
+"wall": "#2a62a8",
+"trim": "#dfe3e4",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "tall blue tin with white panels, concrete barrier at the foot"
+},
+"14812": {
+"p": "914392333522172",
+"sure": 3,
+"type": "office",
+"wall": "#8f8c94",
+"trim": "#3a3c42",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "grey mottled stone cladding with frosted glass, curved white canopy at the gate; top cut off"
+},
+"14836": {
+"p": "1376106157330086",
+"sure": 2,
+"floors": 1,
+"type": "shed",
+"wall": "#cfc4ac",
+"trim": "#5f5a50",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "industrial sheds, cream with dark tin upper part; map has 8 floors"
+},
+"14847": {
+"p": "1088019483052615",
+"sure": 2,
+"type": "shopsflats",
+"wall": "#d9b078",
+"trim": "#c0604a",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream-orange flats with red lattice shaft, chemist and sweet shop below; top cut off"
+},
+"14853": {
+"p": "1388576589725454",
+"sure": 1,
+"type": "glass",
+"wall": "#6f8fa3",
+"trim": "#d8dcde",
+"roof": "flat",
+"age": "new",
+"ground": "plain",
+"note": "blue-grey glass office with white bands, seen far left, may stand further back"
 },
 "15083": {
 "p": "1546854879979165",
@@ -860,6 +1050,52 @@
 "ground": "shutters",
 "note": "blue shutter, repair shop sign"
 },
+"16904": {
+"p": "922083463577880",
+"sure": 3,
+"floors": 2,
+"type": "hut",
+"wall": "#e0c886",
+"trim": "#7a6a58",
+"roof": "sheet",
+"age": "worn",
+"ground": "plain",
+"note": "cream-yellow two-storey row house"
+},
+"16908": {
+"p": "1555767125331400",
+"sure": 3,
+"floors": 2,
+"type": "hut",
+"wall": "#d9cda6",
+"trim": "#e0c820",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "two-storey hut row with yellow tarp and festival board"
+},
+"16916": {
+"p": "1555767125331400",
+"sure": 2,
+"floors": 2,
+"type": "hut",
+"wall": "#c98a68",
+"trim": "#6fc0cc",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "orange over light blue"
+},
+"16926": {
+"p": "1170507575258544",
+"sure": 2,
+"type": "hut",
+"wall": "#d9a886",
+"trim": "#8f8a84",
+"age": "worn",
+"ground": "plain",
+"note": "peach front with garland, top cut off"
+},
 "17039": {
 "p": "1206014931619296",
 "sure": 2,
@@ -871,6 +1107,18 @@
 "age": "old",
 "ground": "plain",
 "note": "small room on a plinth, yellow tarp"
+},
+"17048": {
+"p": "922083463577880",
+"sure": 2,
+"floors": 1,
+"type": "shed",
+"wall": "#3f9a7a",
+"trim": "#2f6fa5",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "bamboo store under green net and blue tin"
 },
 "17055": {
 "p": "1907160443344713",
@@ -919,6 +1167,98 @@
 "ground": "plain",
 "note": "low sheds with corrugated roof"
 },
+"17202": {
+"p": "26361754933411482",
+"sure": 2,
+"type": "building_site",
+"wall": "#e4e4e2",
+"trim": "#a68a5a",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "white block in bamboo scaffold"
+},
+"17206": {
+"p": "830457789818694",
+"sure": 3,
+"type": "flats",
+"wall": "#b9bdc4",
+"trim": "#2f3a48",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "society with grey-blue compound wall, black gate, tarp shed, black name board"
+},
+"17210": {
+"p": "1416246456781603",
+"sure": 3,
+"type": "flats",
+"wall": "#e3dfd6",
+"trim": "#6b675f",
+"roof": "flat",
+"age": "worn",
+"ground": "parking",
+"note": "white flats, grey band with letter C over the entry"
+},
+"17228": {
+"p": "1598549454602134",
+"sure": 3,
+"floors": 1,
+"type": "other",
+"wall": "#d9c09a",
+"trim": "#d9563a",
+"roof": "sheet",
+"age": "worn",
+"ground": "plain",
+"note": "playground hall, orange and green band, open tin roof over the terrace; map has 2 floors"
+},
+"17233": {
+"p": "2306084016521808",
+"sure": 3,
+"floors": 2,
+"type": "shops",
+"wall": "#c98a4a",
+"trim": "#c03a30",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "grocery row, orange and grey upper rooms, tin roof, red and yellow boards; map has 1 floor"
+},
+"17242": {
+"p": "1414763540278416",
+"sure": 2,
+"type": "building_site",
+"wall": "#2a4f80",
+"trim": "#2a4f80",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "same dark blue tin"
+},
+"18164": {
+"p": "1170507575258544",
+"sure": 3,
+"floors": 2,
+"type": "hut",
+"wall": "#b3a899",
+"trim": "#6a5f55",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "grey stained two-storey row house"
+},
+"18169": {
+"p": "1162820132633225",
+"sure": 3,
+"floors": 2,
+"type": "shops",
+"wall": "#cfc590",
+"trim": "#5f7f90",
+"roof": "sheet",
+"age": "old",
+"ground": "shutters",
+"note": "same long balcony row"
+},
 "18172": {
 "p": "4409563352699289",
 "sure": 2,
@@ -929,6 +1269,18 @@
 "age": "old",
 "ground": "plain",
 "note": "green net over the front, old sheds beside it"
+},
+"18174": {
+"p": "1902680334021981",
+"sure": 3,
+"floors": 2,
+"type": "shops",
+"wall": "#d6ab62",
+"trim": "#5f5047",
+"roof": "tile",
+"age": "old",
+"ground": "shops",
+"note": "long yellow two-storey chawl, tiled gable roof, tin-roofed shops in front; map has 1 floor"
 },
 "18182": {
 "p": "1832553697440484",
@@ -941,6 +1293,18 @@
 "age": "old",
 "ground": "shops",
 "note": "yellow and grey with sloping roof"
+},
+"18227": {
+"p": "4247111832205649",
+"sure": 3,
+"floors": 2,
+"type": "shops",
+"wall": "#a89a86",
+"trim": "#8f6a3a",
+"roof": "sheet",
+"age": "old",
+"ground": "shutters",
+"note": "row of shutters with low upper floor and pipe roof"
 },
 "18231": {
 "p": "4409563352699289",
@@ -965,6 +1329,30 @@
 "age": "old",
 "ground": "shops",
 "note": "blue stall under a big tree"
+},
+"18236": {
+"p": "903081712233545",
+"sure": 2,
+"floors": 2,
+"type": "hut",
+"wall": "#d99a80",
+"trim": "#7a6a60",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "pink-orange two-storey house, tin eave"
+},
+"18237": {
+"p": "1162820132633225",
+"sure": 3,
+"floors": 2,
+"type": "shops",
+"wall": "#d8c070",
+"trim": "#6b5a50",
+"roof": "sheet",
+"age": "old",
+"ground": "shutters",
+"note": "long two-storey row, balcony all along, blue and yellow"
 },
 "22273": {
 "p": "860583493348314",
@@ -1150,6 +1538,17 @@
 "ground": "wall",
 "note": "white flats in bamboo scaffold behind blue tin, map has 17 floors"
 },
+"42689": {
+"p": "4247111832205649",
+"sure": 2,
+"type": "building_site",
+"wall": "#a8a8a0",
+"trim": "#3f8f84",
+"roof": "flat",
+"age": "new",
+"ground": "plain",
+"note": "towers under construction, green net, over 20 floors, behind the shops; map has 1 floor"
+},
 "42738": {
 "p": "1378250664033787",
 "sure": 3,
@@ -1160,6 +1559,65 @@
 "age": "new",
 "ground": "parking",
 "note": "light blue panel podium with white frame, balconies; top cut off"
+},
+"42864": {
+"p": "1555767125331400",
+"sure": 2,
+"floors": 2,
+"type": "hut",
+"wall": "#d9cda6",
+"trim": "#e0c820",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "same row, balcony railing"
+},
+"42905": {
+"p": "1982357508920128",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#d8cfc4",
+"trim": "#a0563f",
+"roof": "sheet",
+"age": "worn",
+"ground": "shops",
+"note": "shop row with sign boards and maroon awnings"
+},
+"42908": {
+"p": "1200258408211142",
+"sure": 3,
+"floors": 2,
+"type": "hut",
+"wall": "#d9b98a",
+"trim": "#5f4f45",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "peach end wall, dark balcony, pipe roof"
+},
+"42912": {
+"p": "1170507575258544",
+"sure": 3,
+"floors": 2,
+"type": "hut",
+"wall": "#dedcd6",
+"trim": "#4a4a4c",
+"roof": "sheet",
+"age": "worn",
+"ground": "plain",
+"note": "white two-storey row, iron grille doors"
+},
+"44433": {
+"p": "1308961529703161",
+"sure": 2,
+"type": "other",
+"wall": "#5f6468",
+"trim": "#3a3e42",
+"roof": "flat",
+"age": "new",
+"ground": "parking",
+"note": "metro station, dark grey slatted sides on tall pillars"
 },
 "46433": {
 "p": "1529621481650862",
@@ -1253,6 +1711,18 @@
 "ground": "shops",
 "note": "white two-storey hut row with balcony and shops"
 },
+"46637": {
+"p": "1226498122676519",
+"sure": 2,
+"floors": 1,
+"type": "other",
+"wall": "#d9563a",
+"trim": "#2f7f6a",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "orange and green garden gate"
+},
 "46649": {
 "p": "827530852203212",
 "sure": 2,
@@ -1298,6 +1768,117 @@
 "ground": "plain",
 "note": "white gatehouse with grey trim"
 },
+"46667": {
+"p": "2061212521085529",
+"sure": 2,
+"type": "flats",
+"wall": "#ddd8cc",
+"trim": "#3a3a3c",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "same cream-white flats"
+},
+"46669": {
+"p": "1383125010026462",
+"sure": 3,
+"type": "flats",
+"wall": "#e6dfd0",
+"trim": "#6b675f",
+"roof": "flat",
+"age": "worn",
+"ground": "parking",
+"note": "cream flats, same society, wavy compound rail; map has 1 floor"
+},
+"46670": {
+"p": "1416246456781603",
+"sure": 3,
+"type": "flats",
+"wall": "#e3dfd6",
+"trim": "#6b675f",
+"roof": "flat",
+"age": "worn",
+"ground": "parking",
+"note": "white flats with grey rounded entry, curved railing wall"
+},
+"46674": {
+"p": "844270008240945",
+"sure": 2,
+"floors": 7,
+"type": "shopsflats",
+"wall": "#ddd5bf",
+"trim": "#7a3a38",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream flats, maroon strip, dental clinic and salon on ground floor; map has 1 floor"
+},
+"46676": {
+"p": "2061212521085529",
+"sure": 3,
+"type": "flats",
+"wall": "#ddd8cc",
+"trim": "#3a3a3c",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "cream-white flats, black window grilles, society wall with name board; map has 1 floor"
+},
+"46677": {
+"p": "1578734326889665",
+"sure": 3,
+"type": "flats",
+"wall": "#e3e0da",
+"trim": "#5f5a55",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "white flats, dark window recesses, black compound fence; at least 4 floors, map has 1"
+},
+"46678": {
+"p": "2061212521085529",
+"sure": 3,
+"type": "flats",
+"wall": "#ddd8cc",
+"trim": "#3a3a3c",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "cream-white flats, grilles, spiked gate; map has 1 floor"
+},
+"46679": {
+"p": "26361754933411482",
+"sure": 2,
+"type": "flats",
+"wall": "#8b8680",
+"trim": "#5a5c62",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "same grey flats"
+},
+"46680": {
+"p": "26361754933411482",
+"sure": 2,
+"type": "flats",
+"wall": "#8b8680",
+"trim": "#5a5c62",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "grey flats with grey window frames and jali; map has a one-storey block here"
+},
+"46727": {
+"p": "2306084016521808",
+"sure": 3,
+"type": "building_site",
+"wall": "#2f6fae",
+"trim": "#2a4f80",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "blue tin with tarp stalls in front"
+},
 "46872": {
 "p": "4415435058684347",
 "sure": 2,
@@ -1309,6 +1890,42 @@
 "age": "old",
 "ground": "plain",
 "note": "whitewashed huts with blue tarps on the roof"
+},
+"46880": {
+"p": "1902680334021981",
+"sure": 3,
+"floors": 2,
+"type": "shops",
+"wall": "#d6ab62",
+"trim": "#5f5047",
+"roof": "tile",
+"age": "old",
+"ground": "shops",
+"note": "end of the same yellow chawl with gable"
+},
+"46904": {
+"p": "1509252667046924",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#7a6a5a",
+"trim": "#d0a030",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "low row of food shops with yellow and red boards"
+},
+"46905": {
+"p": "1509252667046924",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#6a6a70",
+"trim": "#c8c4be",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "low shops at the junction"
 },
 "46954": {
 "p": "1286582232483586",
@@ -1366,6 +1983,50 @@
 "age": "worn",
 "ground": "parking",
 "note": "flats over parking, map has a one-storey block here"
+},
+"47135": {
+"p": "1180461550143669",
+"sure": 1,
+"type": "flats",
+"wall": "#cdbb9c",
+"trim": "#6f6258",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "cream flats partly seen behind stalls"
+},
+"47146": {
+"p": "2138509859914094",
+"sure": 2,
+"type": "shops",
+"wall": "#8a2f34",
+"trim": "#b9b3a6",
+"age": "worn",
+"ground": "shops",
+"note": "bank with red sign above a grey retaining wall, top cut off"
+},
+"47149": {
+"p": "919951373381856",
+"sure": 2,
+"type": "building_site",
+"wall": "#4f9ad0",
+"trim": "#d5d8d8",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "blue tin with white tin on top, old wall stubs"
+},
+"47175": {
+"p": "2029864304251840",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#6a6f62",
+"trim": "#8f8a80",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "small household-goods stall"
 },
 "47207": {
 "p": "1474486981348312",
@@ -1434,6 +2095,28 @@
 "ground": "wall",
 "note": "tall blue tin wall"
 },
+"47314": {
+"p": "1713621035847328",
+"sure": 1,
+"type": "other",
+"wall": "#d9a57a",
+"trim": "#3f3f46",
+"age": "worn",
+"ground": "wall",
+"note": "only its peach compound wall with black rail is visible"
+},
+"47315": {
+"p": "1562596364388921",
+"sure": 3,
+"floors": 1,
+"type": "shops",
+"wall": "#8f8578",
+"trim": "#5a4a40",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "same shop row, sacks stacked outside"
+},
 "47348": {
 "p": "1217585653156278",
 "sure": 2,
@@ -1445,6 +2128,18 @@
 "age": "worn",
 "ground": "shops",
 "note": "row of sheds with tin and tarp eaves"
+},
+"47453": {
+"p": "725690700609505",
+"sure": 3,
+"floors": 1,
+"type": "hut",
+"wall": "#6a5a50",
+"trim": "#a0604f",
+"roof": "tile",
+"age": "old",
+"ground": "plain",
+"note": "low house, tiled roof with blue tarp, tin eave"
 },
 "47534": {
 "p": "1275926526799915",
@@ -1492,6 +2187,39 @@
 "age": "old",
 "ground": "plain",
 "note": "low stained-plaster outhouse in a dirt yard"
+},
+"47697": {
+"p": "1078023634376782",
+"sure": 2,
+"type": "flats",
+"wall": "#cfd0bc",
+"trim": "#8a8a7c",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "pale cream flats behind trees"
+},
+"47700": {
+"p": "1283450690468749",
+"sure": 2,
+"type": "flats",
+"wall": "#d8c39c",
+"trim": "#8a7a5a",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "same cream flats"
+},
+"47701": {
+"p": "1078023634376782",
+"sure": 2,
+"type": "flats",
+"wall": "#dddcd8",
+"trim": "#4f4a4a",
+"roof": "flat",
+"age": "worn",
+"ground": "parking",
+"note": "white flats, brown strip, open parking at ground; at least 4 floors, map has 1"
 }
 },
 "e": [
@@ -2664,6 +3392,757 @@
 "footpath": "dirt",
 "barrier": "none",
 "divider": "none"
+},
+{
+"p": "884712857136766",
+"road": 7122,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "broken",
+"footpath": "concrete",
+"barrier": "wall",
+"divider": "none",
+"note": "peach wall behind footpath, autos parked"
+},
+{
+"p": "1713621035847328",
+"road": 7120,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "broken",
+"footpath": "concrete",
+"barrier": "wall",
+"divider": "none",
+"note": "peach wall with rail, police barricades"
+},
+{
+"p": "494181637078686",
+"road": 7334,
+"side": "left",
+"surface": "concrete",
+"tone": "brown",
+"edge": "plain",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "yellowblack",
+"note": "hedge on divider"
+},
+{
+"p": "2113767046033910",
+"road": 5932,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "1902680334021981",
+"road": 5933,
+"side": "right",
+"surface": "concrete",
+"tone": "brown",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none",
+"note": "bikes nose in"
+},
+{
+"p": "1435830337594845",
+"road": 7335,
+"side": "left",
+"edge": "plain",
+"footpath": "tiles",
+"barrier": "railing",
+"note": "round-pattern tiles, low wall with blue rail behind, black railing at kerb"
+},
+{
+"p": "26361754933411482",
+"road": 5204,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "yellowblack",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "none"
+},
+{
+"p": "922083463577880",
+"road": 5696,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "none",
+"note": "houses open straight on the lane, thin drain slab"
+},
+{
+"p": "1555767125331400",
+"road": 5696,
+"side": "left",
+"surface": "concrete",
+"tone": "brown",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "1200258408211142",
+"road": 5696,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "none",
+"note": "thin stone strip in front of doors"
+},
+{
+"p": "1170507575258544",
+"road": 5817,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "1162820132633225",
+"road": 5817,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "none",
+"note": "parked bikes"
+},
+{
+"p": "920214650387130",
+"road": 5817,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "wall",
+"divider": "none",
+"note": "old wall with blue tin sheet"
+},
+{
+"p": "4247111832205649",
+"road": 5933,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "903081712233545",
+"road": 5934,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "1562596364388921",
+"road": 7305,
+"side": "left",
+"surface": "concrete",
+"tone": "brown",
+"edge": "plain",
+"footpath": "concrete",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "1982357508920128",
+"road": 7308,
+"side": "left",
+"surface": "asphalt",
+"tone": "brown",
+"edge": "plain",
+"footpath": "tiles",
+"barrier": "railing",
+"divider": "concrete",
+"note": "round-pattern tiles, yellow guide strip"
+},
+{
+"p": "1416246456781603",
+"road": 5222,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "yellowblack",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "none",
+"note": "black railing"
+},
+{
+"p": "2007908196776600",
+"road": 5984,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "broken",
+"footpath": "dirt",
+"barrier": "wall",
+"divider": "none",
+"note": "wide dirt strip with parked bikes, green net over road"
+},
+{
+"p": "2029864304251840",
+"road": 7107,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "none",
+"note": "cars and stalls at edge"
+},
+{
+"p": "859084470045281",
+"road": 7258,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "none",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "none",
+"note": "white lane dashes, white tin behind"
+},
+{
+"p": "1383125010026462",
+"road": 5222,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "yellowblack",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "none",
+"note": "faded yellow-black kerb, black railing"
+},
+{
+"p": "1509252667046924",
+"road": 5980,
+"side": "left",
+"surface": "concrete",
+"tone": "brown",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "846541451354121",
+"road": 7279,
+"side": "right",
+"surface": "concrete",
+"tone": "brown",
+"edge": "plain",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "none",
+"note": "old stained yellow wall with jali behind"
+},
+{
+"p": "3422334157919421",
+"road": 7577,
+"side": "right",
+"surface": "concrete",
+"tone": "brown",
+"edge": "none",
+"footpath": "none",
+"barrier": "wall",
+"divider": "none",
+"note": "tall railway wall"
+},
+{
+"p": "1414763540278416",
+"road": 5272,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "railing",
+"divider": "none"
+},
+{
+"p": "1414763540278416",
+"road": 5272,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "tinblue",
+"divider": "none",
+"note": "cars parked against dark blue tin"
+},
+{
+"p": "2061212521085529",
+"road": 5272,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "none",
+"note": "black railing"
+},
+{
+"p": "2306084016521808",
+"road": 5272,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "none",
+"note": "shops open on the road"
+},
+{
+"p": "2306084016521808",
+"road": 5272,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "tinblue",
+"divider": "none",
+"note": "tarp stalls"
+},
+{
+"p": "1376106157330086",
+"road": 6752,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "none",
+"divider": "none",
+"note": "trucks parked"
+},
+{
+"p": "884014910885788",
+"road": 7578,
+"side": "right",
+"surface": "concrete",
+"tone": "brown",
+"edge": "none",
+"footpath": "none",
+"barrier": "wall",
+"divider": "none",
+"note": "trucks and cars parked"
+},
+{
+"p": "1578734326889665",
+"road": 5457,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "fence",
+"divider": "none",
+"note": "cars parked at society fence"
+},
+{
+"p": "1618852959121764",
+"road": 7254,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "tinblue",
+"divider": "concrete"
+},
+{
+"p": "1576160160051078",
+"road": 7475,
+"side": "right",
+"surface": "concrete",
+"tone": "brown",
+"edge": "none",
+"footpath": "none",
+"barrier": "wall",
+"divider": "none",
+"note": "black railway wall, parked cars"
+},
+{
+"p": "890189780751296",
+"road": 6803,
+"side": "left",
+"edge": "broken",
+"footpath": "paver",
+"barrier": "wall",
+"note": "concrete slab and paver, old wall"
+},
+{
+"p": "2160177338269277",
+"road": 6803,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "yellowblack",
+"note": "hedge on divider, water at kerb"
+},
+{
+"p": "879446151110916",
+"road": 7420,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "concrete",
+"barrier": "none",
+"divider": "none",
+"note": "asphalt strip then concrete apron"
+},
+{
+"p": "725690700609505",
+"road": 7422,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "844270008240945",
+"road": 5268,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none"
+},
+{
+"p": "830457789818694",
+"road": 5283,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "wall",
+"divider": "none"
+},
+{
+"p": "830457789818694",
+"road": 5283,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"divider": "none"
+},
+{
+"p": "841104438799210",
+"road": 5452,
+"side": "right",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "none",
+"note": "cars parked at the hall wall"
+},
+{
+"p": "1745026944298915",
+"road": 7093,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "yellowblack",
+"note": "hedge on divider"
+},
+{
+"p": "1790172532022599",
+"road": 7055,
+"side": "right",
+"surface": "asphalt",
+"tone": "brown",
+"edge": "broken",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "yellowblack",
+"note": "stall on footpath, tree trunk painted white and red"
+},
+{
+"p": "1226498122676519",
+"road": 5262,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "wall",
+"divider": "none",
+"note": "black and white striped wall at the canopy"
+},
+{
+"p": "800682258219118",
+"road": 4537,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "yellowblack",
+"footpath": "concrete",
+"barrier": "none",
+"divider": "none",
+"note": "steel bollards, metro viaduct over the road"
+},
+{
+"p": "1110791363777052",
+"road": 6719,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "none",
+"note": "burger kiosk with yellow board, not on the map"
+},
+{
+"p": "1180461550143669",
+"road": 6836,
+"side": "left",
+"surface": "asphalt",
+"tone": "brown",
+"edge": "plain",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "yellowblack",
+"note": "hedge on divider, wet and patched"
+},
+{
+"p": "1388576589725454",
+"road": 7059,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "tingreen",
+"divider": "yellowblack",
+"note": "green tin behind stalls, ribbed concrete apron"
+},
+{
+"p": "919951373381856",
+"road": 6709,
+"side": "left",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"note": "stone-pattern paver, black railing, blue tin behind"
+},
+{
+"p": "1088019483052615",
+"road": 6583,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "broken",
+"footpath": "none",
+"barrier": "none",
+"divider": "none",
+"note": "potholes, autos parked"
+},
+{
+"p": "1417754543807750",
+"road": 6724,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "none",
+"divider": "none",
+"note": "low wall with bamboo screen behind"
+},
+{
+"p": "237402159169574",
+"road": 4102,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "none",
+"note": "grey paver with yellow guide strip, steel railing with yellow top, blue-white tin behind"
+},
+{
+"p": "189570874094576",
+"road": 4526,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "hedge",
+"note": "steel bollards, railing with yellow top"
+},
+{
+"p": "268052812591161",
+"road": 4779,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "yellowblack",
+"footpath": "paver",
+"barrier": "none",
+"divider": "none",
+"note": "steel bollards, old tin on wall behind"
+},
+{
+"p": "247706164782831",
+"road": 4996,
+"side": "left",
+"surface": "concrete",
+"tone": "grey",
+"edge": "none",
+"footpath": "none",
+"barrier": "none",
+"divider": "yellowblack",
+"note": "concrete crash-barrier blocks"
+},
+{
+"p": "1308961529703161",
+"road": 4721,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "none",
+"note": "bollards, yellow guide strip, near the metro station"
+},
+{
+"p": "543133191529691",
+"road": 6573,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "none",
+"note": "black railing"
+},
+{
+"p": "3292525914279626",
+"road": 6809,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "none",
+"note": "flyover above the junction, steel bollards"
+},
+{
+"p": "1634272734859873",
+"road": 6557,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "none",
+"note": "stone-pattern paver, bollards"
+},
+{
+"p": "532967259627732",
+"road": 6553,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "broken",
+"footpath": "paver",
+"barrier": "none",
+"divider": "none",
+"note": "zigzag blocks, blue tin behind"
+},
+{
+"p": "1127167812487791",
+"road": 7024,
+"side": "left",
+"surface": "asphalt",
+"tone": "brown",
+"edge": "none",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "none",
+"note": "rubble and stalls under trees"
+},
+{
+"p": "1201157614511881",
+"road": 6701,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "none",
+"note": "black railing, blue tin behind"
+},
+{
+"p": "2138509859914094",
+"road": 6813,
+"side": "left",
+"edge": "plain",
+"barrier": "wall",
+"note": "grey retaining wall"
 }
 ]
 }
