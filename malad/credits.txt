@@ -26,7 +26,7 @@ SOFTWARE.
 
 Other walking figures: MakeHuman base mesh, CC0.
 Ground, wall and roof surfaces, leaves and skies: Poly Haven, CC0.
-Map: OpenStreetMap contributors (ODbL), Overture Maps, Microsoft building footprints. Heights: Google Open Buildings. Ground colour: Copernicus Sentinel-2.
+Map: OpenStreetMap contributors (ODbL), Overture Maps, Microsoft building footprints. Heights, and about 9,800 buildings missing from the maps: Google Open Buildings 2.5D Temporal (CC BY 4.0). Ground colour: Copernicus Sentinel-2.
 Rendering: three.js, MIT.
 Shop boards without a mapped name, facade detail, footfall and traffic are illustrative.
 
