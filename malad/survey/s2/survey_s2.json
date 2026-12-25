@@ -24,6 +24,54 @@
 "ground": "shops",
 "note": "Unity Heights shop podium, bright shop signs; 5-floor flats behind"
 },
+"14603": {
+"p": "905533761517210",
+"sure": 2,
+"floors": 2,
+"type": "shops",
+"wall": "#cfc9b8",
+"trim": "#5c5a55",
+"roof": "flat",
+"age": "old",
+"ground": "shops",
+"note": "old concrete block with bank branch and small shops, trees hide the upper part"
+},
+"14604": {
+"p": "2129570961017317",
+"sure": 1,
+"floors": 6,
+"type": "school",
+"wall": "#ecd9bd",
+"trim": "#b8473a",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "college, cream with red arches and columns; low red wall with black-gold grille; trees hide lower floors"
+},
+"14605": {
+"p": "2129570961017317",
+"sure": 2,
+"floors": 5,
+"type": "flats",
+"wall": "#d3cfc6",
+"trim": "#77706a",
+"roof": "flat",
+"age": "old",
+"ground": "plain",
+"note": "weathered white-grey flats with enclosed balconies"
+},
+"14610": {
+"p": "1103142201421329",
+"sure": 1,
+"floors": 8,
+"type": "flats",
+"wall": "#a89c90",
+"trim": "#6b5c58",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "beige-brown flats behind green fence and old wall; top is out of frame, map floor count kept"
+},
 "14616": {
 "p": "1097043003313823",
 "sure": 2,
@@ -47,6 +95,30 @@
 "age": "worn",
 "ground": "plain",
 "note": "footpath and railing run through this spot"
+},
+"14618": {
+"p": "1471098931555182",
+"sure": 2,
+"floors": 0,
+"type": "building_site",
+"wall": "#2f7fb8",
+"trim": "#b9b7b0",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "tall blue tin hoarding; the cream hall seen in 2025 is behind or gone"
+},
+"14622": {
+"p": "1149553804704130",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "blue tin hoarding, cobbler bench on footpath"
 },
 "14658": {
 "p": "1806080856847087",
@@ -156,6 +228,102 @@
 "ground": "plain",
 "note": "side road and footpath corner, no building"
 },
+"14841": {
+"p": "1832111151547296",
+"sure": 1,
+"floors": 1,
+"type": "shops",
+"wall": "#c9b48a",
+"trim": "#7a4a34",
+"roof": "sheet",
+"age": "worn",
+"ground": "shops",
+"note": "low shop fronts and bamboo-screened eatery"
+},
+"14843": {
+"p": "1777603023493401",
+"sure": 3,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "footpath beside blue tin fence on old wall"
+},
+"14846": {
+"p": "568829612857768",
+"sure": 2,
+"floors": 9,
+"type": "school",
+"wall": "#d9d6cc",
+"trim": "#b0453a",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "college block: white panels, red accents, grey stair tower; black and grey granite boundary wall. Not 17 floors"
+},
+"14849": {
+"p": "943569571880608",
+"sure": 1,
+"floors": 24,
+"type": "shopsflats",
+"wall": "#e2d8c4",
+"trim": "#1c4b7d",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "shop podium with steps and white columns, blue and red signs; top is out of frame, map floor count kept"
+},
+"14850": {
+"p": "1161993454974097",
+"sure": 1,
+"floors": 8,
+"type": "shopsflats",
+"wall": "#dfcfb8",
+"trim": "#5d4a42",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream flats above a row of shops; top is out of frame, map floor count kept"
+},
+"14853": {
+"p": "1713621726239154",
+"sure": 1,
+"floors": 7,
+"type": "shopsflats",
+"wall": "#d8d1c6",
+"trim": "#c0392b",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "off-white flats with red shop front; top is out of frame, map floor count kept"
+},
+"14854": {
+"p": "1636954134473531",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "footpath and tall blue tin hoarding"
+},
+"14856": {
+"p": "568829612857768",
+"sure": 2,
+"floors": 6,
+"type": "shopsflats",
+"wall": "#dccfae",
+"trim": "#8a7c64",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream-yellow flats, box grilles, shops at ground"
+},
 "43200": {
 "p": "862334303161733",
 "sure": 2,
@@ -180,6 +348,30 @@
 "ground": "plain",
 "note": "petrol station, blue canopy"
 },
+"43338": {
+"p": "9535274973159736",
+"sure": 1,
+"floors": 6,
+"type": "shopsflats",
+"wall": "#e9e3d6",
+"trim": "#3f3a38",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream flats with dark window hoods over a shop row, brown podium at north end"
+},
+"43339": {
+"p": "1594496428353841",
+"sure": 2,
+"floors": 6,
+"type": "shopsflats",
+"wall": "#e6e0d3",
+"trim": "#3f3a38",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream flats, dark hoods; corner restaurant with curved brown-black glass front"
+},
 "45345": {
 "p": "1108784910829298",
 "sure": 2,
@@ -191,6 +383,18 @@
 "age": "worn",
 "ground": "plain",
 "note": "open tarmac beside a compound wall"
+},
+"47108": {
+"p": "2154520065422975",
+"sure": 1,
+"floors": 1,
+"type": "shed",
+"wall": "#4b4745",
+"trim": "#8e8a84",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "dark stalls behind"
 },
 "47134": {
 "p": "2154520065422975",
@@ -372,6 +576,18 @@
 "ground": "plain",
 "note": "footpath; blue and white tin fence on old brick wall"
 },
+"47151": {
+"p": "1457268588567063",
+"sure": 3,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "paved forecourt with steps"
+},
 "47152": {
 "p": "1613381639574754",
 "sure": 3,
@@ -383,6 +599,18 @@
 "age": "old",
 "ground": "shutters",
 "note": "teal and black locked stall, white tarpaulin"
+},
+"47160": {
+"p": "1161993454974097",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#40625c",
+"trim": "#b0282a",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "shop row with green and red signs"
 },
 "47161": {
 "p": "1177801160360234",
@@ -468,6 +696,66 @@
 "ground": "shutters",
 "note": "row of brown roller shutters, white posts"
 },
+"47238": {
+"p": "568829612857768",
+"sure": 3,
+"floors": 1,
+"type": "shops",
+"wall": "#d8d2c4",
+"trim": "#3a2c30",
+"roof": "flat",
+"age": "worn",
+"ground": "shutters",
+"note": "brown roller shutters under a dark ribbed fascia"
+},
+"47239": {
+"p": "1154014249285326",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "footpath corner with juice cart and tree"
+},
+"47240": {
+"p": "1471098931555182",
+"sure": 2,
+"floors": 1,
+"type": "hut",
+"wall": "#b59a72",
+"trim": "#5a2a22",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "ruined plaster hut with blue tarpaulin beside the hoarding"
+},
+"47241": {
+"p": "29327657930257635",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "footpath; blue tin beside old wall with balusters"
+},
+"47242": {
+"p": "1439136107747441",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "footpath; old wall with balusters"
+},
 "47243": {
 "p": "1432523924936377",
 "sure": 2,
@@ -479,6 +767,18 @@
 "age": "worn",
 "ground": "shops",
 "note": "yellow stationery and xerox stalls, awning, paved yard in front"
+},
+"47244": {
+"p": "3599389910234654",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "closed off by green tin fence in 2026; paved yard in 2025"
 },
 "47245": {
 "p": "1484949873732233",
