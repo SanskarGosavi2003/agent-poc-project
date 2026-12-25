@@ -46,6 +46,12 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - corner.sh compares with the pictures. Check run: 2 of 40 posts passed through, at (1145,-196) and (1225,-222), not in the new work; vehicle overlaps 11 in 4,228 (was 2 in 3,624), counted around (1300,-160).
 - Daftary Road end of the lane: pictures k200, k192, k184 (Bata, Anupam, Sweet Drip kiosk) look west along Daftary Road; that front is building 20822.
 
+### up66, up67 (whole buildings and gallis of Khandwala Lane)
+- up66: settlement east of the lane, z -408 to -300, 107 roofs traced from the overhead (list R). Gallis open at z -359 (beside the temple) and z -329 (concrete gate). solidBox adds a house to the collision grid without a building entry. Estimated: heights, doors, windows, inner paving.
+- up67: `shell(a,b,up,{f:'fblr',...})` puts window grids, slabs, pipes, parapet, stair head and tanks on the sides and roof of a traced row. Use it for every row on later roads: a row is not done while its back is a blank box. Outline corners must run the same way round as the neighbours in buildings.json, or windows face inwards.
+- outl.js + outl.py: page outlines over the overhead picture (best way to find wrong buildings). gridtop.py: metre grid. The overhead has 3.54 px per metre at most. Tall roofs lean about 2 m east and 3 to 4 m south in it. Flyover view is flat here: no 3D buildings, so heights come from street pictures only.
+- Web search for the societies' photos gave nothing usable (2026-12-26).
+
 ### up65 (vehicle steering)
 - Traffic near the viewer steers like a vehicle: the back axle rolls along the heading, the heading changes only with distance rolled, turning circle per type in TURN_R. Never set c.ry directly for a moving vehicle. Small bends close together count as one. Vehicles avoid dead ends and no longer turn round on the spot there. Roads are not changed.
 - slip.js: pivot (turning circle under 1.5 m), dv1..dv4.5 (metres off the lane), ins (inside a building), s30 (moving more than 30 degrees off the heading). PAGE=file compares another build. Before: pivot 3481, s30 261, fastest turn 3.76 rad/s. After: 0, 0, 1.82.

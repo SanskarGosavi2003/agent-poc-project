@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const D=__dirname+'/..',N=__dirname+'/node_modules/three/';
+(async()=>{const srv=http.createServer((q,r)=>{const f=D+(q.url=='/'?'/index.html':q.url);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':/html$/.test(f)?'text/html':/webp$/.test(f)?'image/webp':'application/json'});r.end(b)})}).listen(0);
+const b=await chromium.launch({args:['--use-angle=metal']}),p=await b.newPage();await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({path:N+r.request().url().split('0.170.0/')[1],contentType:'text/javascript'}));
+await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>window.__city,null,{timeout:60000});
+console.log(JSON.stringify(await p.evaluate(()=>{const c=__city,o=[];for(let i=0;i<5000000&&0;i++);return c.BL?c.BL.map((b,i)=>[i,b[0],b[1],b[5]]).filter(b=>b[3][0]>10300&&b[3][0]<12100&&b[3][1]>-4300&&b[3][1]<-1600):'none'})));await b.close();srv.close()})()
