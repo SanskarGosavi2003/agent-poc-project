@@ -1,5 +1,5 @@
 # det.py tag part parts : text boxes + readings per photo -> ocr2/<id>.json
-import sys,json,os,cv2,numpy as np
+import sys,json,os,cv2,numpy as np;cv2.setNumThreads(1)
 from rapidocr_onnxruntime import RapidOCR
 tag,a,n=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);e=RapidOCR(intra_op_num_threads=1,det_model_path=None,det_limit_side_len=1408,det_limit_type='max',det_box_thresh=.45,text_score=.0)
 e.text_detector.postprocess_op.box_thresh=.45

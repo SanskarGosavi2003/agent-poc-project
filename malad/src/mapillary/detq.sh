@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/559722869345/scratchpad/mly; for t in mar chi gak aba mat kri pad lnk; do for k in 0 1 2 3; do OMP_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 taskset -c $k python3 det.py $t $k 4 2>/dev/null & done; wait; echo $t done $(date +%T); done

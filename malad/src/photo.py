@@ -23,6 +23,7 @@ for t in TAGS:
         b=K[k];h_,w_=cv2.imread(M+b['f']).shape[:2];x0,t0,x1,t1=c[0]*w_,c[1]*h_,c[2]*w_,c[3]*h_
         # crop decides where the board sits: 64 px per metre, west side of the road reads with z decreasing
         b=dict(b,w=(x1-x0)/64,h=(t1-t0)/64,y=b['a3']-(t0+t1)/128,z=b['a0']+(x0+x1)/128 if b['side']>0 else b['a2']-(x0+x1)/128)
+        if 'u' in b:u=b['u'];b['x'],b['z']=b['x']*u[1]+b['z']*u[0],-b['x']*u[0]+b['z']*u[1]
         C.append((b,[int(x0),int(t0),int(x1),int(t1)]))
 C.sort(key=lambda c:-c[0]['w']*c[0]['h'])
 for b,ed in C:
