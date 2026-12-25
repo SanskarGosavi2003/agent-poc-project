@@ -338,6 +338,17 @@
 "ground": "wall",
 "note": "cream flats with louvres behind stained wall; top cut off, map has 1 floor"
 },
+"14267": {
+"p": "894951189540559",
+"sure": 2,
+"type": "other",
+"wall": "#d9d0a0",
+"trim": "#a8483c",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "peeling cream-yellow building, red parapet line, behind old wall"
+},
 "14354": {
 "p": "879446151110916",
 "sure": 2,
@@ -503,6 +514,48 @@
 "ground": "shops",
 "note": "beige stone front with big dark glass, bank at ground; top cut off, map has 3 floors"
 },
+"14755": {
+"p": "1793583475088437",
+"sure": 2,
+"floors": 1,
+"type": "other",
+"wall": "#d9702c",
+"trim": "#3f5a3a",
+"age": "worn",
+"ground": "plain",
+"note": "orange public toilet front behind plants"
+},
+"14761": {
+"p": "653108014040861",
+"sure": 3,
+"type": "shops",
+"wall": "#e8e2d4",
+"trim": "#2a2c2e",
+"age": "worn",
+"ground": "shops",
+"note": "cream wall with white window cage, dark shopfronts and shutters on a raised step"
+},
+"14790": {
+"p": "1308676398066016",
+"sure": 2,
+"type": "shops",
+"wall": "#dcdedd",
+"trim": "#2f7fb0",
+"age": "new",
+"ground": "shops",
+"note": "glass shopfronts on a raised black step, top cut off"
+},
+"14794": {
+"p": "1793583475088437",
+"sure": 2,
+"type": "office",
+"wall": "#7a7068",
+"trim": "#4f4a46",
+"roof": "flat",
+"age": "new",
+"ground": "plain",
+"note": "dark slatted office block; top cut off, map has 1 floor"
+},
 "14800": {
 "p": "1201157614511881",
 "sure": 3,
@@ -547,17 +600,6 @@
 "age": "worn",
 "ground": "shops",
 "note": "cream-orange flats with red lattice shaft, chemist and sweet shop below; top cut off"
-},
-"14853": {
-"p": "1388576589725454",
-"sure": 1,
-"type": "glass",
-"wall": "#6f8fa3",
-"trim": "#d8dcde",
-"roof": "flat",
-"age": "new",
-"ground": "plain",
-"note": "blue-grey glass office with white bands, seen far left, may stand further back"
 },
 "15083": {
 "p": "1546854879979165",
@@ -1169,7 +1211,7 @@
 },
 "17202": {
 "p": "26361754933411482",
-"sure": 2,
+"sure": 1,
 "type": "building_site",
 "wall": "#e4e4e2",
 "trim": "#a68a5a",
@@ -1353,6 +1395,41 @@
 "age": "old",
 "ground": "shutters",
 "note": "long two-storey row, balcony all along, blue and yellow"
+},
+"21570": {
+"p": "1358553145469611",
+"sure": 3,
+"floors": 2,
+"type": "hut",
+"wall": "#a8905f",
+"trim": "#7d7a74",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "dull yellow two-storey chawl, tin eave with stalls below"
+},
+"21576": {
+"p": "1358553145469611",
+"sure": 2,
+"floors": 2,
+"type": "hut",
+"wall": "#9aa6b0",
+"trim": "#7d7a74",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "grey-blue tin upper room"
+},
+"21646": {
+"p": "1569987287465698",
+"sure": 2,
+"type": "flats",
+"wall": "#dfe4ea",
+"trim": "#7fb4d8",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "white flats with light blue strip behind tin fence; at least 5 floors"
 },
 "22273": {
 "p": "860583493348314",
@@ -1619,6 +1696,29 @@
 "ground": "parking",
 "note": "metro station, dark grey slatted sides on tall pillars"
 },
+"44710": {
+"p": "1544990636704681",
+"sure": 3,
+"floors": 1,
+"type": "shed",
+"wall": "#2f8fd6",
+"trim": "#8a8f94",
+"roof": "sheet",
+"age": "worn",
+"ground": "plain",
+"note": "blue tin shed with sloping sheet roof, iron gate; map has 6 floors"
+},
+"45192": {
+"p": "1401549828192470",
+"sure": 2,
+"type": "flats",
+"wall": "#b9bcc4",
+"trim": "#7a6a62",
+"roof": "flat",
+"age": "old",
+"ground": "plain",
+"note": "grey flats, brown window grilles and hoods; photo is blurred, at least 3 floors"
+},
 "46433": {
 "p": "1529621481650862",
 "sure": 2,
@@ -1630,17 +1730,6 @@
 "age": "worn",
 "ground": "parking",
 "note": "white car ramp on pillars"
-},
-"46471": {
-"p": "853917190780527",
-"sure": 1,
-"type": "tower",
-"wall": "#e6d8b8",
-"trim": "#cfc2a4",
-"roof": "flat",
-"age": "new",
-"ground": "plain",
-"note": "cream tower seen above trees, about 17 floors, maybe further back than this mark"
 },
 "46510": {
 "p": "661677562669574",
@@ -2016,6 +2105,51 @@
 "ground": "wall",
 "note": "blue tin with white tin on top, old wall stubs"
 },
+"47161": {
+"p": "1047237317460890",
+"sure": 2,
+"type": "glass",
+"wall": "#a9bcbb",
+"trim": "#d8dcda",
+"roof": "flat",
+"age": "new",
+"ground": "plain",
+"note": "tall curved glass front with white frames; top cut off, map has 1 floor"
+},
+"47162": {
+"p": "2133709483730975",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#d9d9d6",
+"trim": "#a83a34",
+"roof": "sheet",
+"age": "worn",
+"ground": "shops",
+"note": "small white kiosk with blue tarp roof beside a dark gate"
+},
+"47165": {
+"p": "562209266246465",
+"sure": 2,
+"floors": 1,
+"type": "shed",
+"wall": "#4a78a0",
+"trim": "#2f62a8",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "blue tin and tarp shed under a big tree"
+},
+"47171": {
+"p": "2073470619749467",
+"sure": 3,
+"type": "shops",
+"wall": "#dfe3e0",
+"trim": "#c0392f",
+"age": "new",
+"ground": "shops",
+"note": "glass chemist front with red sign band, raised step"
+},
 "47175": {
 "p": "2029864304251840",
 "sure": 2,
@@ -2094,16 +2228,6 @@
 "age": "new",
 "ground": "wall",
 "note": "tall blue tin wall"
-},
-"47314": {
-"p": "1713621035847328",
-"sure": 1,
-"type": "other",
-"wall": "#d9a57a",
-"trim": "#3f3f46",
-"age": "worn",
-"ground": "wall",
-"note": "only its peach compound wall with black rail is visible"
 },
 "47315": {
 "p": "1562596364388921",
@@ -4143,6 +4267,147 @@
 "edge": "plain",
 "barrier": "wall",
 "note": "grey retaining wall"
+},
+{
+"p": "1031435515672336",
+"road": 6823,
+"side": "left",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "wall",
+"note": "white wall with black rail, stone-pattern paver, kerb planters"
+},
+{
+"p": "2133709483730975",
+"road": 6823,
+"side": "left",
+"surface": "asphalt",
+"tone": "brown",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "none",
+"note": "stone-pattern paver, black railing"
+},
+{
+"p": "1748955379553415",
+"road": 6847,
+"side": "right",
+"edge": "plain",
+"footpath": "paver",
+"note": "stone-pattern paver, kiosk on footpath"
+},
+{
+"p": "1866376997872670",
+"road": 7014,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"divider": "yellowblack",
+"note": "hedge on divider, stone-pattern paver, black railing"
+},
+{
+"p": "1793583475088437",
+"road": 6729,
+"side": "left",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"note": "stone-pattern paver, shop step"
+},
+{
+"p": "562209266246465",
+"road": 7050,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "none",
+"divider": "none",
+"note": "tree trunk painted white and red, festival gate"
+},
+{
+"p": "1120530743958548",
+"road": 6729,
+"side": "left",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"note": "park fence with metal art on low wall, tree in kerbed bed, black railing"
+},
+{
+"p": "1047237317460890",
+"road": 7274,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "none",
+"footpath": "concrete",
+"barrier": "none",
+"divider": "none",
+"note": "cracked old surface"
+},
+{
+"p": "534659209115759",
+"road": 7274,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "broken",
+"footpath": "dirt",
+"barrier": "none",
+"divider": "concrete",
+"note": "hedge on divider, brown dirt shoulder"
+},
+{
+"p": "1308676398066016",
+"road": 6729,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "yellowblack",
+"note": "hedge on divider, black railing"
+},
+{
+"p": "653108014040861",
+"road": 6853,
+"side": "left",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "concrete",
+"barrier": "railing",
+"divider": "concrete",
+"note": "black railing, hedge on divider"
+},
+{
+"p": "2073470619749467",
+"road": 6849,
+"side": "left",
+"surface": "asphalt",
+"tone": "brown",
+"edge": "plain",
+"footpath": "concrete",
+"barrier": "railing",
+"note": "black railing, trees in kerbed beds"
+},
+{
+"p": "1155715690292813",
+"road": 6703,
+"side": "right",
+"surface": "asphalt",
+"tone": "grey",
+"edge": "plain",
+"footpath": "paver",
+"barrier": "railing",
+"note": "leaning tree in footpath, red wall with iron fence behind"
 }
 ]
 }
