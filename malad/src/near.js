@@ -1,0 +1,5 @@
+// what is round a jam: roads and buildings near points
+const fs=require('fs'),D='/home/user/agent-poc-project/malad/';const R=JSON.parse(fs.readFileSync(D+'roads.json')),B=JSON.parse(fs.readFileSync(D+'buildings.json'));const rd=Array.isArray(R)?R:R.roads||R.r,bl=Array.isArray(B)?B:B.b||B.buildings;
+const sd=(x,z,a,b,c,d)=>{const X=c-a,Z=d-b,t=Math.max(0,Math.min(1,((x-a)*X+(z-b)*Z)/(X*X+Z*Z||1)));return Math.hypot(a+X*t-x,b+Z*t-z)};
+for(const[x,z]of JSON.parse(process.argv[2])){console.log('##',x,z);rd.forEach((r,i)=>{const c=r[5];let m=1e9,at=0;for(let k=0;k<c.length-2;k+=2){const d=sd(x,z,c[k]/10,c[k+1]/10,c[k+2]/10,c[k+3]/10);if(d<m){m=d;at=k/2}}if(m<9)console.log(' road',i,'k'+r[2],'w'+(r[7]/10),'d'+m.toFixed(1),'seg',at,'/',c.length/2-1,'nodes',r[0],r[1],c.length<14?JSON.stringify(c.map(v=>v/10)):'')});
+bl.forEach((b,i)=>{const c=b[5];let m=1e9;for(let k=0,j=c.length-2;k<c.length;j=k,k+=2)m=Math.min(m,sd(x,z,c[j]/10,c[j+1]/10,c[k]/10,c[k+1]/10));if(m<2.5)console.log(' bld',i,'h'+b[1]/10,'d'+m.toFixed(2),JSON.stringify(c.map(v=>v/10)).slice(0,170))})}

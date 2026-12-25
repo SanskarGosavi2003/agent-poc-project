@@ -1,0 +1,13 @@
+// how rough is the ride? walks every road's lane line every .5 m and measures vertical kinks and steps
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const D='/home/user/agent-poc-project/malad',N=__dirname+'/../city/node_modules/three/';
+(async()=>{const srv=http.createServer((q,r)=>{const f=D+(q.url=='/'?'/index.html':q.url);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':/html$/.test(f)?'text/html':'application/json'});if(f.endsWith('index.html'))b=(''+b).replace('window.__city={','window.__city={DE,RD,nodes,eAt,');r.end(b)})}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:320,height:240}});p.on('pageerror',e=>console.log('PAGEERR',(e.stack||''+e).slice(0,400)));
+await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({path:N+r.request().url().split('0.170.0/')[1],contentType:'text/javascript'}));
+await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>window.__city,null,{timeout:40000});
+console.log(await p.evaluate(()=>{const c=__city,S={},W=[],J=[],G=[];const o={};
+ for(const e of c.DE){if(e.k>5||e.op&&e.rev)continue;const s0=S[e.k]??={km:0,step:0,kink:0,steep:0,sq:0,n:0};const line=[];const f=e.of?.[0]||0;let y=null;for(let s=.2;s<e.L;s+=.5){c.eAt(e,s,o);if(y==null)y=o.y;const q=c.surf(o.x-o.dz*f,o.z+o.dx*f,y);y=q.y;line.push([y-(q.h||0),o.x,o.z,q.r===e.r])}
+  s0.km+=e.L/1000;let last=-99;for(let i=1;i<line.length;i++){const d=line[i][0]-line[i-1][0];if(Math.abs(d)>.07){s0.step++;if(i-last>8){last=i;J.push([Math.abs(d).toFixed(2),e.k,line[i][1]|0,line[i][2]|0,line[i][3],line[i-1][3],e.r[6]?'deck':''])}}if(Math.abs(d)>.05)s0.steep++;if(i>1){const k=line[i][0]-2*line[i-1][0]+line[i-2][0];s0.sq+=k*k;s0.n++;if(Math.abs(k)>.02)s0.kink++}}
+  // join with next
+  for(const n of c.nodes[e.b].out){if(n===e.op||n.k>5)continue;c.eAt(e,e.L,o);const a=o.y;c.eAt(n,0,o);if(Math.abs(o.y-a)>.05)G.push([+(o.y-a).toFixed(2),e.k,n.k,o.x|0,o.z|0])}}
+ for(const k in S){const s=S[k];s.km=+s.km.toFixed(1);s.stepkm=+(s.step/s.km).toFixed(1);s.kinkkm=+(s.kink/s.km).toFixed(1);s.steeppc=+(s.steep/s.n*100).toFixed(1);s.rms=+(Math.sqrt(s.sq/s.n)*1000).toFixed(1);delete s.sq}
+ J.sort((a,b)=>b[0]-a[0]);G.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));return Object.entries(S).map(a=>a[0]+' '+JSON.stringify(a[1])).join('\n')+'\nsteps '+J.length+'\n'+J.filter((_,i)=>i%Math.ceil(J.length/16)==0).map(j=>j.join(' ')).join('\n')+'\njoin gaps '+G.length+' '+JSON.stringify(G.slice(0,14))}));await b.close();srv.close()})().catch(e=>{console.log(e.message.slice(0,500));process.exit(1)})
