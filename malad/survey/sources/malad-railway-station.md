@@ -8,6 +8,8 @@ Hex colours marked * are medians sampled from the still, so they include its lig
 ## Layout
 - [M] Centre (693,-16). At y -20 five tracks at x 711, 716, 730, 734 and 746, running north to south.
 - [R] Ground-level station; coordinates 19.1870 N, 72.8489 E.
+- [R] **Changed in 2024:** a new line was laid on the west side, the slow northbound platform became an island platform, and all lines moved one place west so that the old fifth line became the sixth. The project map has five tracks at y -20, so one is probably missing on the west side.
+- [R] Planned or under way, completion not confirmed: a new platform at the west edge, a wider north footbridge with double stairs and escalator, a wider landing on the middle footbridge. That makes three footbridges: south, middle, north.
 - [M] The gap of about 13 m between x 716 and x 730 is room for one island platform.
 
 ## Platforms
@@ -24,7 +26,7 @@ Hex colours marked * are medians sampled from the still, so they include its lig
 - [E] About 0.9 m across.
 
 ## Foot bridges
-- [R] South bridge: **49.50 m long, 10 m wide, three spans** (opened around January 2021).
+- [R] South bridge: **49.50 m long, 10 m wide, three spans** (opened around January 2021). It links the east end of the station with platforms 1, 2 and 3.
 - [S] South bridge finish: polished speckled grey granite #8E8E87* with a black granite strip #42413D* down the middle.
 - [S] In the same report's picture, sky-blue steel columns at the stairs: #2D4C5F* at night, about #5FA3C4 by day [E].
 - [S] Stair (another video of the station): blue railings with diagonal bars, white posts, corrugated roof on light steel trusses, dark treads.
@@ -36,6 +38,7 @@ Hex colours marked * are medians sampled from the still, so they include its lig
 - [S] Left of the temple: low shops, white boards with red lettering, परमानन्द / Parmanand. Blue tarpaulin roofs.
 - [S] In front: cloth stalls with bright hanging textiles and umbrellas. BEST bus, single deck, red below and pale grey above.
 - [S] Station edge: railings banded red and blue, red planter boxes, green shrubs, a small white-domed structure to the right.
+- [R] An escalator on the west side opened in early 2019 (search result only).
 - [M] Kasturba Road (6 m) runs along the west side; SV Road is about 160 m further west.
 - [R] Anand Road, near the west side: originally 13.40 m wide, squeezed to 10 m by shops, later widened again (year not checked); 650 m long.
 
@@ -57,5 +60,7 @@ Viewed 25 December 2026. YouTube: only the public preview stills were looked at,
 - https://commons.wikimedia.org/wiki/Category:Malad_railway_station : name boards (one image opened)
 - https://en.wikipedia.org/wiki/Malad_railway_station
 - https://www.mumbailive.com/en/transport/wr-opened-new-fob-at-malad-railway-station-in-mumbai-59851 : south bridge size and finish
+- https://www.railpost.in/6th-line-western-railways-project-to-commission-goregaon-kandivali-stretch-starts-27th-august/ : track shift
+- https://indiarailinfo.com/station/news/news-malad-mdd/8591 : planned footbridge and platform works (read as a search summary; the site refused direct access)
 - https://www.mumbailive.com/en/civic/bmc-widens-road-near-malad-railway-station-80548 : Anand Road
 - https://www.inkl.com/news/maharashtra-govt-stays-bmc-plan-for-rs-15-crore-skywalk-at-malad : skywalk plan stayed
