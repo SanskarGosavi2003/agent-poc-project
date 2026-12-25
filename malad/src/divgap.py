@@ -3,7 +3,7 @@ import json,math,numpy as np
 from shapely.geometry import LineString,Point
 from shapely import STRtree
 O='/home/user/agent-poc-project/malad/roads.json';R=json.load(open(O));G=1.1
-C=[i for i,r in enumerate(R) if r[2] in(1,2) and r[3] and r[4] not in('Link Road','Western Express Highway') and not (r[6] if len(r)>6 else 0) and len(r[5])>3]
+C=[i for i,r in enumerate(R) if r[2] in(1,2,3) and r[3] and r[4] not in('Link Road','Western Express Highway') and not (r[6] if len(r)>6 else 0) and len(r[5])>3]
 L=[LineString([(R[i][5][k]/10,R[i][5][k+1]/10) for k in range(0,len(R[i][5]),2)]) for i in C];T=STRtree(L);W0={i:(R[i][7] if len(R[i])>7 and R[i][7] else 80)/10 for i in C};n=0;w=dict(W0)
 for a,i in enumerate(C):
     l=L[a];D=[]

@@ -6,20 +6,29 @@ from tags import TAGS
 from shapely.geometry import Polygon,LineString,Point
 from shapely import STRtree
 tag,part,parts=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);os.makedirs('bd',exist_ok=True)
-P={o[0]:o for o in json.load(open('pts.json'))};M=json.load(open(f'meta_{tag}.json'));L=[];HW=[]
+P={o[0]:o for o in json.load(open('pts.json'))};M=json.load(open(f'meta_{tag}.json'));L=[];HW=[];HD=[]
 for r in json.load(open(O_+'roads.json')):
-    if r[4] in TAGS[tag]:
+    if r[2]<7 and (tag not in TAGS or r[4] in TAGS[tag]) and not (len(r)>6 and r[6]):
         c=r[5]
         for i in range(0,len(c)-2,2):
             a,b=np.array(c[i:i+2])/10,np.array(c[i+2:i+4])/10;n=max(1,int(np.hypot(*(b-a))/5));L+=[a+(b-a)*k/n for k in range(n)]
-            HW+=[(r[7] if len(r)>7 and r[7] else 80)/20]*n
-L=np.array(L);HW=np.array(HW)
+            HD+=[(b-a)/(np.hypot(*(b-a))+1e-9)]*n;HW+=[(r[7] if len(r)>7 and r[7] else 80)/20]*n
+L=np.array(L);HW=np.array(HW);HD=np.array(HD)
 BG=[Polygon([(c[i]/10,c[i+1]/10) for i in range(0,len(c),2)]).buffer(0) for c in (b[5] for b in json.load(open(O_+'buildings.json'))) if len(c)>5];BT=STRtree(BG)
 CL=load(tag)[1]
+def same(s0,u,R):
+    # samples of this road only: same heading, close to the line through s0
+    d=L-s0;al=d@u;la=abs(d[:,0]*u[1]-d[:,1]*u[0]);return (abs(al)<R)&(la<13+.25*abs(al))&(abs(HD@u)>.85)
 left=[i for i in M if i in P and os.path.exists(f'ocr2/{i}.json')];CH=[]
 while left:
-    s0=np.array([P[left[0]][1],P[left[0]][2]]);s0=L[np.hypot(*(L-s0).T).argmin()];near=L[np.hypot(*(L-s0).T)<70];q=near-near.mean(0);w_,v_=np.linalg.eigh(q.T@q);u=v_[:,1];u=u if u[1]>0 else -u
-    ins=[i for i in left if abs((np.array([P[i][1],P[i][2]])-s0)@u)<50 and np.hypot(P[i][1]-s0[0],P[i][2]-s0[1])<75] or [left[0]];CH.append((s0,u,ins));S_=set(ins);left=[i for i in left if i not in S_]
+    p0=np.array([P[left[0]][1],P[left[0]][2]]);k0=np.hypot(*(L-p0).T).argmin();s0=L[k0];u=HD[k0];g=same(s0,u,70);q=L[g]-L[g].mean(0);w_,v_=np.linalg.eigh(q.T@q)
+    if g.sum()>5:u=v_[:,1]
+    u=u if u[1]>0 else -u;ins=[]
+    for i in left:
+        p=np.array([P[i][1],P[i][2]])-s0
+        if abs(p@u)<50 and abs(p[0]*u[1]-p[1]*u[0])<16+.12*abs(p@u):ins.append(i)
+    if left[0] not in ins:ins.append(left[0])
+    CH.append((s0,u,ins));S_=set(ins);left=[i for i in left if i not in S_]
 print(tag,'stretches',len(CH)) if part==0 else 0
 out=[];n=0;K=64
 class LC:
@@ -50,7 +59,7 @@ def ray(c,u,v):
         r=a*a+b*b;d=1+r*(c.k1+r*c.k2);a,b=x/d,y/d
     e=c.R.T@np.array([a,b,1.]);X,Z=TL(e[0],-e[1],c.u);return np.array([X,e[2],Z])
 for s0,U,INS in CH[part::parts]:
-    d=np.hypot(*(L-s0).T)<150;Lx,Lz=TL(L[d,0],L[d,1],U);hw=HW[d];g=abs(Lx-TL(*s0,U)[0])<45;Lx,Lz,hw=Lx[g],Lz[g],hw[g];zz=np.arange(Lz.min()-30,Lz.max()+30,5.);X=np.array([np.mean(Lx[np.argsort(abs(Lz-z))[:6]]) for z in zz]);X=np.convolve(np.pad(X,3,'edge'),np.ones(7)/7,'valid');cx_=lambda z:np.interp(z,zz,X)
+    d=same(s0,U,130);Lx,Lz=TL(L[d,0],L[d,1],U);hw=HW[d];zz=np.arange(Lz.min()-30,Lz.max()+30,5.);X=np.array([np.mean(Lx[np.argsort(abs(Lz-z))[:6]]) for z in zz]);X=np.convolve(np.pad(X,3,'edge'),np.ones(7)/7,'valid');cx_=lambda z:np.interp(z,zz,X)
     half=float(np.median(abs(Lx-cx_(Lz))+hw));WD={};PC={}
     for ci in {M[i].get('cl') for i in INS}:
         if ci not in CL:continue
