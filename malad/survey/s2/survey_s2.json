@@ -24,6 +24,18 @@
 "ground": "shops",
 "note": "Unity Heights shop podium, bright shop signs; 5-floor flats behind"
 },
+"14616": {
+"p": "1097043003313823",
+"sure": 2,
+"floors": 2,
+"type": "shopsflats",
+"wall": "#dcd8cd",
+"trim": "#6f675b",
+"roof": "flat",
+"age": "old",
+"ground": "shops",
+"note": "whitewashed chawl with salon and clinic signs; bright kiosk in front"
+},
 "14617": {
 "p": "1144776241345053",
 "sure": 2,
@@ -35,6 +47,18 @@
 "age": "worn",
 "ground": "plain",
 "note": "footpath and railing run through this spot"
+},
+"14658": {
+"p": "1806080856847087",
+"sure": 3,
+"floors": 3,
+"type": "shopsflats",
+"wall": "#d9cda0",
+"trim": "#6b5d47",
+"roof": "flat",
+"age": "old",
+"ground": "shops",
+"note": "cream-yellow corner block, stained, shop awnings, mobile mast on roof"
 },
 "14659": {
 "p": "859186732744148",
@@ -59,6 +83,18 @@
 "age": "worn",
 "ground": "shops",
 "note": "green 2-floor block and small mosque with green-white minarets, stalls in front"
+},
+"14669": {
+"p": "859186732744148",
+"sure": 2,
+"floors": 3,
+"type": "shopsflats",
+"wall": "#e9e6d8",
+"trim": "#34312e",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream 3-floor block, dark window hoods, shops below; first floor on"
 },
 "14755": {
 "p": "475948928828454",
