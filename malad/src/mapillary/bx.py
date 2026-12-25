@@ -27,8 +27,8 @@ def ray(c,u,v):
     e=c.R.T@np.array([a,b,1.]);return np.array([e[0],e[2],-e[1]])
 K=64;out=[];n=0
 for i,m in M.items():
-    if i not in P or not z0<=P[i][2]<z1 or not os.path.exists(f'ocr/{i}.json'):continue
-    T=[t for t in json.load(open(f'ocr/{i}.json'))]
+    if i not in P or not z0<=P[i][2]<z1 or not os.path.exists(f'ocr2/{i}.json'):continue
+    T=[t for t in json.load(open(f'ocr2/{i}.json'))]
     if not T:continue
     c=Cam(m,1.55);im=None;cl0=c.x-cx_(c.z);boxes={}
     for q,t,s in T:
@@ -63,7 +63,7 @@ for i,m in M.items():
             if im is None:
                 im=cv2.imread(f'im/{i}.jpg')
                 if im is None or im[:len(im)*6//10].mean()<72:break
-            a=[R[0]-1.6,R[1]-.9,R[2]+1.6,R[3]+.9];w_,h_=int((a[2]-a[0])*K),int((a[3]-a[1])*K);zs=a[0]+(np.arange(w_)+.5)/K
+            a=[R[0]-1.5,R[1]-.8,R[2]+1.5,R[3]+.8];w_,h_=int((a[2]-a[0])*K),int((a[3]-a[1])*K);zs=a[0]+(np.arange(w_)+.5)/K
             # as seen from the road: east side reads with z increasing to the right
             if side<0:zs=zs[::-1]
             G3=np.zeros((h_,w_,3));G3[...,0]=cx_((R[0]+R[2])/2)+side*o;G3[...,2]=zs;G3[...,1]=(a[3]-(np.arange(h_)+.5)/K)[:,None]
@@ -94,14 +94,29 @@ for i,m in M.items():
                         if miss>gap:break
                     k+=st
                 return last
-            x0_,x1_,t0_,t1_=x0,x1,t0,t1
-            for _ in range(2):
-                t0_=grow(lambda k:D[k,x0_:x1_].mean(),t0_,0,-1,h_);t1_=grow(lambda k:D[k,x0_:x1_].mean(),t1_-1,h_,1,h_)+1
-                x0_=grow(lambda k:D[t0_:t1_,k].mean(),x0_,0,-1,w_,.5,9);x1_=grow(lambda k:D[t0_:t1_,k].mean(),x1_-1,w_,1,w_,.5,9)+1
+            GY=np.linalg.norm(np.pad(A[2:]-A[:-2],((1,1),(0,0),(0,0)))*V[...,None],axis=2);GX=np.linalg.norm(np.pad(A[:,2:]-A[:,:-2],((0,0),(1,1),(0,0)))*V[...,None],axis=2)
+            th=max(3,int((t1-t0)*.06));x0_,x1_,t0_,t1_=x0,x1,t0,t1
+            def line(score,s,st,lim,mx):
+                # first continuous border line outside the lettering; None if there is none in reach
+                k=s;bst=None
+                while 0<=k<lim and abs(k-s)<=mx:
+                    v=score(k)
+                    if v>.58:
+                        j=k
+                        while 0<=j+st<lim and score(j+st)>v:j+=st;v=score(j)
+                        return j
+                    k+=st
+            for it in range(2):
+                gy=lambda k:(GY[max(0,k-1):k+2,x0_:x1_].max(0)>20).mean();gx=lambda k:(GX[t0_:t1_,max(0,k-1):k+2].max(1)>20).mean()
+                u=line(gy,t0-th,-1,h_,int(.85*K));t0_=(u+1) if u is not None else max(0,grow(lambda k:D[k,x0_:x1_].mean(),t0,0,-1,h_))
+                u=line(gy,t1+th,1,h_,int(.85*K));t1_=u if u is not None else grow(lambda k:D[k,x0_:x1_].mean(),t1-1,h_,1,h_)+1
+                u=line(gx,x0-2*th,-1,w_,int(1.55*K));x0_=(u+1) if u is not None else max(0,grow(lambda k:D[t0_:t1_,k].mean(),x0,0,-1,w_,.5,9))
+                u=line(gx,x1+2*th,1,w_,int(1.55*K));x1_=u if u is not None else grow(lambda k:D[t0_:t1_,k].mean(),x1-1,w_,1,w_,.5,9)+1
+                t0_,x0_=max(0,min(t0_,t0-2)),max(0,min(x0_,x0-4));t1_,x1_=min(h_,max(t1_,t1+2)),min(w_,max(x1_,x1+4))
             C=I[t0_:t1_,x0_:x1_]
-            if C.shape[0]<22 or C.shape[1]<50 or V[t0_:t1_,x0_:x1_].mean()<.985:continue
+            if C.shape[0]<22 or C.shape[1]<50 or V[t0_:t1_,x0_:x1_].mean()<.97:continue
             ed=[t0_>2,t1_<h_-3,x0_>2,x1_<w_-3];zc=(a[0]+(x0_+x1_)/2/K) if side>0 else (a[2]-(x0_+x1_)/2/K)
             sh=cv2.Laplacian(cv2.cvtColor(C,cv2.COLOR_BGR2GRAY),cv2.CV_32F).std()
-            f=f'bd/{tag}{i}_{n}.png';n+=1;cv2.imwrite(f,C);dl=abs(cx_(zc)+side*o-c.x)
-            out.append(dict(f=f,i=i,side=side,z=round(zc,2),x=round(float(cx_(zc)+side*o),2),n0=[-side,0],y=round(a[3]-(t0_+t1_)/2/K,2),w=round((x1_-x0_)/K,2),h=round((t1_-t0_)/K,2),o=o,fit=fit,px=round(px),py=round(py),sh=round(float(sh),1),ed=sum(ed),sl=round(sl,2),dl=round(dl,1),t=' '.join(b[1] for b in sorted(bs,key=lambda b:-b[0][:,1].mean())),s=round(max(b[2] for b in bs),2)))
+            f=f'bd/{tag}{i}_{n}.png';n+=1;cv2.imwrite(f[:-3]+'jpg',I,[1,93]);f=f[:-3]+'jpg';dl=abs(cx_(zc)+side*o-c.x)
+            out.append(dict(f=f,bx=[x0_,t0_,x1_,t1_],a0=round(a[0],3),a2=round(a[2],3),a3=round(a[3],3),i=i,side=side,z=round(zc,2),x=round(float(cx_(zc)+side*o),2),n0=[-side,0],y=round(a[3]-(t0_+t1_)/2/K,2),w=round((x1_-x0_)/K,2),h=round((t1_-t0_)/K,2),o=o,fit=fit,px=round(px),py=round(py),sh=round(float(sh),1),ed=sum(ed),sl=round(sl,2),dl=round(dl,1),t=' '.join(b[1] for b in sorted(bs,key=lambda b:-b[0][:,1].mean())),s=round(max(b[2] for b in bs),2)))
 json.dump(out,open(f'bd_{tag}_{int(z0)}.json','w'));print(int(z0),len(out),'cuts')

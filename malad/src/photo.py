@@ -16,11 +16,18 @@ def put(I):
         if not pages:pages.append(np.zeros((S,S,3),np.uint8))
     if cur[1]+h+2>S:pages.append(np.zeros((S,S,3),np.uint8));cur[:]=[0,0,0]
     x,y=cur[0],cur[1];pages[-1][y:y+h,x:x+w]=I;cur[0]+=w+2;cur[2]=max(cur[2],h);return len(pages)-1,x,y,w,h
-C=[]
+C=[];USED=set()
 for t in TAGS:
     K=json.load(open(f'{M}cand_{t}.json'));ok=json.load(open(f'{M}ok_{t}.json'))
     for k,b in enumerate(K):
-        if str(k) in ok or k in ok:C.append((b,ok[str(k)] if isinstance(ok,dict) else None))
+        if str(k) in ok or k in ok:
+            c=ok[str(k)] if isinstance(ok,dict) else None;w_=(b['a2']-b['a0'])*64;h_=0
+            I=cv2.imread(M+b['f']);h_,w_=I.shape[:2]
+            if c:x0,t0,x1,t1=c[0]*w_,c[1]*h_,c[2]*w_,c[3]*h_
+            else:x0,t0,x1,t1=b['bx']
+            # crop decides where the board sits: 64 px per metre, west side of the road reads with z decreasing
+            b=dict(b,w=(x1-x0)/64,h=(t1-t0)/64,y=b['a3']-(t0+t1)/128,z=b['a0']+(x0+x1)/128 if b['side']>0 else b['a2']-(x0+x1)/128)
+            C.append((b,[int(x0),int(t0),int(x1),int(t1)]))
 C.sort(key=lambda c:-c[0]['w']*c[0]['h'])
 for b,ed in C:
     # wall that faces the road, nearest to where the photo saw the board
@@ -52,7 +59,7 @@ for b,ed in C:
         if done:break
     if not done:stat['no room']+=1;continue
     W.append((s1,y1,w,h));I=cv2.imread(M+b['f'])
-    if ed:x0,y0,x1,y1_=ed;H_,W_=I.shape[:2];I=I[int(y0*H_):int(y1_*H_),int(x0*W_):int(x1*W_)]
+    x0,y0,x1,y1_=ed;I=I[y0:y1_,x0:x1];USED.add(b['i'])
     k=min(1,460/I.shape[1],150/I.shape[0],max(b['px']*b['w']*1.5,60)/I.shape[1]);I=cv2.resize(I,(max(8,int(I.shape[1]*k)),max(8,int(I.shape[0]*k))),interpolation=cv2.INTER_AREA)
     # even out exposure
     V=I.astype(np.float32);l=np.percentile(V.max(2),92);V*=min(1.7,max(.85,226/max(l,40)));I=np.clip(V,0,255).astype(np.uint8)
@@ -83,3 +90,4 @@ from PIL import Image
 for k,p in enumerate(pages):Image.fromarray(p[...,::-1]).save(O+f'boards{k}.webp',quality=82,method=5)
 json.dump({'s':S,'p':len(pages),'b':out},open(O+'boards.json','w'),separators=(',',':'));json.dump(B,open(O+'buildings.json','w'),separators=(',',':'),ensure_ascii=False);json.dump(PL,open(O+'places.json','w'),separators=(',',':'),ensure_ascii=False)
 print(dict(stat),'bays covered',n,'pages',len(pages),'mean misfit',round(float(np.mean(off)),2) if off else '')
+json.dump(sorted(USED),open(M+'used.json','w'))
