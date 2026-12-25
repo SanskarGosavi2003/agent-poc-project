@@ -11,7 +11,7 @@ Never model from written notes. Trace from the picture, render from the same spo
 - Apple pictures are reference only: a few places at a time, no bulk download, stop if throttled. They stay in `malad/work/ref/` (git-ignored). Never put them, or crops of them, in the repo or the page. Every texture is painted by code.
 - Write only words that can be read in a picture. An unreadable board gets marks, not a guessed name.
 - Nothing is added because it is "typical". If no picture shows it, leave it out or list it as estimated.
-- Leave out people's faces and phone numbers.
+- Leave out people's faces, phone numbers and tax or registration numbers.
 
 ## Steps (30 to 60 m of one side of a street at a time)
 1. **From above.** `ref/mk <dir> top lat,lon,130,name`, overlay road lines and building outlines (see `src/lane_road.py` for a result). Correct the road's line and width in roads.json first: a wrong road spoils every front.
