@@ -22,4 +22,22 @@ r("const ppl=[...Array(NP)]","""{const AN=await load('animals.json'),t=new THREE
 const ppl=[...Array(NP)]""")
 r("for(const[o,q]of treeL){","for(const[o,q,lim]of treeL){");r("o.visible=d<(q?240:900);","o.visible=d<(lim??(q?240:900));")
 r("['crowd.webp','leaf.webp',","['animals.webp','crowd.webp','leaf.webp',");r("const [crowdI,","const [animI,crowdI,")
+i=s.index(" {const q=[],N=[],UV=[],bl=[[0,.72");j=s.index(" const lfS=new THREE.Texture(leafI)");s=s[:i]+open('crown.js').read()+s[j:]
+r("const leafM=std({map:lfS,","const leafM=std({vertexColors:true,map:lfS,")
+r("const A=new Pool,B=new Pool,D=new Pool,E=new Pool;for(const[x,z,m]of T[k])","const A=new Pool,B=new Pool,B2=new Pool,D=new Pool,E=new Pool;for(const[x,z,m]of T[k])")
+r("R()*6);B.put(pick(['#ffffff'","R()*6);(R()<.6?B:B2).put(pick(['#ffffff'")
+r("[B,lg,leafM],","[B,lg,leafM],[B2,lgB,leafM],");r("if(g==lg||g==tg||g==palm)","if(g==lg||g==lgB||g==tg||g==palm)")
+r("if(g==lg){q=far(","if(g==lg||g==lgB){q=far(")
+r("const VT=[{n:'car'",open('veh.js').read()+"const VT=[{n:'car'")
+r("g:MG(auto())}","g:MG(auto2())}");r("g:MG(auto(false))","g:MG(auto2(false))")
+i=s.index("g:MG([ext([[-5.4,.4]");j=s.index("},",i);s=s[:i]+"g:MG(bus2())"+s[j:]
+i=s.index("g:MG([ext([[1.1,.45]");j=s.index("}];",i);s=s[:i]+"g:MG(tempo2())"+s[j:]
+r("[D,palm,vc]","[D,palmG,palmM]");r("||g==tg||g==palm)","||g==tg||g==palmG)")
+s=s.replace("[1.6,.5,.4],[-1.5,.6,1.1],[-.3,.55,-1.8],[.6,.7,1.6]].map(([x,y,z])=>new THREE.CylinderGeometry(.3,.5,1,5)","[1.6,.5,.4],[-1.5,.6,1.1],[-.3,.55,-1.8],[.6,.7,1.6]].map(([x,y,z])=>new THREE.CylinderGeometry(.16,.42,1,6)")
+r("const scoot=MG(bikeB)","""/* cars and scooters pulled up against the buildings, inside the compounds */
+for(const b of BL){const s=b[0];if(s==0||s==4||s==6||R()<.4)continue;const c=b[5]??b,n=c.length;if(!n)continue;let e=-1,m=9;for(let i=0,j=n-2;i<n;j=i,i+=2){const l=hypot(c[i]-c[j],c[i+1]-c[j+1])/10*(.6+R()*.7);if(l>m){m=l;e=i}}if(e<0)continue;const j=(e+n-2)%n,ax=c[j]/10,az=c[j+1]/10,dx=c[e]/10-ax,dz=c[e+1]/10-az,L=hypot(dx,dz),ux=dx/L,uz=dz/L;let sg=inside(ax+dx/2-uz*2,az+dz/2+ux*2)?-1:1;const k=R()<.5?2:0,off=k?2.1:3.2;for(let d=1.5;d<min(L-1.5,26);d+=k?rr(.75,1.1):rr(2.5,3.2)){if(R()<.25)continue;const x=ax+ux*d-uz*off*sg,z=az+uz*d+ux*off*sg;if(inside(x,z)||(nearSeg(x,z)?.d??9)<1.6)continue;PK.push({x,z,k:k?2:R()<.12?1:0,a:Math.atan2(-uz*sg,ux*sg)+(R()<.6?PI:0)+rr(-.08,.08),y:.12,c:new THREE.Color(k?pick(['#1d1f22','#8c2323','#2b4a7a','#62676b','#b9bbb8']):pick(CARC)).toArray()})}}
+const scoot=MG(bikeB)""")
+r("mat(p.x,ter(p.x,p.z)+.24,p.z,1,1,1,p.a)","mat(p.x,ter(p.x,p.z)+(p.y??.24),p.z,1,1,1,p.a)")
+r("mat(p.x,ter(p.x,p.z)+.3,p.z,H,H,H,","mat(p.x,ter(p.x,p.z)+(p.r.kerb?.52:.26),p.z,H,H,H,")
+r("composer,camera,scene,ctl,","composer,camera,scene,ter,ctl,")
 open('app.html','w').write(s)

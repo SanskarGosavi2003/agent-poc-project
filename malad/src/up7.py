@@ -21,7 +21,6 @@ s=re.sub(r"F\.G\('plain',pick\(\[[^\]]*\]\),new THREE\.IcosahedronGeometry\(rr\(
 r("const cy=(r,h,u,v,w,n=24","const BP=new Pool,bush=(F,u,v,w)=>{const p=F.at(u,v,w);mat(p.x,p.y-.45,p.z,rr(.7,.95),rr(.85,1.15),rr(.7,.95),R()*6);BP.put(pick(['#ffffff','#e6f0cf','#cfe0b4']))};const cy=(r,h,u,v,w,n=24")
 r("for(const s of SGN)if((s.x>-925","{const o=far(BP.mesh(LEAF.g.clone(),LEAF.m));o.computeBoundingSphere();o.frustumCulled=true;treeL2.push(o)}for(const s of SGN)if((s.x>-925")
 # doors: a lit lobby instead of cut-out figures
-r("for(let i=0;i<14;i++)fig(x+20+i*36,y+236,rr(88,112),pick(['#234','#833','#ddd','#467','#a73']),'#7a5138');","g.fillStyle='rgba(120,84,50,.35)';g.fillRect(x,y+196,512,60);for(let i=0;i<5;i++){g.fillStyle=pick(['#5c4a3a','#85705a','#a78d6e']);g.fillRect(x+18+i*100,y+96,64,104);g.fillStyle='rgba(255,246,220,.9)';g.fillRect(x+24+i*100,y+102,52,18)}for(let i=0;i<5;i++)fig(x+50+i*98+rr(-14,14),y+232,rr(80,96),pick(['#2a3340','#6b3030','#a9a59c','#40525e']),'#4a3022');")
 # free camera for stills
 r("function moveCam(dt){","function moveCam(dt){if(Z.free){camera.position.set(...Z.free.slice(0,3));camera.lookAt(...Z.free.slice(3,6));return}")
 open('app.html','w').write(s)
