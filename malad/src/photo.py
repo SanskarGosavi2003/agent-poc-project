@@ -59,15 +59,15 @@ for b,ed in C:
     k=min(1,460/I.shape[1],150/I.shape[0],max(b['px']*b['w']*1.5,60)/I.shape[1]);I=cv2.resize(I,(max(8,int(I.shape[1]*k)),max(8,int(I.shape[0]*k))),interpolation=cv2.INTER_AREA)
     # even out exposure
     V=I.astype(np.float32);l=np.percentile(V.max(2),92);V*=min(1.7,max(.85,226/max(l,40)));I=np.clip(V,0,255).astype(np.uint8)
-    pg=put(I);g=.42 if y1-h/2<4.2 else .3;x,z=a[0]+d[0]*s1,a[1]+d[1]*s1;ang=math.atan2(wn[0],wn[1]);out.append([*pg,round(x*10),round(z*10),round(ang*100),round(y1*100),round(w*100),round(h*100),round(g*100)]);stat['hung']+=1;off.append(sc)
+    pg=put(I);g=.5 if y1-h/2<4.2 else .95;x,z=a[0]+d[0]*s1,a[1]+d[1]*s1;ang=math.atan2(wn[0],wn[1]);out.append([*pg,round(x*10),round(z*10),round(ang*100),round(y1*100),round(w*100),round(h*100),round(g*100)]);stat['hung']+=1;off.append(sc)
     if y1-h/2<4.3:
         cw=3.1 if B[i][0]==1 else 2.9;nb=max(1,int(L/cw+1e-4));bw=L/nb
         for q in range(nb):
             o=min(s1+w/2,(q+1)*bw)-max(s1-w/2,q*bw)
             if o>.3*min(bw,w):cover[i,e,q]=1
-        for j in st.query(Point(x,z).buffer(w/2+2.2)):
-            sx,sz,pl=SG[int(j)]
-            if pl[4] and pl[4][5]==0 and abs((sx-x)*d[0]+(sz-z)*d[1])<w/2+pl[4][3]/20*.7 and abs((sx-x)*wn[0]+(sz-z)*wn[1])<2:pl[4]=0;stat['drawn sign replaced']+=1
+    for j in st.query(Point(x,z).buffer(w/2+2.2)):
+        sx,sz,pl=SG[int(j)]
+        if pl[4] and (pl[4][5]==0)==(y1-h/2<4.3) and abs((sx-x)*d[0]+(sz-z)*d[1])<w/2+pl[4][3]/20*.7 and abs((sx-x)*wn[0]+(sz-z)*wn[1])<2:pl[4]=0;stat['drawn sign replaced']+=1
 n=0
 for (i,e,q) in cover:
     b=B[i]
