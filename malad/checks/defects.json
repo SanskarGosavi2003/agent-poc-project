@@ -1,0 +1,2634 @@
+[
+{
+"kind": "stuck-compound",
+"x": -599,
+"z": 1381,
+"road": "unnamed secondary",
+"severity": 3,
+"note": "Car stops against a compound wall or fence; class 3 (secondary), road 8 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-compound",
+"x": -618,
+"z": 1381,
+"road": "unnamed secondary",
+"severity": 3,
+"note": "Car stops against a compound wall or fence; class 3 (secondary), road 8 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 1702,
+"z": 494,
+"road": "unnamed main",
+"severity": 3,
+"note": "Car stops against a building; class 2 (main), road 9.5 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": 3539,
+"z": 1520,
+"road": "unnamed secondary",
+"severity": 3,
+"note": "Car stops against a parked vehicle; class 3 (secondary), road 8 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -1021,
+"z": 1299,
+"road": "Chincholi Bunder Road",
+"severity": 3,
+"note": "Car stops against a parked vehicle; class 3 (secondary), road 8 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -1203,
+"z": -216,
+"road": "unnamed secondary",
+"severity": 3,
+"note": "Car stops against a parked vehicle; class 3 (secondary), road 8 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -1244,
+"z": -1085,
+"road": "Mumbai Coastal Road - Phase II",
+"severity": 3,
+"note": "Car stops against a building; class 1 (trunk/main), road 10.5 m wide at the car; mid-road (small or disconnected roads run)"
+},
+{
+"kind": "stuck-building",
+"x": -3537,
+"z": 1197,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2873,
+"z": 142,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2713,
+"z": 119,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2578,
+"z": 64,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2509,
+"z": 143,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2540,
+"z": 377,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": -1711,
+"z": -2050,
+"road": "Ambedkar Road",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -77,
+"z": 1067,
+"road": "Sundar Nagar Road",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error -0.3 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 1591,
+"z": -434,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 1398,
+"z": 95,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 1895,
+"z": 1135,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2021,
+"z": 1050,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2824,
+"z": 911,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2855,
+"z": 1929,
+"road": "Saibaba Complex road",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 5 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 3115,
+"z": 1121,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3208,
+"z": -401,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car, on a flyover; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -3685,
+"z": 1125,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": -1013,
+"z": -2050,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 4 (street), road 4.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 307,
+"z": -1062,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 896,
+"z": 810,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 1412,
+"z": -1014,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 2132,
+"z": 869,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3453,
+"z": -1361,
+"road": "Shreeram Gali",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2422,
+"z": 130,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 1412,
+"z": -1020,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 1894,
+"z": 1011,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3461,
+"z": -1025,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -3745,
+"z": 1134,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2295,
+"z": -406,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2206,
+"z": 166,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2109,
+"z": -488,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -1932,
+"z": -71,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2672,
+"z": 1297,
+"road": "Krishna Vatika Marg",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error 1.7 rad; mid-road"
+},
+{
+"kind": "stuck-loop",
+"x": 3222,
+"z": -789,
+"road": "unnamed secondary",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 3 (secondary), road 7.7 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3841,
+"z": 1032,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2749,
+"z": -1086,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 5.7 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2572,
+"z": 983,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2253,
+"z": -118,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -173,
+"z": 1355,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3613,
+"z": -983,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 5.2 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3803,
+"z": 1974,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3622,
+"z": 1062,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3607,
+"z": 1311,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3421,
+"z": 1110,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": -2859,
+"z": 1006,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), road 2.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2586,
+"z": -921,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2679,
+"z": 314,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2168,
+"z": -494,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 1890,
+"z": 833,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3246,
+"z": -204,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2607,
+"z": -1693,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 5.3 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2367,
+"z": -1283,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2252,
+"z": -147,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2191,
+"z": -146,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": -2080,
+"z": -2050,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": 1571,
+"z": 1406,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2506,
+"z": 1396,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": 3860,
+"z": 1696,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 4 (street), road 6 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -3623,
+"z": 1076,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3610,
+"z": 1280,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2430,
+"z": 105,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2198,
+"z": 38,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2011,
+"z": 176,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2133,
+"z": -25,
+"road": "unnamed secondary",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error -0.6 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2878,
+"z": 1117,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": -2589,
+"z": 178,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), road 2.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2059,
+"z": -142,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -1839,
+"z": -1165,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -1100,
+"z": -682,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 5.5 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-loop",
+"x": 2377,
+"z": -929,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3459,
+"z": -1088,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.5 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2680,
+"z": 452,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 5,
+"z": 605,
+"road": "Nanabhai Bhuleshwar Marg",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 2187,
+"z": -12,
+"road": "unnamed secondary",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error 1.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 2770,
+"z": -1111,
+"road": "Akurli Road",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error 0.8 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 3361,
+"z": 1102,
+"road": "unnamed secondary",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error -1.4 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2194,
+"z": -84,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 460,
+"z": 1383,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 2953,
+"z": 1900,
+"road": "Sai Rd",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 2.7 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3724,
+"z": 1892,
+"road": "Swami vivekanand Rd",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error 0.9 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2336,
+"z": 160,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.3 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -3608,
+"z": 1324,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2506,
+"z": 435,
+"road": "unnamed secondary",
+"severity": 2,
+"note": "Car stops against a building; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error -0.2 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2319,
+"z": -94,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2171,
+"z": -431,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2053,
+"z": -263,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -1931,
+"z": -135,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2465,
+"z": 780,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2559,
+"z": 134,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2483,
+"z": 145,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -217,
+"z": 516,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 651,
+"z": 873,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 983,
+"z": 1577,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.1 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3365,
+"z": -1072,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": 3325,
+"z": 626,
+"road": "unnamed secondary",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 3 (secondary), road 7.7 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2710,
+"z": 502,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2677,
+"z": 296,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2459,
+"z": 152,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2014,
+"z": 236,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2820,
+"z": 1160,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2681,
+"z": 1038,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2053,
+"z": -203,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": -3476,
+"z": -850,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -1005,
+"z": -1775,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": -761,
+"z": 861,
+"road": "Chincholi Bunder Road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error 1.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1341,
+"z": 1151,
+"road": "Swatantriya Sainik Late Shri Chiranjilal Murarka Marg",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -913,
+"z": 97,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 5.5 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": -524,
+"z": 873,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.4 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1895,
+"z": 984,
+"road": "MHB colony Rd",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 2869,
+"z": 1788,
+"road": "Sai Rd",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3823,
+"z": 1326,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-loop",
+"x": 1704,
+"z": 2050,
+"road": "unnamed main",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 2 (main), road 8 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2550,
+"z": 425,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": 2868,
+"z": 1054,
+"road": "Pathanwadi Road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-loop",
+"x": -3860,
+"z": -579,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 4 (street), road 6 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-loop",
+"x": -1607,
+"z": -1566,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 4 (street), road 5.3 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": -328,
+"z": 133,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 106,
+"z": -90,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.4 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 213,
+"z": 1908,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -3766,
+"z": 1090,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.4 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 2108,
+"z": 784,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -144,
+"z": -794,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 796,
+"z": 119,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 985,
+"z": 630,
+"road": "Jitendra Rd",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1266,
+"z": 506,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 5.7 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -807,
+"z": -365,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 43,
+"z": 350,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 196,
+"z": 175,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 348,
+"z": -1365,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 568,
+"z": 228,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.6 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 818,
+"z": -1600,
+"road": "Adukia Road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3421,
+"z": -961,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -2129,
+"z": 44,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 5 (service road), road 3.3 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -335,
+"z": 2021,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 4.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": 84,
+"z": 234,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-loop",
+"x": 3321,
+"z": 634,
+"road": "unnamed secondary",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 3 (secondary), road 4.4 m wide at the car; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": -417,
+"z": 662,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -318,
+"z": -753,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.4 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -63,
+"z": -1394,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 2382,
+"z": -1178,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -889,
+"z": -9,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 5.1 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1185,
+"z": 794,
+"road": "Ganesh Chowk Road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1389,
+"z": 210,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-loop",
+"x": 417,
+"z": -2050,
+"road": "Mahatma Gandhi Road",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 2 (main), road 7.6 m wide at the car; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": 1483,
+"z": 187,
+"road": "Jai Narayan Vyas Rd",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 3 (secondary), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -1821,
+"z": -1656,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -813,
+"z": -95,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -306,
+"z": 349,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 5 (service road), road 2.4 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 814,
+"z": 1818,
+"road": "Road No.1",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 6 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1134,
+"z": -30,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1207,
+"z": 1906,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a parked vehicle; class 4 (street), road 4.4 m wide at the car; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -3538,
+"z": 1311,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "stuck-building",
+"x": -3038,
+"z": 1024,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "stuck-building",
+"x": -2675,
+"z": 1009,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "stuck-building",
+"x": -2675,
+"z": 993,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "stuck-building",
+"x": 2022,
+"z": 890,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.6 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "stuck-loop",
+"x": 3860,
+"z": -1249,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "stuck-building",
+"x": -2595,
+"z": 19,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against a building; class 4 (street), road 6 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "stuck-loop",
+"x": 583,
+"z": 2050,
+"road": "unnamed street",
+"severity": 2,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 4 (street), road 4.4 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "stuck-building",
+"x": 2149,
+"z": 992,
+"road": "unnamed service road",
+"severity": 2,
+"note": "Car stops against a building; class 5 (service road), road 2.4 m wide at the car; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "no-clear-line",
+"x": -3402,
+"z": 1418,
+"road": "unnamed street",
+"severity": 2,
+"note": "No position across the 4.4 m road lets the car through without touching a building; class 4 (street)"
+},
+{
+"kind": "stuck-building",
+"x": -2494,
+"z": 89,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.1 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -1848,
+"z": -1740,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0.8 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 144,
+"z": -94,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 1.1 rad; mid-road"
+},
+{
+"kind": "stuck-compound",
+"x": 2469,
+"z": 1756,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a compound wall or fence; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -3194,
+"z": -960,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 1.9 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2313,
+"z": -152,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.1 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -1998,
+"z": -77,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.2 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -22,
+"z": 1849,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 175,
+"z": 1551,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -1.2 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 1895,
+"z": 997,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.2 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3262,
+"z": 973,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3507,
+"z": 1312,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.2 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2092,
+"z": -2007,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -282,
+"z": 10,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.9 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 177,
+"z": -1150,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.8 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 1859,
+"z": -1217,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 1.6 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3002,
+"z": 1159,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.2 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3112,
+"z": -404,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -1.5 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -420,
+"z": 1417,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 2379,
+"z": -1336,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.7 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -2331,
+"z": 217,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.1 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-loop",
+"x": -1397,
+"z": -1577,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -335,
+"z": 662,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.3 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 315,
+"z": 617,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -1.2 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 1575,
+"z": 1406,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-compound",
+"x": 1448,
+"z": 1738,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a compound wall or fence; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 3842,
+"z": 1856,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3187,
+"z": -960,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -1.3 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2873,
+"z": 1106,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.7 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -1112,
+"z": -875,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.8 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -151,
+"z": 634,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 3115,
+"z": 752,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.7 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -796,
+"z": -1601,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.4 rad; at a dead end"
+},
+{
+"kind": "stuck-building",
+"x": 439,
+"z": 213,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), road 3.6 m wide at the car; at a dead end"
+},
+{
+"kind": "stuck-building",
+"x": -2238,
+"z": -1130,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.5 rad; mid-road"
+},
+{
+"kind": "stuck-loop",
+"x": -355,
+"z": 1321,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 3295,
+"z": -997,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.7 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 3436,
+"z": -962,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.3 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -3481,
+"z": 1155,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3339,
+"z": 1273,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0.8 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2519,
+"z": 333,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -908,
+"z": -855,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 2721,
+"z": 807,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.7 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-compound",
+"x": -1844,
+"z": -1929,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a compound wall or fence; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -1195,
+"z": -651,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.3 rad; mid-road"
+},
+{
+"kind": "stuck-compound",
+"x": 334,
+"z": 368,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a compound wall or fence; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 3211,
+"z": 1406,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.8 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2106,
+"z": -433,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-loop",
+"x": -650,
+"z": -2050,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 99,
+"z": -250,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.9 rad; mid-road"
+},
+{
+"kind": "stuck-compound",
+"x": 981,
+"z": 1763,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a compound wall or fence; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 1053,
+"z": 862,
+"road": "Haji Bapu Patel Road",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 2030,
+"z": 107,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -2 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 3591,
+"z": -245,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -820,
+"z": -451,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -236,
+"z": -1683,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.9 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 273,
+"z": -29,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.5 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 1495,
+"z": -1509,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-loop",
+"x": -2887,
+"z": 1147,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -758,
+"z": 955,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -1.5 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 86,
+"z": 857,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.9 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 205,
+"z": -1386,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.1 rad; mid-road"
+},
+{
+"kind": "stuck-compound",
+"x": 3011,
+"z": 1925,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a compound wall or fence; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.7 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 3152,
+"z": -1468,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.9 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2724,
+"z": 497,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.1 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -474,
+"z": 986,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2014,
+"z": 484,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": -3465,
+"z": 1188,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0.6 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": 1168,
+"z": 632,
+"road": "Haji Bapu Patel Road",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -3210,
+"z": 1245,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2986,
+"z": 242,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road"
+},
+{
+"kind": "stuck-building",
+"x": -2366,
+"z": -908,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.4 rad; mid-road"
+},
+{
+"kind": "stuck-loop",
+"x": 1356,
+"z": -2051,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against nothing solid: it circles its target and never gets there; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a dead end"
+},
+{
+"kind": "stuck-compound",
+"x": 3017,
+"z": 1914,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a compound wall or fence; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -2 rad; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": -568,
+"z": -1329,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 223,
+"z": -770,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.2 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": 1233,
+"z": 1476,
+"road": "S.V.Road",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": 2862,
+"z": 1053,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3664,
+"z": -1512,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.5 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -3538,
+"z": -979,
+"road": "Murum Khan Road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -895,
+"z": 70,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 636,
+"z": 1247,
+"road": "Pawan baug road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3019,
+"z": -597,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.7 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -613,
+"z": -985,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -72,
+"z": -1407,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -57,
+"z": 903,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.2 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1452,
+"z": 1740,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1291,
+"z": -2017,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.4 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3224,
+"z": 1398,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.7 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -2867,
+"z": 1025,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": -1829,
+"z": -1785,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0.9 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -969,
+"z": -613,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -691,
+"z": 1949,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -242,
+"z": -59,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.2 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1175,
+"z": 785,
+"road": "Ganesh Chowk Road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.9 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -2312,
+"z": -89,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -217,
+"z": -1912,
+"road": "Irani Wadi Road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": 680,
+"z": -506,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": 1569,
+"z": -1213,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -2393,
+"z": 164,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 375,
+"z": 1344,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": 791,
+"z": 129,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": 3544,
+"z": 1581,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 575,
+"z": 1072,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.2 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": 3814,
+"z": 1365,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": -655,
+"z": -1075,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 180,
+"z": 540,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 861,
+"z": -656,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1511,
+"z": -1985,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.2 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1399,
+"z": 784,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1839,
+"z": 2014,
+"road": "Doodh Sagar Rd",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 2369,
+"z": -1260,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -3664,
+"z": 1150,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.1 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -981,
+"z": -483,
+"road": "Evershine Nagar Road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": 2279,
+"z": -230,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0.2 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-parked",
+"x": 3480,
+"z": 1919,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0.5 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -3473,
+"z": 1269,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -2235,
+"z": -1137,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.3 rad; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": 465,
+"z": 1140,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.4 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1094,
+"z": 50,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3278,
+"z": -1041,
+"road": "Mhada Road Number 1",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -2464,
+"z": -1509,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 1.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -1216,
+"z": -1831,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -558,
+"z": -594,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -387,
+"z": -1402,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 406,
+"z": 704,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1179,
+"z": -1894,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0.9 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": 1986,
+"z": 746,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through"
+},
+{
+"kind": "stuck-building",
+"x": 2997,
+"z": 1864,
+"road": "Sai Rd",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": -23,
+"z": 59,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.3 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 168,
+"z": -558,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 2901,
+"z": -1130,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -2884,
+"z": 1020,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -307,
+"z": 152,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a building; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road"
+},
+{
+"kind": "stuck-parked",
+"x": 1292,
+"z": -1169,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3022,
+"z": 1920,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 1.4 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 87,
+"z": -1000,
+"road": "Adarsha Dughdalaya Road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 165,
+"z": 1578,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1223,
+"z": -76,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3483,
+"z": 1635,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.6 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -2561,
+"z": -1732,
+"road": "Bhoomi Park Phase 2 Road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": -1926,
+"z": -582,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 175,
+"z": 1271,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 201,
+"z": -1148,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; at a junction the road continues through, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 1826,
+"z": -104,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error -0.6 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 2643,
+"z": 1823,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-parked",
+"x": 3101,
+"z": -403,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a parked vehicle; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0.9 rad; mid-road, only with parked vehicles on"
+},
+{
+"kind": "stuck-building",
+"x": -1194,
+"z": -638,
+"road": "unnamed street",
+"severity": 1,
+"note": "Car stops against a building; class 4 (street), the car had already left the road surface (cut the corner or was pushed off), steering error 0 rad; mid-road (small or disconnected roads run)"
+},
+{
+"kind": "stuck-compound",
+"x": 1801,
+"z": -1745,
+"road": "unnamed service road",
+"severity": 1,
+"note": "Car stops against a compound wall or fence; class 5 (service road), the car had already left the road surface (cut the corner or was pushed off), steering error -0.1 rad; at a junction the road continues through (small or disconnected roads run)"
+},
+{
+"kind": "no-clear-line",
+"x": -3628,
+"z": 1147,
+"road": "unnamed service road",
+"severity": 1,
+"note": "No position across the 2.4 m road lets the car through without touching a building; class 5 (service road)"
+},
+{
+"kind": "no-clear-line",
+"x": -3428,
+"z": -1477,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 1.7 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": -2834,
+"z": 195,
+"road": "unnamed service road",
+"severity": 1,
+"note": "No position across the 3.6 m road lets the car through without touching a building; class 5 (service road)"
+},
+{
+"kind": "no-clear-line",
+"x": -2495,
+"z": 680,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 2 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": -690,
+"z": 4,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 3.6 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": -705,
+"z": 4,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 3.6 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": -721,
+"z": 4,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 3.6 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": -736,
+"z": 4,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 3.6 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": -595,
+"z": 822,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 3.6 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": -595,
+"z": 838,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 3.6 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": 457,
+"z": 1344,
+"road": "unnamed lane",
+"severity": 1,
+"note": "No position across the 1.8 m road lets the car through without touching a building; class 6 (lane)"
+},
+{
+"kind": "no-clear-line",
+"x": 3354,
+"z": -912,
+"road": "unnamed service road",
+"severity": 1,
+"note": "No position across the 2.4 m road lets the car through without touching a building; class 5 (service road)"
+}
+]
