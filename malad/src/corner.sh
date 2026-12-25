@@ -1,0 +1,2 @@
+# north corner of Khandwala Lane beside the pictures; camera spots fitted from the corner post, bin and pole
+NODE_PATH=node_modules node facecmp.js warm:1125,2.4,-413.5,1131.5,2.4,-396,51.8,11 e388:1124.6,2.4,-414.5,1131,2.4,-397,51.8,11 e398:1127.3,2.4,-415,1138,2.4,-397,51.8,11 N389:1123.6,2.4,-387,1117.6,2.4,-389.6,51.8,11 ztop:1122,30,-430,1140,0,-392,51.8,11 zs:1134,2.2,-409.5,1136.5,2.2,-402,60,11 zg:1141.5,2.2,-411,1142.5,2.2,-404,60,11 zlane:1125.5,2.4,-399,1131.6,2.4,-388,51.8,11 && venv/bin/python facecmp.py ref/kl/cmpc.png ref/kl e388 e398 N389

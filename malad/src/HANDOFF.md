@@ -39,10 +39,17 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - west.sh, east.sh compare with the pictures. allchk.sh runs every check in four groups.
 - Not copied from boards: phone, tax and licence numbers. Not modelled: road works.
 
+### up63 (north corner with Datta Mandir Road, z -386 to -405 east, -366 to -398 west)
+- Corner front (faces the main road, south side): pink house, Ajanta Grill Works, two-storey corner house with the dosa stall. Lane side: stall, blue-framed shop, navy-board shop, yellow house. West: low shuttered building, pipe fence, bamboo, pole, tree, tarpaulin heap. Small roofs behind replace the big block 40008, of which a strip stays on the main road.
+- The pictures n390, e388, e398 look SOUTH from the junction, not at the point that was asked for: find the direction from the road's vanishing line and which side the row is on before measuring.
+- Estimated: roofs behind, widths of the lane-side shops, west building south of z -378, unreadable boards left as lines.
+- corner.sh compares with the pictures. Check run: 2 of 40 posts passed through, at (1145,-196) and (1225,-222), not in the new work; vehicle overlaps 11 in 4,228 (was 2 in 3,624), counted around (1300,-160).
+- Daftary Road end of the lane: pictures k200, k192, k184 (Bata, Anupam, Sweet Drip kiosk) look west along Daftary Road; that front is building 20822.
+
 ### up62 (south end, z -246 to -183 west, -221 to -207 east)
 - Rajdeep Society stalls and flats, the path to Hari Smruti with its open gate, hoarding with cement board, sacks and hand cart, reading room, tea stall, Sargam. Parked two-wheelers are placed by eye.
 - Estimated: upper floors, the path beyond about 20 m, all behind the sheet stalls.
 - PK.push must not pass its list on as separate arguments (stack overflow, page does not load). allchk.sh now stops first if the page does not load.
 - south.sh compares with the pictures. fit.py shows where ground points in a picture land for each possible camera spot.
 - Known fault: vehicles turn too sharply (up to 3.48 rad/s, 4 to 6 sudden jumps a run) on bends outside the lane, worst near (1320,-550). turnwhere.js lists the places. The number changes with how traffic is dealt out, so compare places, not only the maximum.
-- Still open in the lane: west z -386 to -362, Datta Mandir corner, z -207 to Daftary Road on the east, a strip of brick by the reading room, tree crowns too thin.
+- Still open in the lane: z -207 to Daftary Road on the east, a strip of brick by the reading room, tree crowns too thin.
