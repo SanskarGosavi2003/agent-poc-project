@@ -11,7 +11,7 @@ B=json.load(open(O+'buildings.json'));B=json.load(open('../ph/buildings_clip.jso
 if '--orig' in sys.argv:pass
 geo=[Polygon([(b[5][i]/10,b[5][i+1]/10) for i in range(0,len(b[5]),2)]) if len(b[5])>5 else Point(0,9e5) for b in B];bt=STRtree(geo)
 rl=[(LineString([(r[5][i]/10,r[5][i+1]/10) for i in range(0,len(r[5]),2)]),r[2]) for r in R if r[2]<7 and not r[6]];rt=STRtree([a for a,_ in rl])
-MALL=Point(-700,1490).buffer(105).union(Point(-825,178).buffer(105))
+MALL=Point(-700,1490).buffer(105).union(Point(-825,178).buffer(105)).union(Polygon([(-613,560),(-592,660),(-575,720),(-552,836),(-532,836),(-557,720),(-574,660),(-593,560)])) # SHOPROW: signs there come from footage
 raw=pq.read_table('place.parquet').to_pylist();pile=C.Counter((round(q['bbox']['xmin'],5),round(q['bbox']['ymin'],5)) for q in raw)
 # interior kind by category: 0 kirana 1 pharmacy 2 phones 3 clothes 4 hardware 5 food 6 general 7 boutique 8 glass front
 K=[(r'pharmacy|drug',1),(r'electronics|telecom|mobile|computer',2),(r'jewel|bridal|beauty_store|personal_care|eyewear|optic',7),(r'fashion|apparel|shoe|sporting|clothing',3),(r'hardware|home_and_garden|vehicle_parts|furniture|appliance|building_supply|auto_parts',4),(r'bakery|sweet|dessert|ice_cream|food_and_beverage|grocery|supermarket|convenience|butcher|dairy|liquor',5),(r'restaurant|eatery|cafe|coffee|juice|fast_food|bar$|lounge|pizzeria|tea',5),(r'shopping$|specialty_store|gift|toy|book|stationery|arts_crafts|flowers|musical|pet_store|second_hand|discount|store$',6),(r'bank_or|atm|salon|barber|personal_or_beauty|laundry|dry_clean|print|travel_service|post_office|courier|veterin',8)]

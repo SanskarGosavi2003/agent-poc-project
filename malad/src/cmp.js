@@ -1,0 +1,15 @@
+// same-spot comparison with the drive video. args: "t1,t2,.." outname   (southbound, m2a.mp4)
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),{execFileSync}=require('child_process');
+const D='/home/user/agent-poc-project/malad',N=__dirname+'/../city/node_modules/three/',V=__dirname+'/../vid/';
+const AN=[[17,-1035],[96,-280],[165,240],[172,264],[193,468],[204,515],[234,695],[240,741],[281,985],[331,1375],[345,1440]];
+const zt=t=>{let i=0;while(i<AN.length-2&&t>AN[i+1][0])i++;const[a,b]=AN[i],[c,d]=AN[i+1];return b+(d-b)*(t-a)/(c-a)};
+(async()=>{const ts=process.argv[2].split(',').map(Number),out=process.argv[3];
+const srv=http.createServer((q,r)=>{const f=D+(q.url=='/'?'/index.html':q.url);fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':/html$/.test(f)?'text/html':/webp$/.test(f)?'image/webp':/jpg$/.test(f)?'image/jpeg':'application/json'});if(f.endsWith('index.html'))b=(''+b).replace('window.__city={','window.__city={RD,');r.end(b)})}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:640,height:360}});p.on('pageerror',e=>console.log('PAGEERR',(e.stack||''+e).slice(0,600)));
+await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({path:N+r.request().url().split('0.170.0/')[1],contentType:'text/javascript'}));
+await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>window.__city,null,{timeout:50000});
+await p.addStyleTag({content:'body>*:not(canvas):not(#app){visibility:hidden!important}'});await p.evaluate(()=>{__city.hold=true;document.getElementById('load').remove()});
+const L=[];for(const t of ts){const z=zt(t);await p.evaluate(([z])=>{const c=__city;let m=1e9,B;for(const r of c.RD){if(!r[3]||r[2]!=1)continue;const p=r.p;if(p.at(-1)<p[2])continue;for(let i=0;i<p.length-3;i+=3)if((p[i+2]-z)*(p[i+5]-z)<=0&&p[i]<-450&&p[i]>-900){const q=(z-p[i+2])/((p[i+5]-p[i+2])||1),dx=p[i+3]-p[i],dz=p[i+5]-p[i+2],l=Math.hypot(dx,dz);B=[p[i]+dx*q,z,dx/l,dz/l]}}
+ const o=1.2,x=B[0]-B[3]*o,zz=B[1]+B[2]*o,y=c.ter(x,zz);c.set({run:false,hour:11.5});c.setMode('tour');c.free=[x,y+1.75,zz,x+B[2]*50,y+7.5,zz+B[3]*50];c.wk.set(x,0,zz);for(let i=0;i<3;i++)c.tick(.1);c.camera.fov=64;c.camera.near=.2;c.camera.updateProjectionMatrix();c.composer.render(.016)},[z]);
+ const f='/tmp/claude-0/s/559722869345/scratchpad/malad/cm_'+t+'.png',g=f.replace('.png','v.png');await p.screenshot({path:f});execFileSync('ffmpeg',['-v','error','-y','-ss',''+t,'-i',V+'m2a.mp4','-frames:v','1','-update','1',g]);L.push(g,f)}
+execFileSync('ffmpeg',['-v','error','-y',...L.flatMap(f=>['-i',f]),'-filter_complex',L.map((_,i)=>`[${i}:v]scale=640:360,setsar=1[a${i}]`).join(';')+';'+L.map((_,i)=>`[a${i}]`).join('')+`xstack=fill=black:inputs=${L.length}:layout=`+L.map((_,i)=>`${(i%2)*640}_${(i>>1)*360}`).join('|'),'-frames:v','1','-update','1',out]);await b.close();srv.close()})().catch(e=>{console.log(e.message.slice(0,600));process.exit(1)})

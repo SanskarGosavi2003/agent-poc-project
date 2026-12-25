@@ -44,3 +44,5 @@ mini: "Japanese Mini Truck" by chirag.swamy.1993 (https://sketchfab.com/chirag.s
 bike: "125cc Naked Motorcycle" by drydoctoregg (https://sketchfab.com/drydoctoregg), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/125cc-naked-motorcycle-c8c2a4c00c464c99969b1fc7503b14d2
 scoot: "Vespa" by idth006 (https://sketchfab.com/idth006), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/vespa-7f658ba5c8e045d08969753abc88b903
 Reference only, not included: visitor photos of Inorbit Mall and Infiniti Mall on Wanderlog.
+logos.webp: bank logos from the indian-banks collection (https://github.com/praveenpuglia/indian-banks); other brand marks from Simple Icons (https://simpleicons.org, CC0-1.0). All logos are trademarks of their owners and are shown only to identify the real shops.
+Reference only, not included: Mumbai street drives by Anuj N on YouTube (Link Road 2021, Juhu to Mith Chowki 2019, Western Express Highway 2022); building listing photos on SquareYards, Gharpe and NoBroker.
