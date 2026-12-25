@@ -8,7 +8,7 @@ Hex colours marked * are medians sampled from the still, so they include its lig
 ## Where it is
 - [M] West mouth near (676,-298), about 180 m east of SV Road by an approach lane. East mouth meets Datta Mandir Road at (840,-300). About 280 m north of Malad station.
 - [M] Two one-way carriageways, 9.5 m each: eastbound on the north (y about -306 under the tracks), westbound on the south (y about -290).
-- [M] Five track centrelines cross at x 748 to 775. Allowing 2.5 m each side gives a covered length of about **32 m** [E].
+- [M] Five track centrelines cross at x 748 to 775. Allowing 2.5 m each side gives about 32 m. [R] A sixth line was added in 2024, which the map may not have; with it the covered length is about **37 m** [E].
 - [M] The underpass roads carry level 0 in `roads.json`, so nothing in the map data drops them under the tracks.
 
 ## Portal A: turquoise, train passing above (still ByJfyULV2TI hq1)
@@ -42,10 +42,11 @@ Hex colours marked * are medians sampled from the still, so they include its lig
 | Raised footway | 1.2 m wide, 0.3 m high, railing 1.0 m | [E] |
 | Deck and girder depth | 1.0 m | [E] |
 | Road dip below surroundings | 1.0 to 1.5 m | [E] level look of portal A plus repeated flooding |
-| Length covered | 32 m | [M] track spread plus [E] margin |
+| Length covered | 37 m (32 m if only five tracks are modelled) | [M] track spread plus [E] sixth track and margin |
 
 ## Driving through
 - **West to east:** blue sheet wall on the left, large tree and shops on the right, turquoise wing walls, dark box, then out to the T-junction with Datta Mandir Road.
+- **East approach, Datta Mandir Road:** [S] long compound wall painted with army murals (a camouflaged tank on sky blue, jungle greens), then a bright yellow panel and green gates; footpath with red and white kerb and square drain grates; median with yellow and black kerb and shrubs; large trees; white 5-storey blocks opposite. The walk video covers Datta Mandir Road; how close this wall is to the subway is not known.
 - **East to west:** grimy retaining walls and pumps, dark box, then the open concrete area towards SV Road.
 
 ## Dressing
@@ -53,7 +54,7 @@ Hex colours marked * are medians sampled from the still, so they include its lig
 - [R] One dewatering pump failed in June 2018; the subway is closed to traffic in heavy rain.
 
 ## Not found
-Height-limit sign, bridge number, name board, tunnel lighting, any official width or height.
+Height-limit sign, bridge number, name board, tunnel lighting, any official width, height or length (three separate searches, including city and railway news, found none).
 
 ## Sources
 Viewed 25 December 2026. YouTube: only the public preview stills were looked at, not the videos. No pictures are stored in this repository.
@@ -63,4 +64,6 @@ Viewed 25 December 2026. YouTube: only the public preview stills were looked at,
 - https://www.youtube.com/watch?v=SdxXS5fmt30 : car recovered from the flooded subway, TV9
 - https://www.youtube.com/watch?v=mQvbPvAkTXU : night flood, NDTV
 - https://www.youtube.com/watch?v=jcu7zpdpAZo : listing places the fish market on Sainath Road
+- https://www.youtube.com/watch?v=fcwx-NG97oA : Datta Mandir Road walk
+- https://www.railpost.in/6th-line-western-railways-project-to-commission-goregaon-kandivali-stretch-starts-27th-august/ : sixth line at Malad
 - https://togethervcan.in/?p=1931 : pump failure, June 2018
