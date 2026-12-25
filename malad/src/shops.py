@@ -56,9 +56,9 @@ for q in raw:
     if q['brand'] and kind is None and not up:kind=8 if re.search('bank|financial',cat) else None
     if (kind is not None or up) and c>=.6 and heap<=3 and not mall and not BADN.search(n) and not JUNK.search(n) and core(n) and not dup(n,x,z,0) and len(n)<42 and not(fl==1 and kind is not None and kind!=8 and not q['brand']):
         lv=1 if fl==1 or(up and fl!=0) else 0;kk=8 if up else kind;best=[]
-        for i in bt.query(g.buffer(13)):
+        for i in bt.query(g.buffer(17)):
             i=int(i);b=B[i]
-            if b[0] in(4,6) or geo[i].distance(g)>13 or b[0]==3 and b[1]<60:continue
+            if b[0] in(4,6) or geo[i].distance(g)>17 or b[0]==3 and b[1]<60:continue
             if lv and b[1]<62:continue
             co=b[5];m=len(co)//2
             for e in range(m):
@@ -68,7 +68,7 @@ for q in raw:
                 for a in range(nb):
                     if cw<2.3:continue
                     px,pz=u[0]+dx*cw*(a+.5),u[1]+dz*cw*(a+.5);d=math.dist((px,pz),(x,z))
-                    if d>19 or (i,e,a,lv) in used:continue
+                    if d>23 or (i,e,a,lv) in used:continue
                     f=Point(px+nx*1.2,pz+nz*1.2);ri=rt.nearest(f);rd=rl[ri][0].distance(f)
                     if rd>19:continue
                     w=nearest_points(rl[ri][0],f)[0];fc=((w.x-px)*nx+(w.y-pz)*nz)/(math.dist((w.x,w.y),(px,pz))+1e-6)
@@ -84,6 +84,34 @@ for q in raw:
             break
         else:ns['no bay']+=1
     PL.append([n[:60],cat.replace('_',' '),round(x),round(z),sign]+([{b:v for b,v in{'b':(((q['brand'] or {}).get('names') or {}).get('primary'))}.items() if v}] if sign and q['brand'] and brand_ok(n,((q['brand'].get('names') or {}).get('primary')) or '') and ((q['brand'].get('names') or {}).get('primary')) else []))
+# street-facing bays with no trustworthy listing: open or shut shops with a plain board, kind+20, never a made-up name
+import random;rnd=random.Random(5);SH=STRtree([Point(p[4][0]/10,p[4][1]/10) for p in PL if p[4] and not p[4][5]]);un=0
+LKZ=Polygon([(-900,-1100),(-440,-1100),(-440,1420),(-900,1420)])
+for i,b in enumerate(B):
+    if b[0] not in(0,1,5) or b[1]<28 or len(b[5])<6 or 9376<=i<=9385:continue
+    q=geo[i];ce=q.centroid
+    if LKZ.contains(ce) or MALL.contains(ce) or not BX.contains(ce):continue
+    r0=rt.query_nearest(q)
+    if not len(r0) or rl[int(r0[0])][0].distance(q)>17:continue
+    co=b[5];m=len(co)//2;add=[]
+    for e in range(m):
+        u=(co[2*e]/10,co[2*e+1]/10);v=(co[2*((e+1)%m)]/10,co[2*((e+1)%m)+1]/10);L=math.dist(u,v)
+        if L<2.4:continue
+        nb=max(1,int(L/(3.1 if b[0]==1 else 2.9)+1e-4));cw=L/nb;dx,dz=(v[0]-u[0])/L,(v[1]-u[1])/L;nx,nz=-dz,dx
+        if cw<2.3:continue
+        x,z=(u[0]+v[0])/2+nx,(u[1]+v[1])/2+nz;f=Point(x,z);ri=int(rt.nearest(f));k=rl[ri][1];rd=rl[ri][0].distance(f)
+        if k>4 or rd>(15 if k<3 else 11):continue
+        w=nearest_points(rl[ri][0],f)[0]
+        if ((w.x-x)*nx+(w.y-z)*nz)/(rd+1e-6)<.6 or any(int(j)!=i and geo[int(j)].contains(f) for j in bt.query(f)):continue
+        n=len(SH.query(f.buffer(45)));pr=(.92 if n>1 else .7) if k<3 else (.85 if n>1 else .45 if n else .2) if k==3 else (.7 if n>2 else .3 if n else .06)
+        if b[0]==1 and n<2:pr*=.35
+        if rnd.random()<(.25 if pr<.5 else .04):continue
+        for a in range(nb):
+            if (i,e,a,0) not in used and rnd.random()<pr:add+=[e,a,20+rnd.choice([0,0,4,4,5,5,6,6,6,3,2,7]) if rnd.random()<.8 else 29];un+=1
+    if add:
+        cells[i]+=add
+        if b[0]==0:b[0]=5
+print('unlabelled bays',un)
 for i,c in cells.items():B[i].append(c)
 print(len(PL),dict(ns),'buildings with shops',len(cells),'Link Road signs',sum(1 for p in PL if p[4] and -800<p[2]<-440 and -80<p[3]<1650))
 for p in [p for p in PL if p[4] and -800<p[2]<-440 and -80<p[3]<1650][:70]:print(p[0],'|',p[1],p[4][5:],end=' ; ')
