@@ -52,6 +52,10 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - outl.js + outl.py: page outlines over the overhead picture (best way to find wrong buildings). gridtop.py: metre grid. The overhead has 3.54 px per metre at most. Tall roofs lean about 2 m east and 3 to 4 m south in it. Flyover view is flat here: no 3D buildings, so heights come from street pictures only.
 - Web search for the societies' photos gave nothing usable (2026-12-26).
 
+### up68 (compounds)
+- Priti Apartment's rear building (4 levels, brown bands, cream piers, sheet eaves) from a photo on NoBroker's page for the society; looked at only. `wall(kind,h,line)` builds a compound wall with plinth, coping, posts and collision and leaves gaps at roads and buildings; `gate`, `cabin`, `pump`, `bench`, `bin`. Lines marked (s) are seen in the overhead, (e) are estimated plot edges. Cabins, pump rooms, benches: places estimated.
+- USER 2026-12-26: search building names online for pictures; build internal compounds and walls wherever they can be worked out.
+
 ### up65 (vehicle steering)
 - Traffic near the viewer steers like a vehicle: the back axle rolls along the heading, the heading changes only with distance rolled, turning circle per type in TURN_R. Never set c.ry directly for a moving vehicle. Small bends close together count as one. Vehicles avoid dead ends and no longer turn round on the spot there. Roads are not changed.
 - slip.js: pivot (turning circle under 1.5 m), dv1..dv4.5 (metres off the lane), ins (inside a building), s30 (moving more than 30 degrees off the heading). PAGE=file compares another build. Before: pivot 3481, s30 261, fastest turn 3.76 rad/s. After: 0, 0, 1.82.
