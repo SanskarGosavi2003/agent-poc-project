@@ -38,3 +38,11 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - sq.py flattens a square-on view to scale. cams.py solves camera spots and shop edges together from several views: use it whenever two views disagree.
 - west.sh, east.sh compare with the pictures. allchk.sh runs every check in four groups.
 - Not copied from boards: phone, tax and licence numbers. Not modelled: road works.
+
+### up62 (south end, z -246 to -183 west, -221 to -207 east)
+- Rajdeep Society stalls and flats, the path to Hari Smruti with its open gate, hoarding with cement board, sacks and hand cart, reading room, tea stall, Sargam. Parked two-wheelers are placed by eye.
+- Estimated: upper floors, the path beyond about 20 m, all behind the sheet stalls.
+- PK.push must not pass its list on as separate arguments (stack overflow, page does not load). allchk.sh now stops first if the page does not load.
+- south.sh compares with the pictures. fit.py shows where ground points in a picture land for each possible camera spot.
+- Known fault: vehicles turn too sharply (up to 3.48 rad/s, 4 to 6 sudden jumps a run) on bends outside the lane, worst near (1320,-550). turnwhere.js lists the places. The number changes with how traffic is dealt out, so compare places, not only the maximum.
+- Still open in the lane: west z -386 to -362, Datta Mandir corner, z -207 to Daftary Road on the east, a strip of brick by the reading room, tree crowns too thin.
