@@ -63,14 +63,14 @@
 "14610": {
 "p": "1103142201421329",
 "sure": 1,
-"floors": 8,
+"floors": null,
 "type": "flats",
 "wall": "#a89c90",
 "trim": "#6b5c58",
 "roof": "flat",
 "age": "worn",
 "ground": "wall",
-"note": "beige-brown flats behind green fence and old wall; top is out of frame, map floor count kept"
+"note": "beige-brown flats behind green fence and old wall; top not visible, floor count unknown"
 },
 "14616": {
 "p": "1097043003313823",
@@ -168,6 +168,42 @@
 "ground": "shops",
 "note": "cream 3-floor block, dark window hoods, shops below; first floor on"
 },
+"14722": {
+"p": "969676675702258",
+"sure": 2,
+"floors": null,
+"type": "flats",
+"wall": "#a39c92",
+"trim": "#5f5a54",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "grey flats behind trees, old wall and railing, clinic boards; at least 3 floors; top not visible, floor count unknown"
+},
+"14728": {
+"p": "1031264688824599",
+"sure": 2,
+"floors": null,
+"type": "glass",
+"wall": "#a9babb",
+"trim": "#dfe3e2",
+"roof": "flat",
+"age": "new",
+"ground": "plain",
+"note": "curved glass front, at least 4 floors behind trees; top not visible, floor count unknown"
+},
+"14745": {
+"p": "1524945292241987",
+"sure": 1,
+"floors": 2,
+"type": "office",
+"wall": "#dfe5ea",
+"trim": "#4c7296",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "low white and blue office block at the road end; white tower behind"
+},
 "14748": {
 "p": "1685432576502206",
 "sure": 2,
@@ -204,6 +240,30 @@
 "ground": "plain",
 "note": "car-service shed with long faded banner on its side"
 },
+"14753": {
+"p": "1088744587330260",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "footpath edge and road"
+},
+"14754": {
+"p": "29340191135593370",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "footpath with tree and railing"
+},
 "14755": {
 "p": "475948928828454",
 "sure": 3,
@@ -215,6 +275,18 @@
 "age": "worn",
 "ground": "plain",
 "note": "road and railing"
+},
+"14757": {
+"p": "589011533649255",
+"sure": 2,
+"floors": null,
+"type": "flats",
+"wall": "#85765f",
+"trim": "#4a4036",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "dark weathered flats, grilles and sheet awnings; at least 3 floors; top not visible, floor count unknown"
 },
 "14758": {
 "p": "589011533649255",
@@ -228,6 +300,18 @@
 "ground": "plain",
 "note": "footpath with trees"
 },
+"14759": {
+"p": "2681664235365538",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#d9d2c0",
+"trim": "#6f6a60",
+"roof": "sheet",
+"age": "worn",
+"ground": "shops",
+"note": "narrow row of small shops, grille window at the end, sheet roof"
+},
 "14760": {
 "p": "600992479448286",
 "sure": 3,
@@ -239,6 +323,42 @@
 "age": "new",
 "ground": "plain",
 "note": "low grey gate cabin with steps, not 3 floors"
+},
+"14761": {
+"p": "1151432262900680",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "driveway gate and footpath"
+},
+"14790": {
+"p": "1480879720208451",
+"sure": 1,
+"floors": 0,
+"type": "building_site",
+"wall": "#3a78ad",
+"trim": "#7d7768",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "plot closed by blue tin above an old wall in 2026; no building seen above it"
+},
+"14791": {
+"p": "1964106170670094",
+"sure": 2,
+"floors": 4,
+"type": "shopsflats",
+"wall": "#cdb79c",
+"trim": "#6f5a48",
+"roof": "flat",
+"age": "old",
+"ground": "shops",
+"note": "beige-pink flats covered with class and clinic boards, box grilles"
 },
 "14797": {
 "p": "29489494647321625",
@@ -351,62 +471,62 @@
 "14847": {
 "p": "1747072699188412",
 "sure": 1,
-"floors": 5,
+"floors": null,
 "type": "flats",
 "wall": "#dcd0b9",
 "trim": "#8d7b68",
 "roof": "flat",
 "age": "worn",
 "ground": "wall",
-"note": "cream flats with AC boxes; at least 5 floors, top out of frame; kiosks in front"
+"note": "cream flats with AC boxes; at least 5 floors, top out of frame; kiosks in front; top not visible, floor count unknown"
 },
 "14848": {
 "p": "641980732120028",
 "sure": 1,
-"floors": 5,
+"floors": null,
 "type": "shopsflats",
 "wall": "#e3d6bd",
 "trim": "#7c5a45",
 "roof": "flat",
 "age": "worn",
 "ground": "shops",
-"note": "cream flats behind a big hoarding, medical shop at the road corner; at least 5 floors, top out of frame"
+"note": "cream flats behind a big hoarding, medical shop at the road corner; at least 5 floors, top out of frame; top not visible, floor count unknown"
 },
 "14849": {
 "p": "943569571880608",
 "sure": 1,
-"floors": 24,
+"floors": null,
 "type": "shopsflats",
 "wall": "#e2d8c4",
 "trim": "#1c4b7d",
 "roof": "flat",
 "age": "new",
 "ground": "shops",
-"note": "shop podium with steps and white columns, blue and red signs; top is out of frame, map floor count kept"
+"note": "shop podium with steps and white columns, blue and red signs; top not visible, floor count unknown"
 },
 "14850": {
 "p": "1161993454974097",
 "sure": 1,
-"floors": 8,
+"floors": null,
 "type": "shopsflats",
 "wall": "#dfcfb8",
 "trim": "#5d4a42",
 "roof": "flat",
 "age": "worn",
 "ground": "shops",
-"note": "cream flats above a row of shops; top is out of frame, map floor count kept"
+"note": "cream flats above a row of shops; top not visible, floor count unknown"
 },
 "14853": {
 "p": "1713621726239154",
 "sure": 1,
-"floors": 7,
+"floors": null,
 "type": "shopsflats",
 "wall": "#d8d1c6",
 "trim": "#c0392b",
 "roof": "flat",
 "age": "worn",
 "ground": "shops",
-"note": "off-white flats with red shop front; top is out of frame, map floor count kept"
+"note": "off-white flats with red shop front; top not visible, floor count unknown"
 },
 "14854": {
 "p": "1636954134473531",
@@ -459,14 +579,14 @@
 "43338": {
 "p": "9535274973159736",
 "sure": 1,
-"floors": 6,
+"floors": null,
 "type": "shopsflats",
 "wall": "#e9e3d6",
 "trim": "#3f3a38",
 "roof": "flat",
 "age": "worn",
 "ground": "shops",
-"note": "cream flats with dark window hoods over a shop row, brown podium at north end"
+"note": "cream flats with dark window hoods over a shop row, brown podium at north end; top not visible, floor count unknown"
 },
 "43339": {
 "p": "1594496428353841",
@@ -479,6 +599,54 @@
 "age": "worn",
 "ground": "shops",
 "note": "cream flats, dark hoods; corner restaurant with curved brown-black glass front"
+},
+"44480": {
+"p": "1414858826340666",
+"sure": 2,
+"floors": null,
+"type": "office",
+"wall": "#d3c8b8",
+"trim": "#3a4048",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "beige stone commercial block with bank fronts and dark glass; flyover hides the top; top not visible, floor count unknown"
+},
+"44653": {
+"p": "2830686007391910",
+"sure": 2,
+"floors": null,
+"type": "office",
+"wall": "#8d8a86",
+"trim": "#b3202e",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "grey block with red bank signs, raised plinth with rail and parked bikes; top not visible, floor count unknown"
+},
+"44772": {
+"p": "1123006243639302",
+"sure": 2,
+"floors": null,
+"type": "glass",
+"wall": "#6d6a66",
+"trim": "#3f4246",
+"roof": "flat",
+"age": "new",
+"ground": "plain",
+"note": "glass and dark stone building on wide granite steps with planters; top not visible, floor count unknown"
+},
+"45192": {
+"p": "1183637573387480",
+"sure": 2,
+"floors": null,
+"type": "shopsflats",
+"wall": "#b9bdc6",
+"trim": "#7a2229",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "grey-white flats with curved balconies over a maroon restaurant front; top not visible, floor count unknown"
 },
 "45345": {
 "p": "1108784910829298",
@@ -791,6 +959,66 @@
 "age": "worn",
 "ground": "plain",
 "note": "planted footpath"
+},
+"47166": {
+"p": "472816319140652",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#cfc8b8",
+"trim": "#8e897f",
+"roof": "sheet",
+"age": "worn",
+"ground": "shops",
+"note": "low shop row with sheet canopy, chemist sign"
+},
+"47167": {
+"p": "1997538601573191",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#ddd8cc",
+"trim": "#3b3d44",
+"roof": "sheet",
+"age": "worn",
+"ground": "shops",
+"note": "low clinic front with dark boards on red grille fence, sheet canopy"
+},
+"47168": {
+"p": "1091022273734473",
+"sure": 3,
+"floors": 1,
+"type": "shed",
+"wall": "#2c7fb5",
+"trim": "#3a3f8f",
+"roof": "sheet",
+"age": "worn",
+"ground": "shops",
+"note": "blue milk kiosk with purple board on top"
+},
+"47169": {
+"p": "936380945972741",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#2a2624",
+"trim": "#b8963e",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "black spa front with gold letters, beside white and red fence"
+},
+"47170": {
+"p": "1341121387023517",
+"sure": 2,
+"floors": 0,
+"type": "empty",
+"wall": "#b9b2a6",
+"trim": "#8f887c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "road and railing at the junction"
 },
 "47176": {
 "p": "435771105935453",
