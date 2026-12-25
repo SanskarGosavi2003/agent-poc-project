@@ -83,7 +83,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 /* ---------- data ---------- */
-const SIZE=13949390;let got=0;
+const SIZE=14775892;let got=0;
 async function load(f){const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);const rd=r.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;document.getElementById('prog').style.setProperty('--p',Math.min(100,got/SIZE*100)+'%')}return JSON.parse(await new Blob(ch).text())}
 const [base,BL,RD,TR,PLC,SITE]=await Promise.all(['base.json','buildings.json','roads.json','trees.json','places.json','site.json'].map(load));
 const img=f=>new Promise((k,x)=>{const i=new Image;i.onload=()=>k(i);i.onerror=()=>x(Error(f));i.src=f});

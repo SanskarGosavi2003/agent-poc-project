@@ -7,7 +7,7 @@ from shapely.ops import nearest_points
 from pyproj import Transformer
 O='/home/user/agent-poc-project/malad/';P=Transformer.from_crs(4326,32643,always_xy=True).transform
 cx,cy=P((72.8055+72.8785)/2,(19.1675+19.2055)/2)
-B=json.load(open(O+'buildings.json'));R=json.load(open(O+'roads.json'));B=[b[:6] for b in B]
+B=json.load(open(O+'buildings.json'));B=json.load(open('../ph/buildings_full.json'));R=json.load(open(O+'roads.json'));B=[b[:6] for b in B]
 if '--orig' in sys.argv:pass
 geo=[Polygon([(b[5][i]/10,b[5][i+1]/10) for i in range(0,len(b[5]),2)]) if len(b[5])>5 else Point(0,9e5) for b in B];bt=STRtree(geo)
 rl=[(LineString([(r[5][i]/10,r[5][i+1]/10) for i in range(0,len(r[5]),2)]),r[2]) for r in R if r[2]<7 and not r[6]];rt=STRtree([a for a,_ in rl])
@@ -22,6 +22,24 @@ def floor(a):
     if re.search(r'\b(shop|shp|gala|ground|gr\.? ?floor|g ?floor|grd)\b',a):return 0
     if re.search(r'\b(1st|first|i st|2nd|second|3rd|third|\dth|\d+th|fourth|fifth|upper|floor|flr)\b',a) or re.match(r'\W*(office|flat|unit|room|no\.?)?\s*(no\.?)?\s*[a-e]?[-/ ]?[1-9]\d{2}\b',a):return 1
     return None
+STOP={'the','and','of','atm','branch','ltd','limited','pvt','malad','west','east','mumbai','link','road','store','shop','restaurant','cafe','bar','store.','centre','center','india','no','new'}
+def toks(n):return [re.sub(r"'?s$",'',w) for w in re.findall(r"[a-z0-9']+",n.lower().replace('&',' ').replace('induslnd','indusind').replace('doctor','dr').replace('’',"'"))]
+def core(n):return [t for t in toks(n) if t and t not in STOP]
+GEN={'dr','bank','royal','shree','sai','hotel','sri','om','state','medical','jai','new','city','super'}
+def same(a,b):
+    a,b=core(a),core(b)
+    if not a or not b:return a==b
+    if a[0]!=b[0]:return False
+    A,Q=set(a),set(b)
+    return A==Q or (A<=Q or Q<=A) and (a[0] not in GEN or len(A&Q)>1)
+near=C.defaultdict(list)
+def dup(n,x,z,lv):
+    X,Z=int(x//90),int(z//90)
+    return any(l==lv and math.dist((x,z),(u,v))<90 and same(n,m) for a in(-1,0,1) for b in(-1,0,1) for m,u,v,l in near[(X+a,Z+b)])
+# a brand tag only counts when the shop's own name carries it
+def brand_ok(n,b):
+    j=lambda s:re.sub(r'[^a-z0-9]','',s.lower());A,Q=set(core(n)),set(core(b));return bool(Q) and (j(b).replace('the','',1) in j(n) or j(n) in j(b)) if len(Q)==1 else bool(Q) and (j(b) in j(n) or j(n) in j(b) and len(j(n))>3 or len(A&Q)>=max(1,min(len(Q),2)))
+JUNK=re.compile(r'hypercity|_|\b\d+(st|nd|rd|th) floor|^(mobile|medical|general|grocery|tea|pan|cloth) (shop|store)s?$|group of compan|foundation|training cent|entertainment$',re.I)
 used={};ns=C.Counter();PL=[];cells=C.defaultdict(list);seen=set()
 cw0={0:2.9,1:3.1,2:3.3,3:1.6};BX=box(-3866,-2056,3866,2056)
 raw.sort(key=lambda q:-(q['confidence'] or 0))
@@ -36,7 +54,7 @@ for q in raw:
     if heap>8 and not mall:ns['heap dropped']+=1;continue
     sign=0;ad=(q['addresses'] or [{}])[0].get('freeform');fl=floor(ad);kind=next((v for p,v in K if re.search(p,cat)),None);up=re.search(UP,cat) is not None
     if q['brand'] and kind is None and not up:kind=8 if re.search('bank|financial',cat) else None
-    if (kind is not None or up) and c>=.6 and heap<=3 and not mall and not BADN.search(n) and len(n)<42 and not(fl==1 and kind is not None and kind!=8 and not q['brand']):
+    if (kind is not None or up) and c>=.6 and heap<=3 and not mall and not BADN.search(n) and not JUNK.search(n) and core(n) and not dup(n,x,z,0) and len(n)<42 and not(fl==1 and kind is not None and kind!=8 and not q['brand']):
         lv=1 if fl==1 or(up and fl!=0) else 0;kk=8 if up else kind;best=[]
         for i in bt.query(g.buffer(13)):
             i=int(i);b=B[i]
@@ -59,13 +77,13 @@ for q in raw:
         for s in sorted(best)[:6]:
             _,i,e,a,px,pz,nx,nz,cw=s;f=Point(px+nx*1.1,pz+nz*1.1)
             if any(int(j)!=i and geo[int(j)].contains(f) for j in bt.query(f)):continue
-            used[(i,e,a,lv)]=1;sign=[round(px*10),round(pz*10),round(math.atan2(nx,nz)*100),round(cw*10),B[i][2],lv,kk];ns['up' if lv else 'ground']+=1
+            used[(i,e,a,lv)]=1;near[(int(x//90),int(z//90))].append((n,x,z,0));sign=[round(px*10),round(pz*10),round(math.atan2(nx,nz)*100),round(cw*10),B[i][2],lv,kk];ns['up' if lv else 'ground']+=1
             if not lv:
                 cells[i]+=[e,a,kk]
                 if B[i][0]==0 and B[i][1]>=28:B[i][0]=5;ns['0to5']+=1
             break
         else:ns['no bay']+=1
-    PL.append([n[:60],cat.replace('_',' '),round(x),round(z),sign]+([{b:v for b,v in{'b':(((q['brand'] or {}).get('names') or {}).get('primary'))}.items() if v}] if sign and q['brand'] and ((q['brand'].get('names') or {}).get('primary')) else []))
+    PL.append([n[:60],cat.replace('_',' '),round(x),round(z),sign]+([{b:v for b,v in{'b':(((q['brand'] or {}).get('names') or {}).get('primary'))}.items() if v}] if sign and q['brand'] and brand_ok(n,((q['brand'].get('names') or {}).get('primary')) or '') and ((q['brand'].get('names') or {}).get('primary')) else []))
 for i,c in cells.items():B[i].append(c)
 print(len(PL),dict(ns),'buildings with shops',len(cells),'Link Road signs',sum(1 for p in PL if p[4] and -800<p[2]<-440 and -80<p[3]<1650))
 for p in [p for p in PL if p[4] and -800<p[2]<-440 and -80<p[3]<1650][:70]:print(p[0],'|',p[1],p[4][5:],end=' ; ')
