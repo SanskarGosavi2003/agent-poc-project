@@ -28,6 +28,12 @@ description: Checkpoints every road in the Malad 3D page must pass, from first p
 - [ ] Words only where readable. Unreadable boards get marks. No phone, tax or licence numbers, no personal names, no faces, no copied artwork.
 - [ ] What stands behind the front, and the roofs from above, are believable.
 
+### Whole buildings and gallis (a road is not done without these)
+- [ ] Every building touching the road is right all round, not only its front: footprint, number of floors, roof shape and what is on it, sides, back, stairwells, compound walls.
+- [ ] Every small galli off the road is built: mouth, width, bend, paving, drain, doors, steps, wires, and the houses along it.
+- [ ] Sources tried for each, in order: overhead picture, street views from other roads and angles, the 3D aerial view, then public photos and listings on the web (reference only, never copied into the page). Write down which source gave what.
+- [ ] Anything no source shows is built plainly to fit its neighbours and listed as estimated.
+
 ## 4. Looking
 - [ ] Each picture beside a render from the same spot (one script per stretch: `south.sh`, `corner.sh`, `mouth.sh`). First view is a warm-up and is not judged.
 - [ ] Also from above, close up at walking height, and along the road both ways: these show floating, buried, doubled and smeared things the matched view hides.

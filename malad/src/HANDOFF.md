@@ -46,6 +46,13 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - corner.sh compares with the pictures. Check run: 2 of 40 posts passed through, at (1145,-196) and (1225,-222), not in the new work; vehicle overlaps 11 in 4,228 (was 2 in 3,624), counted around (1300,-160).
 - Daftary Road end of the lane: pictures k200, k192, k184 (Bata, Anupam, Sweet Drip kiosk) look west along Daftary Road; that front is building 20822.
 
+### up65 (vehicle steering)
+- Traffic near the viewer steers like a vehicle: the back axle rolls along the heading, the heading changes only with distance rolled, turning circle per type in TURN_R. Never set c.ry directly for a moving vehicle. Small bends close together count as one. Vehicles avoid dead ends and no longer turn round on the spot there. Roads are not changed.
+- slip.js: pivot (turning circle under 1.5 m), dv1..dv4.5 (metres off the lane), ins (inside a building), s30 (moving more than 30 degrees off the heading). PAGE=file compares another build. Before: pivot 3481, s30 261, fastest turn 3.76 rad/s. After: 0, 0, 1.82.
+
+- Known: centre of a vehicle inside a building outline 54 times in 127,384 readings (was 26 in 126,251): (1615,-300) as before, and corners cut by about 1 m at (1325,-5), (1132,115), (1355,-295).
+- USER REQUEST 2026-12-26: finish whole buildings (shape, floors, sides, backs, roofs) and every small galli off Khandwala Lane, from overhead, other angles and public web photos, then the next road the same way.
+
 ### up64 (south mouth, Daftary Road front, building 20822)
 - Three-storey block: two unnamed shops, Anupam, Bata, Alibhoy; sweet kiosk under tarpaulin; compound wall with leaning grille. mouth.sh compares with the pictures. West side of the block is not seen in any picture and is left plain.
 - Estimated: east side beyond the first windows, back, sheds towards the reading room. The planted divider of Daftary Road seen in k184 is not built yet (next: Daftary Road).
