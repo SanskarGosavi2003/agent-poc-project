@@ -1,5 +1,5 @@
 {
-"version": "ee 1: 96 of 501 east photos, read by eye; colours estimated",
+"version": "ee 2: 150 of 501 east photos, read by eye; colours estimated",
 "b": {
 "44592": {
 "type": "empty",
@@ -1431,6 +1431,701 @@
 "type": "building_site",
 "floors": 1,
 "wall": "#5b6a58",
+"roof": "flat",
+"sure": 2
+},
+"47550": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47551": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44183": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44184": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47629": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47628": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44562": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44513": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47984": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47697": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47698": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47700": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47836": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47837": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44972": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44917": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44792": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47923": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47924": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44702": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44703": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"37942": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"33147": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"33076": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"28973": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"28972": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"29156": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"29161": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"29152": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"45206": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"28622": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"45401": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44749": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"24224": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"47468": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44820": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"44796": {
+"type": "empty",
+"floors": 0,
+"sure": 2,
+"note": "photo shows footpath, road, open ground, trees, wall or barricade here"
+},
+"28361": {
+"type": "hut",
+"floors": 1,
+"wall": "#6f7f88",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"13528": {
+"type": "shops",
+"floors": 1,
+"wall": "#e6e2da",
+"roof": "flat",
+"sure": 2
+},
+"13527": {
+"type": "shops",
+"floors": 1,
+"wall": "#5f9a58",
+"roof": "sheet",
+"sure": 2
+},
+"13565": {
+"type": "shops",
+"floors": 1,
+"wall": "#8f8a84",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"31914": {
+"type": "flats",
+"floors": 5,
+"wall": "#dcd3c6",
+"roof": "flat",
+"sure": 2,
+"note": "top cut off"
+},
+"31916": {
+"type": "flats",
+"floors": 5,
+"wall": "#dcd3c6",
+"roof": "flat",
+"sure": 2,
+"note": "top cut off"
+},
+"21580": {
+"type": "hut",
+"floors": 1,
+"wall": "#a59a88",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"21586": {
+"type": "hut",
+"floors": 1,
+"wall": "#8c8078",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"21645": {
+"type": "flats",
+"floors": 5,
+"wall": "#cfdbe4",
+"roof": "flat",
+"sure": 2,
+"note": "top cut off"
+},
+"28393": {
+"type": "shops",
+"floors": 2,
+"wall": "#c9bfb2",
+"roof": "flat",
+"sure": 2,
+"trim": "#b03a34"
+},
+"28392": {
+"type": "shops",
+"floors": 2,
+"wall": "#c9bfb2",
+"roof": "flat",
+"sure": 2,
+"trim": "#b03a34"
+},
+"24064": {
+"type": "flats",
+"floors": 7,
+"wall": "#c2b59c",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"32317": {
+"type": "flats",
+"floors": 5,
+"wall": "#cdb9a6",
+"roof": "sheet",
+"sure": 2,
+"age": "old",
+"note": "top cut off"
+},
+"32315": {
+"type": "flats",
+"floors": 5,
+"wall": "#c9bcb0",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"44459": {
+"type": "shops",
+"floors": 3,
+"wall": "#d5d0c6",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"44511": {
+"type": "shops",
+"floors": 2,
+"wall": "#c8c2b8",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"14248": {
+"type": "flats",
+"floors": 7,
+"wall": "#cdbd98",
+"roof": "flat",
+"sure": 2,
+"age": "old",
+"note": "top cut off"
+},
+"14247": {
+"type": "hut",
+"floors": 1,
+"wall": "#d0593a",
+"roof": "flat",
+"sure": 2
+},
+"13518": {
+"type": "flats",
+"floors": 6,
+"wall": "#c9b596",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"13519": {
+"type": "flats",
+"floors": 6,
+"wall": "#d6c6a4",
+"roof": "flat",
+"sure": 2
+},
+"22240": {
+"type": "hut",
+"floors": 1,
+"wall": "#d3aaa4",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"29209": {
+"type": "hut",
+"floors": 2,
+"wall": "#c63a34",
+"roof": "flat",
+"sure": 2
+},
+"32290": {
+"type": "flats",
+"floors": 5,
+"wall": "#d3cdc2",
+"roof": "flat",
+"sure": 2,
+"age": "old",
+"trim": "#7a6252",
+"note": "top cut off"
+},
+"32275": {
+"type": "flats",
+"floors": 7,
+"wall": "#ebe9e4",
+"roof": "flat",
+"sure": 2
+},
+"32243": {
+"type": "flats",
+"floors": 7,
+"wall": "#ebe9e4",
+"roof": "flat",
+"sure": 2
+},
+"32218": {
+"type": "shops",
+"floors": 1,
+"wall": "#c9a24e",
+"roof": "flat",
+"sure": 2
+},
+"32235": {
+"type": "flats",
+"floors": 7,
+"wall": "#ebe9e4",
+"roof": "flat",
+"sure": 2
+},
+"31922": {
+"type": "flats",
+"floors": 7,
+"wall": "#e8e2d8",
+"roof": "flat",
+"sure": 2,
+"trim": "#c4785a",
+"note": "top cut off"
+},
+"32244": {
+"type": "flats",
+"floors": 6,
+"wall": "#b9c1bc",
+"roof": "flat",
+"sure": 2,
+"note": "top cut off"
+},
+"28108": {
+"type": "flats",
+"floors": 4,
+"wall": "#d8cba6",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"28107": {
+"type": "flats",
+"floors": 4,
+"wall": "#d8cba6",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"45107": {
+"type": "shed",
+"floors": 1,
+"wall": "#857d72",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"28359": {
+"type": "shed",
+"floors": 1,
+"wall": "#857d72",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"28364": {
+"type": "hut",
+"floors": 1,
+"wall": "#a89f92",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"24230": {
+"type": "hut",
+"floors": 1,
+"wall": "#dccfb0",
+"roof": "flat",
+"sure": 2
+},
+"44710": {
+"type": "hut",
+"floors": 1,
+"wall": "#4f9a80",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"22468": {
+"type": "flats",
+"floors": 4,
+"wall": "#c9bdba",
+"roof": "flat",
+"sure": 2,
+"age": "old",
+"note": "top cut off"
+},
+"22467": {
+"type": "flats",
+"floors": 5,
+"wall": "#d3c8b2",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"24261": {
+"type": "hut",
+"floors": 1,
+"wall": "#cfc4a6",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"45144": {
+"type": "hut",
+"floors": 2,
+"wall": "#8a5f4c",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"45146": {
+"type": "hut",
+"floors": 2,
+"wall": "#8a5f4c",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"45145": {
+"type": "hut",
+"floors": 2,
+"wall": "#8a5f4c",
+"roof": "sheet",
+"sure": 2,
+"age": "old"
+},
+"29186": {
+"type": "shed",
+"floors": 1,
+"wall": "#c4ad84",
+"roof": "sheet",
+"sure": 2
+},
+"14261": {
+"type": "flats",
+"floors": 5,
+"wall": "#dedbd4",
+"roof": "flat",
+"sure": 2,
+"age": "old",
+"trim": "#8d6f66",
+"note": "top cut off"
+},
+"47466": {
+"type": "shed",
+"floors": 1,
+"wall": "#2f86c4",
+"roof": "sheet",
+"sure": 2
+},
+"21626": {
+"type": "flats",
+"floors": 5,
+"wall": "#dfe3e8",
+"roof": "flat",
+"sure": 2,
+"note": "top cut off"
+},
+"44798": {
+"type": "hut",
+"floors": 1,
+"wall": "#e0cc8e",
+"roof": "flat",
+"sure": 2
+},
+"24283": {
+"type": "office",
+"floors": 5,
+"wall": "#d9d6cc",
+"roof": "flat",
+"sure": 2,
+"trim": "#8f8d86",
+"note": "top cut off"
+},
+"24285": {
+"type": "office",
+"floors": 5,
+"wall": "#e2ded4",
+"roof": "flat",
+"sure": 2,
+"note": "top cut off"
+},
+"13450": {
+"type": "shops",
+"floors": 3,
+"wall": "#8f8a80",
+"roof": "flat",
+"sure": 2,
+"age": "old",
+"trim": "#5b7fa0"
+},
+"35873": {
+"type": "shops",
+"floors": 4,
+"wall": "#bdb08e",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"20476": {
+"type": "flats",
+"floors": 12,
+"wall": "#cfd0d4",
+"roof": "flat",
+"sure": 2,
+"note": "top cut off"
+},
+"28376": {
+"type": "flats",
+"floors": 4,
+"wall": "#dfa6a0",
+"roof": "flat",
+"sure": 2,
+"note": "top cut off"
+},
+"24231": {
+"type": "flats",
+"floors": 4,
+"wall": "#d9d4c8",
+"roof": "flat",
+"sure": 2
+},
+"18607": {
+"type": "flats",
+"floors": 4,
+"wall": "#c9824e",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"18786": {
+"type": "warehouse",
+"floors": 2,
+"wall": "#9a9084",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"18785": {
+"type": "warehouse",
+"floors": 2,
+"wall": "#9a9084",
+"roof": "flat",
+"sure": 2,
+"age": "old"
+},
+"32142": {
+"type": "building_site",
+"floors": 1,
+"wall": "#6e6c6a",
+"roof": "flat",
+"sure": 2
+},
+"32145": {
+"type": "building_site",
+"floors": 1,
+"wall": "#6e6c6a",
+"roof": "flat",
+"sure": 2
+},
+"32319": {
+"type": "temple",
+"floors": 1,
+"wall": "#d8a48a",
 "roof": "flat",
 "sure": 2
 }
