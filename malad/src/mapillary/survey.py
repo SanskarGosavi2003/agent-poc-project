@@ -25,7 +25,7 @@ for i,m in json.load(open(f'meta_{tag}.json')).items():
     if m.get('camera_type')!='perspective' or not m.get('computed_geometry') or not os.path.exists(f'im/{i}.jpg'):continue
     x,y=P.transform(*m['computed_geometry']['coordinates']);x-=cx;z=cy-y;A=rot(m['computed_rotation']);d=A.T@np.array([0,0,1.])
     if abs(d[2])>.3 or (A.T@np.array([0,-1.,0]))[2]<.9:continue
-    f=m['camera_parameters'][0]*max(m['width'],m['height']);w=m['width'];h=math.atan2(d[0],-d[1]);V={};N=60
+    f=m['camera_parameters'][0]*max(m['width'],m['height']);w=m['width'];h=math.atan2(d[0],d[1]);V={};N=60
     q=T.query(Point(x,z).buffer(70));q=[int(j) for j in q]
     if any(G[j].contains(Point(x,z)) for j in q):continue
     for s in range(N):

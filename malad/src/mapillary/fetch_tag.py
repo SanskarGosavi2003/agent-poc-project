@@ -18,7 +18,7 @@ C={}
 for m in M.values():
     s=m.pop('sfm_cluster',None)
     if s and 'url' in s:m['cl']=s['id'];C[s['id']]=s['url']
-M={i:m for i,m in M.items() if m.get('computed_rotation') and m.get('camera_parameters')};os.makedirs('cl',exist_ok=True);os.makedirs('ocr2',exist_ok=True)
+M={i:m for i,m in M.items() if m.get('computed_rotation') and m.get('camera_parameters')};os.makedirs('im',exist_ok=True);os.makedirs('cl',exist_ok=True);os.makedirs('ocr2',exist_ok=True)
 def d(q):
     i,u=q;f=f'cl/{i}.z'
     if not os.path.exists(f):subprocess.run(['curl','-s','-m','50','-o',f,u])
