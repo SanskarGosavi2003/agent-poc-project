@@ -1,0 +1,2113 @@
+{
+"total_km": 683.6,
+"unnamed_km": 528.7,
+"streets": [
+{
+"name": "Western Express Highway",
+"m": 5251,
+"cls": 0,
+"at": [
+1881,
+-580
+],
+"done": []
+},
+{
+"name": "Aarey Flyover",
+"m": 2039,
+"cls": 0,
+"at": [
+1693,
+2404
+],
+"done": []
+},
+{
+"name": "Mahindra Flyover",
+"m": 1619,
+"cls": 0,
+"at": [
+2546,
+-2168
+],
+"done": []
+},
+{
+"name": "Dindoshi flyover",
+"m": 1182,
+"cls": 0,
+"at": [
+1797,
+1373
+],
+"done": []
+},
+{
+"name": "Western Express Highway(Rani Sati Flyover)",
+"m": 880,
+"cls": 0,
+"at": [
+1726,
+835
+],
+"done": []
+},
+{
+"name": "Times Of India Flyover",
+"m": 491,
+"cls": 0,
+"at": [
+1762,
+-545
+],
+"done": []
+},
+{
+"name": "Pathanwadi Flyover",
+"m": 14,
+"cls": 0,
+"at": [
+1713,
+600
+],
+"done": []
+},
+{
+"name": "Swami Vivekanand Road",
+"m": 8538,
+"cls": 1,
+"at": [
+519,
+4
+],
+"done": []
+},
+{
+"name": "Link Road",
+"m": 7528,
+"cls": 1,
+"at": [
+-704,
+-203
+],
+"done": []
+},
+{
+"name": "Mumbai Coastal Road - Phase II",
+"m": 5368,
+"cls": 1,
+"at": [
+-1417,
+933
+],
+"done": []
+},
+{
+"name": "Goregaon Link Road",
+"m": 572,
+"cls": 1,
+"at": [
+-694,
+1283
+],
+"done": []
+},
+{
+"name": "Chinchowali Bandar Link Road",
+"m": 360,
+"cls": 1,
+"at": [
+-721,
+1881
+],
+"done": []
+},
+{
+"name": "Malad Marve Road",
+"m": 4699,
+"cls": 2,
+"at": [
+-2288,
+-1097
+],
+"done": []
+},
+{
+"name": "Goregaon Mulund Link Road",
+"m": 4025,
+"cls": 2,
+"at": [
+674,
+1436
+],
+"done": []
+},
+{
+"name": "General A K Vaidya Marg",
+"m": 3841,
+"cls": 2,
+"at": [
+2829,
+1246
+],
+"done": []
+},
+{
+"name": "Chincholi Bunder Road",
+"m": 2672,
+"cls": 2,
+"at": [
+-564,
+947
+],
+"done": []
+},
+{
+"name": "GMLR Dindoshi - Film City Flyover",
+"m": 2344,
+"cls": 2,
+"at": [
+3193,
+1369
+],
+"done": []
+},
+{
+"name": "Bhoomi Park Road",
+"m": 2227,
+"cls": 2,
+"at": [
+-1905,
+-1570
+],
+"done": []
+},
+{
+"name": "Veer Savarkar Flyover",
+"m": 1998,
+"cls": 2,
+"at": [
+509,
+1419
+],
+"done": []
+},
+{
+"name": "Datta Mandir Road",
+"m": 1956,
+"cls": 2,
+"at": [
+1326,
+-507
+],
+"done": []
+},
+{
+"name": "Chunilal Giridharlal Road",
+"m": 1923,
+"cls": 2,
+"at": [
+43,
+-690
+],
+"done": []
+},
+{
+"name": "Mahatma Gandhi Road",
+"m": 1756,
+"cls": 2,
+"at": [
+227,
+-2019
+],
+"done": []
+},
+{
+"name": "Kachipada Ramchandra Lane",
+"m": 1232,
+"cls": 2,
+"at": [
+-60,
+-381
+],
+"done": []
+},
+{
+"name": "Rajguru Flyover",
+"m": 1189,
+"cls": 2,
+"at": [
+973,
+-1306
+],
+"done": []
+},
+{
+"name": "Marve Road",
+"m": 1049,
+"cls": 2,
+"at": [
+-2816,
+-1140
+],
+"done": []
+},
+{
+"name": "Chakravarty Ashok Road",
+"m": 889,
+"cls": 2,
+"at": [
+1572,
+-1518
+],
+"done": []
+},
+{
+"name": "Fr. Justin D'Souza Road",
+"m": 877,
+"cls": 2,
+"at": [
+-619,
+-1004
+],
+"done": []
+},
+{
+"name": "Asha Nagar Road",
+"m": 757,
+"cls": 2,
+"at": [
+2245,
+-1794
+],
+"done": []
+},
+{
+"name": "M B Desai Road",
+"m": 722,
+"cls": 2,
+"at": [
+1327,
+-1336
+],
+"done": []
+},
+{
+"name": "Service Rd",
+"m": 404,
+"cls": 2,
+"at": [
+1757,
+2074
+],
+"done": []
+},
+{
+"name": "J Dsuoza Road",
+"m": 329,
+"cls": 2,
+"at": [
+-293,
+-897
+],
+"done": []
+},
+{
+"name": "Malad Underpass",
+"m": 323,
+"cls": 2,
+"at": [
+754,
+-303
+],
+"done": []
+},
+{
+"name": "service Rd",
+"m": 56,
+"cls": 2,
+"at": [
+1778,
+1846
+],
+"done": []
+},
+{
+"name": "Goregaon Mulund Link Rd.",
+"m": 41,
+"cls": 2,
+"at": [
+1819,
+1366
+],
+"done": []
+},
+{
+"name": "Akurli Road",
+"m": 8050,
+"cls": 3,
+"at": [
+2674,
+-1433
+],
+"done": []
+},
+{
+"name": "Jai Chand Lal Karwa Marg",
+"m": 2274,
+"cls": 3,
+"at": [
+-1091,
+1646
+],
+"done": []
+},
+{
+"name": "Lokhandwala Marg",
+"m": 2229,
+"cls": 3,
+"at": [
+3124,
+-1029
+],
+"done": []
+},
+{
+"name": "Mathurdas Road",
+"m": 1858,
+"cls": 3,
+"at": [
+101,
+-1866
+],
+"done": []
+},
+{
+"name": "Shankar Lane",
+"m": 1857,
+"cls": 3,
+"at": [
+201,
+-1286
+],
+"done": []
+},
+{
+"name": "Rani Sati Marg",
+"m": 1838,
+"cls": 3,
+"at": [
+1453,
+503
+],
+"done": []
+},
+{
+"name": "Nanabhai Bhuleshwar Marg",
+"m": 1558,
+"cls": 3,
+"at": [
+-5,
+681
+],
+"done": []
+},
+{
+"name": "Film City Road",
+"m": 1453,
+"cls": 3,
+"at": [
+3408,
+1618
+],
+"done": []
+},
+{
+"name": "Madhukar Digambar Deshpande Marg",
+"m": 1413,
+"cls": 3,
+"at": [
+790,
+1571
+],
+"done": []
+},
+{
+"name": "Shantilal Modi Road",
+"m": 1302,
+"cls": 3,
+"at": [
+219,
+-1708
+],
+"done": []
+},
+{
+"name": "Poddar Road",
+"m": 1219,
+"cls": 3,
+"at": [
+1090,
+76
+],
+"done": []
+},
+{
+"name": "Mohan gokhale rd",
+"m": 1032,
+"cls": 3,
+"at": [
+2825,
+1946
+],
+"done": []
+},
+{
+"name": "Vasari Hl Road",
+"m": 1013,
+"cls": 3,
+"at": [
+-231,
+1847
+],
+"done": []
+},
+{
+"name": "Pathanwadi Road",
+"m": 1011,
+"cls": 3,
+"at": [
+2569,
+954
+],
+"done": []
+},
+{
+"name": "Krishna Vatika Marg",
+"m": 975,
+"cls": 3,
+"at": [
+2961,
+1542
+],
+"done": []
+},
+{
+"name": "Haji Bapu Road",
+"m": 964,
+"cls": 3,
+"at": [
+845,
+691
+],
+"done": []
+},
+{
+"name": "Sundar Nagar Road",
+"m": 888,
+"cls": 3,
+"at": [
+-97,
+1080
+],
+"done": []
+},
+{
+"name": "Mamledar wadi Road",
+"m": 881,
+"cls": 3,
+"at": [
+66,
+-148
+],
+"done": []
+},
+{
+"name": "Haji Bapu Patel Road",
+"m": 872,
+"cls": 3,
+"at": [
+1089,
+702
+],
+"done": []
+},
+{
+"name": "Daftary Road",
+"m": 859,
+"cls": 3,
+"at": [
+1158,
+-184
+],
+"done": []
+},
+{
+"name": "Alta Monte Service Road",
+"m": 759,
+"cls": 3,
+"at": [
+1750,
+-97
+],
+"done": []
+},
+{
+"name": "L Raheja Marg",
+"m": 678,
+"cls": 3,
+"at": [
+1325,
+782
+],
+"done": []
+},
+{
+"name": "Padmavati Road",
+"m": 666,
+"cls": 3,
+"at": [
+1896,
+1583
+],
+"done": []
+},
+{
+"name": "Ambedkar Road",
+"m": 638,
+"cls": 3,
+"at": [
+-1587,
+-1993
+],
+"done": []
+},
+{
+"name": "Swami vivekanand Rd",
+"m": 585,
+"cls": 3,
+"at": [
+3713,
+1799
+],
+"done": []
+},
+{
+"name": "Bhailal Jhaveri Patel Road",
+"m": 578,
+"cls": 3,
+"at": [
+16,
+-410
+],
+"done": []
+},
+{
+"name": "Jai Narayan Vyas Rd",
+"m": 563,
+"cls": 3,
+"at": [
+1451,
+207
+],
+"done": []
+},
+{
+"name": "D Monte Lane",
+"m": 549,
+"cls": 3,
+"at": [
+-485,
+-583
+],
+"done": []
+},
+{
+"name": "mohan gokhale rd",
+"m": 541,
+"cls": 3,
+"at": [
+2051,
+1911
+],
+"done": []
+},
+{
+"name": "Chinchwali Road",
+"m": 539,
+"cls": 3,
+"at": [
+1025,
+1099
+],
+"done": []
+},
+{
+"name": "Maqbul Hayatu Pathan Road",
+"m": 539,
+"cls": 3,
+"at": [
+2037,
+798
+],
+"done": []
+},
+{
+"name": "Thakur Village Road",
+"m": 471,
+"cls": 3,
+"at": [
+3855,
+-1889
+],
+"done": []
+},
+{
+"name": "Vishveshwar Nagar Rd",
+"m": 432,
+"cls": 3,
+"at": [
+1266,
+1872
+],
+"done": []
+},
+{
+"name": "Abdul Hamid Marg",
+"m": 407,
+"cls": 3,
+"at": [
+-2799,
+539
+],
+"done": []
+},
+{
+"name": "Bajaj Marg",
+"m": 361,
+"cls": 3,
+"at": [
+1009,
+-1990
+],
+"done": []
+},
+{
+"name": "Jankalyan Road",
+"m": 343,
+"cls": 3,
+"at": [
+-2227,
+-1224
+],
+"done": []
+},
+{
+"name": "Laxman Nagar road Number 2",
+"m": 335,
+"cls": 3,
+"at": [
+2364,
+692
+],
+"done": []
+},
+{
+"name": "Kali Vasti Road",
+"m": 328,
+"cls": 3,
+"at": [
+3716,
+1326
+],
+"done": []
+},
+{
+"name": "Pannalal Ghosh Road",
+"m": 308,
+"cls": 3,
+"at": [
+-554,
+488
+],
+"done": []
+},
+{
+"name": "Atlanta Estate Rd",
+"m": 304,
+"cls": 3,
+"at": [
+1681,
+1542
+],
+"done": []
+},
+{
+"name": "Nevetia Road,Haji Bapu Road",
+"m": 295,
+"cls": 3,
+"at": [
+856,
+748
+],
+"done": []
+},
+{
+"name": "Doodh Sagar Rd",
+"m": 274,
+"cls": 3,
+"at": [
+1798,
+1993
+],
+"done": []
+},
+{
+"name": "Panchsheel",
+"m": 240,
+"cls": 3,
+"at": [
+1602,
+913
+],
+"done": []
+},
+{
+"name": "Chinchowali Bandar Road",
+"m": 228,
+"cls": 3,
+"at": [
+-1083,
+1600
+],
+"done": []
+},
+{
+"name": "L Narayan Lane",
+"m": 217,
+"cls": 3,
+"at": [
+695,
+-1869
+],
+"done": []
+},
+{
+"name": "Shivaji Nagar Road",
+"m": 91,
+"cls": 3,
+"at": [
+1652,
+-214
+],
+"done": []
+},
+{
+"name": "Bajaj Cross Road",
+"m": 60,
+"cls": 3,
+"at": [
+992,
+-2057
+],
+"done": []
+},
+{
+"name": "Mohan Gokhale rd",
+"m": 24,
+"cls": 3,
+"at": [
+1792,
+1875
+],
+"done": []
+},
+{
+"name": "Mathurdas Extension Road",
+"m": 9,
+"cls": 3,
+"at": [
+-419,
+-1871
+],
+"done": []
+},
+{
+"name": "Shreeram Gali",
+"m": 1199,
+"cls": 4,
+"at": [
+-3479,
+-1318
+],
+"done": []
+},
+{
+"name": "Ramchandra Extension Lane",
+"m": 1011,
+"cls": 4,
+"at": [
+-1194,
+-355
+],
+"done": []
+},
+{
+"name": "Hemu Colony Road",
+"m": 956,
+"cls": 4,
+"at": [
+-72,
+-1695
+],
+"done": []
+},
+{
+"name": "Tikamdas Road",
+"m": 952,
+"cls": 4,
+"at": [
+915,
+-1380
+],
+"done": []
+},
+{
+"name": "Irani Wadi Road",
+"m": 907,
+"cls": 4,
+"at": [
+-48,
+-1620
+],
+"done": []
+},
+{
+"name": "Chikku Wadi Rd",
+"m": 840,
+"cls": 4,
+"at": [
+-3762,
+-746
+],
+"done": []
+},
+{
+"name": "Khatu Shyam Mandir Marg",
+"m": 816,
+"cls": 4,
+"at": [
+1913,
+1168
+],
+"done": []
+},
+{
+"name": "Pathare wadi Rd",
+"m": 707,
+"cls": 4,
+"at": [
+-3076,
+-1463
+],
+"done": []
+},
+{
+"name": "Raheja Complex Road",
+"m": 696,
+"cls": 4,
+"at": [
+1988,
+-512
+],
+"done": []
+},
+{
+"name": "Raheja Marg",
+"m": 650,
+"cls": 4,
+"at": [
+3579,
+902
+],
+"done": []
+},
+{
+"name": "Adarsha Dughdalaya Road",
+"m": 644,
+"cls": 4,
+"at": [
+56,
+-958
+],
+"done": []
+},
+{
+"name": "Ashok Chakravarti Road",
+"m": 638,
+"cls": 4,
+"at": [
+1662,
+-1118
+],
+"done": []
+},
+{
+"name": "S B Patel Road",
+"m": 599,
+"cls": 4,
+"at": [
+1252,
+-1619
+],
+"done": []
+},
+{
+"name": "Atharva Back Rd",
+"m": 563,
+"cls": 4,
+"at": [
+-1725,
+-1222
+],
+"done": []
+},
+{
+"name": "Cross Road Number 4",
+"m": 537,
+"cls": 4,
+"at": [
+-234,
+124
+],
+"done": []
+},
+{
+"name": "Murum Khan Road",
+"m": 522,
+"cls": 4,
+"at": [
+-3602,
+-901
+],
+"done": []
+},
+{
+"name": "Madhur Society Road",
+"m": 521,
+"cls": 4,
+"at": [
+-365,
+1055
+],
+"done": []
+},
+{
+"name": "IITC Rd",
+"m": 517,
+"cls": 4,
+"at": [
+1507,
+1809
+],
+"done": []
+},
+{
+"name": "Kasturba Road",
+"m": 508,
+"cls": 4,
+"at": [
+638,
+126
+],
+"done": []
+},
+{
+"name": "Swatantriya Sainik Late Shri Chiranjilal Murarka Marg",
+"m": 506,
+"cls": 4,
+"at": [
+1251,
+1259
+],
+"done": []
+},
+{
+"name": "Main Road",
+"m": 506,
+"cls": 4,
+"at": [
+2662,
+-1061
+],
+"done": []
+},
+{
+"name": "Dominic Lane",
+"m": 505,
+"cls": 4,
+"at": [
+-196,
+-1051
+],
+"done": []
+},
+{
+"name": "Mhada Lane",
+"m": 505,
+"cls": 4,
+"at": [
+43,
+1923
+],
+"done": []
+},
+{
+"name": "Sundar Lane",
+"m": 494,
+"cls": 4,
+"at": [
+-557,
+-844
+],
+"done": []
+},
+{
+"name": "Sai Road",
+"m": 487,
+"cls": 4,
+"at": [
+2722,
+1522
+],
+"done": []
+},
+{
+"name": "Sarova Chawl Road",
+"m": 481,
+"cls": 4,
+"at": [
+3057,
+-2003
+],
+"done": []
+},
+{
+"name": "Aba Karmar Rd",
+"m": 453,
+"cls": 4,
+"at": [
+2275,
+1480
+],
+"done": []
+},
+{
+"name": "Sai Rd",
+"m": 451,
+"cls": 4,
+"at": [
+2960,
+1813
+],
+"done": []
+},
+{
+"name": "Pandit Motilal Nehru Marg",
+"m": 449,
+"cls": 4,
+"at": [
+1623,
+1175
+],
+"done": []
+},
+{
+"name": "Kishan Zakerai Road",
+"m": 437,
+"cls": 4,
+"at": [
+331,
+109
+],
+"done": []
+},
+{
+"name": "Shivaji road",
+"m": 431,
+"cls": 4,
+"at": [
+1240,
+-94
+],
+"done": []
+},
+{
+"name": "Evershine Nagar Road",
+"m": 410,
+"cls": 4,
+"at": [
+-1057,
+-490
+],
+"done": []
+},
+{
+"name": "Dadi Sheth Road",
+"m": 383,
+"cls": 4,
+"at": [
+347,
+507
+],
+"done": []
+},
+{
+"name": "Saibaba Complex road",
+"m": 368,
+"cls": 4,
+"at": [
+2743,
+1926
+],
+"done": []
+},
+{
+"name": "Galwadi Road",
+"m": 365,
+"cls": 4,
+"at": [
+464,
+1657
+],
+"done": []
+},
+{
+"name": "Bhoomi Park Phase 2 Road",
+"m": 351,
+"cls": 4,
+"at": [
+-2515,
+-1739
+],
+"done": []
+},
+{
+"name": "Kanyapada Road",
+"m": 349,
+"cls": 4,
+"at": [
+3037,
+1408
+],
+"done": []
+},
+{
+"name": "SVP Road",
+"m": 348,
+"cls": 4,
+"at": [
+434,
+-1446
+],
+"done": []
+},
+{
+"name": "Alica Internal road",
+"m": 347,
+"cls": 4,
+"at": [
+3325,
+-1242
+],
+"done": []
+},
+{
+"name": "Pimpripada road",
+"m": 344,
+"cls": 4,
+"at": [
+3077,
+826
+],
+"done": []
+},
+{
+"name": "Dominic Colony Road Number 3",
+"m": 338,
+"cls": 4,
+"at": [
+-160,
+-1151
+],
+"done": []
+},
+{
+"name": "Kokani Pada Road",
+"m": 334,
+"cls": 4,
+"at": [
+2138,
+174
+],
+"done": []
+},
+{
+"name": "Ava Karmarkar Rd",
+"m": 329,
+"cls": 4,
+"at": [
+2360,
+1788
+],
+"done": []
+},
+{
+"name": "Road No 1",
+"m": 328,
+"cls": 4,
+"at": [
+1470,
+-1338
+],
+"done": []
+},
+{
+"name": "Mozammel ohab Haque Road",
+"m": 325,
+"cls": 4,
+"at": [
+-658,
+980
+],
+"done": []
+},
+{
+"name": "Jitendra Rd",
+"m": 321,
+"cls": 4,
+"at": [
+1000,
+634
+],
+"done": []
+},
+{
+"name": "Pandurang Wadi Road : 4",
+"m": 320,
+"cls": 4,
+"at": [
+942,
+1594
+],
+"done": []
+},
+{
+"name": "Road Number 3",
+"m": 319,
+"cls": 4,
+"at": [
+1448,
+809
+],
+"done": []
+},
+{
+"name": "Tadiwala Road",
+"m": 316,
+"cls": 4,
+"at": [
+2139,
+468
+],
+"done": []
+},
+{
+"name": "Riddhi Garden Road",
+"m": 302,
+"cls": 4,
+"at": [
+3162,
+1112
+],
+"done": []
+},
+{
+"name": "Jau bhawani road",
+"m": 297,
+"cls": 4,
+"at": [
+1462,
+59
+],
+"done": []
+},
+{
+"name": "R.S.C. Road Number 4",
+"m": 296,
+"cls": 4,
+"at": [
+-2873,
+668
+],
+"done": []
+},
+{
+"name": "Mhada Road Number 1",
+"m": 287,
+"cls": 4,
+"at": [
+3355,
+-1045
+],
+"done": []
+},
+{
+"name": "Subhash lane",
+"m": 282,
+"cls": 4,
+"at": [
+1107,
+-30
+],
+"done": []
+},
+{
+"name": "bhurabhai hall lane",
+"m": 279,
+"cls": 4,
+"at": [
+-135,
+-464
+],
+"done": []
+},
+{
+"name": "Mahindra Nagar Road Number 2",
+"m": 278,
+"cls": 4,
+"at": [
+1197,
+870
+],
+"done": []
+},
+{
+"name": "Suriswaraj Cross Road",
+"m": 278,
+"cls": 4,
+"at": [
+1463,
+-1522
+],
+"done": []
+},
+{
+"name": "Pawan baug road",
+"m": 273,
+"cls": 4,
+"at": [
+622,
+1172
+],
+"done": []
+},
+{
+"name": "NL Cross road",
+"m": 270,
+"cls": 4,
+"at": [
+2852,
+-1004
+],
+"done": []
+},
+{
+"name": "Omkar SRA Road",
+"m": 269,
+"cls": 4,
+"at": [
+1952,
+192
+],
+"done": []
+},
+{
+"name": "Mahatma Gandhi Cross Road No 1",
+"m": 264,
+"cls": 4,
+"at": [
+396,
+-1955
+],
+"done": []
+},
+{
+"name": "Road No.2",
+"m": 263,
+"cls": 4,
+"at": [
+893,
+1764
+],
+"done": []
+},
+{
+"name": "Bazaar Gali",
+"m": 257,
+"cls": 4,
+"at": [
+-3174,
+-1445
+],
+"done": []
+},
+{
+"name": "S.V.Road",
+"m": 252,
+"cls": 4,
+"at": [
+1248,
+1460
+],
+"done": []
+},
+{
+"name": "Kedarmal Road",
+"m": 247,
+"cls": 4,
+"at": [
+1154,
+229
+],
+"done": []
+},
+{
+"name": "Road Number 2",
+"m": 244,
+"cls": 4,
+"at": [
+1485,
+-332
+],
+"done": []
+},
+{
+"name": "Khandwala Road",
+"m": 243,
+"cls": 4,
+"at": [
+1112,
+-290
+],
+"done": [
+[
+"east",
+-386,
+-331,
+"2026-12-25"
+]
+]
+},
+{
+"name": "Narsinh Lane",
+"m": 241,
+"cls": 4,
+"at": [
+432,
+-754
+],
+"done": []
+},
+{
+"name": "Shree Hanesh Mandir road",
+"m": 241,
+"cls": 4,
+"at": [
+1929,
+988
+],
+"done": []
+},
+{
+"name": "Akurli Cross road Number 3",
+"m": 240,
+"cls": 4,
+"at": [
+1474,
+-1871
+],
+"done": []
+},
+{
+"name": "Road Number 1",
+"m": 239,
+"cls": 4,
+"at": [
+1418,
+651
+],
+"done": []
+},
+{
+"name": "Port Avenue",
+"m": 236,
+"cls": 4,
+"at": [
+-282,
+679
+],
+"done": []
+},
+{
+"name": "Chinchawali Bunder Road",
+"m": 236,
+"cls": 4,
+"at": [
+572,
+953
+],
+"done": []
+},
+{
+"name": "Doodh sagar Road",
+"m": 220,
+"cls": 4,
+"at": [
+1863,
+1960
+],
+"done": []
+},
+{
+"name": "Vibgyor School Road",
+"m": 219,
+"cls": 4,
+"at": [
+1953,
+1162
+],
+"done": []
+},
+{
+"name": "Road No.3",
+"m": 218,
+"cls": 4,
+"at": [
+902,
+1707
+],
+"done": []
+},
+{
+"name": "Adukia Road",
+"m": 211,
+"cls": 4,
+"at": [
+842,
+-1597
+],
+"done": []
+},
+{
+"name": "Shivshakti Apartments Road",
+"m": 211,
+"cls": 4,
+"at": [
+2535,
+243
+],
+"done": []
+},
+{
+"name": "Santoshi Mata Mandir Road",
+"m": 210,
+"cls": 4,
+"at": [
+2417,
+241
+],
+"done": []
+},
+{
+"name": "Mamlatdar Wadi Exit road",
+"m": 208,
+"cls": 4,
+"at": [
+189,
+-80
+],
+"done": []
+},
+{
+"name": "Navbharat Sahyog Society Rd",
+"m": 206,
+"cls": 4,
+"at": [
+2459,
+1729
+],
+"done": []
+},
+{
+"name": "Parekh Gully",
+"m": 204,
+"cls": 4,
+"at": [
+652,
+-1710
+],
+"done": []
+},
+{
+"name": "Lane Number 1",
+"m": 200,
+"cls": 4,
+"at": [
+-13,
+-992
+],
+"done": []
+},
+{
+"name": "Annabhau Sathe Road",
+"m": 200,
+"cls": 4,
+"at": [
+2403,
+427
+],
+"done": []
+},
+{
+"name": "Moulana Azad road",
+"m": 200,
+"cls": 4,
+"at": [
+3481,
+-1340
+],
+"done": []
+},
+{
+"name": "TD Vora Marg",
+"m": 198,
+"cls": 4,
+"at": [
+1035,
+660
+],
+"done": []
+},
+{
+"name": "Bhandarwada Marg",
+"m": 194,
+"cls": 4,
+"at": [
+-366,
+519
+],
+"done": []
+},
+{
+"name": "Amritvan Road",
+"m": 194,
+"cls": 4,
+"at": [
+2454,
+1631
+],
+"done": []
+},
+{
+"name": "Yashodham Vidyalaya Marg",
+"m": 193,
+"cls": 4,
+"at": [
+2503,
+1490
+],
+"done": []
+},
+{
+"name": "B Padia Road",
+"m": 184,
+"cls": 4,
+"at": [
+372,
+-1764
+],
+"done": []
+},
+{
+"name": "Kaviyatri Meena Suthar Marg",
+"m": 181,
+"cls": 4,
+"at": [
+270,
+-1968
+],
+"done": []
+},
+{
+"name": "Gai Wadi Road",
+"m": 178,
+"cls": 4,
+"at": [
+248,
+1935
+],
+"done": []
+},
+{
+"name": "Goraswadi Raod",
+"m": 178,
+"cls": 4,
+"at": [
+487,
+-987
+],
+"done": []
+},
+{
+"name": "Marina Enclave road",
+"m": 174,
+"cls": 4,
+"at": [
+-2211,
+-1738
+],
+"done": []
+},
+{
+"name": "Vasant Valley Internal Road",
+"m": 170,
+"cls": 4,
+"at": [
+2228,
+1085
+],
+"done": []
+},
+{
+"name": "Tanaji Nagar Road",
+"m": 166,
+"cls": 4,
+"at": [
+1823,
+-392
+],
+"done": []
+},
+{
+"name": "Subhash Lane",
+"m": 163,
+"cls": 4,
+"at": [
+272,
+-1770
+],
+"done": []
+},
+{
+"name": "Ram Gully",
+"m": 163,
+"cls": 4,
+"at": [
+505,
+-1473
+],
+"done": []
+},
+{
+"name": "Yashodham Vidyalaya marg",
+"m": 154,
+"cls": 4,
+"at": [
+2500,
+1316
+],
+"done": []
+},
+{
+"name": "Jankata Nagar Road",
+"m": 146,
+"cls": 4,
+"at": [
+-2390,
+-1401
+],
+"done": []
+},
+{
+"name": "RoadNo.5",
+"m": 140,
+"cls": 4,
+"at": [
+834,
+1546
+],
+"done": []
+},
+{
+"name": "Road No.6",
+"m": 136,
+"cls": 4,
+"at": [
+829,
+1486
+],
+"done": []
+},
+{
+"name": "Lokhandwala Road",
+"m": 135,
+"cls": 4,
+"at": [
+3555,
+-1426
+],
+"done": []
+},
+{
+"name": "Brahman Sabha",
+"m": 132,
+"cls": 4,
+"at": [
+260,
+401
+],
+"done": []
+},
+{
+"name": "Ganesh Chowk Road",
+"m": 131,
+"cls": 4,
+"at": [
+1169,
+796
+],
+"done": []
+},
+{
+"name": "Mahatma Gandhi cross road no. 3",
+"m": 123,
+"cls": 4,
+"at": [
+180,
+-2046
+],
+"done": []
+},
+{
+"name": "Ashok Nagar Cross Road Number 1",
+"m": 118,
+"cls": 4,
+"at": [
+-86,
+2034
+],
+"done": []
+},
+{
+"name": "PMP Rd",
+"m": 99,
+"cls": 4,
+"at": [
+1178,
+2003
+],
+"done": []
+},
+{
+"name": "Road No.1",
+"m": 98,
+"cls": 4,
+"at": [
+827,
+1814
+],
+"done": []
+},
+{
+"name": "Ram Bharose Road",
+"m": 93,
+"cls": 4,
+"at": [
+3784,
+-2064
+],
+"done": []
+},
+{
+"name": "Naikwadi Rd",
+"m": 88,
+"cls": 4,
+"at": [
+1027,
+2065
+],
+"done": []
+},
+{
+"name": "MHB colony Rd",
+"m": 85,
+"cls": 4,
+"at": [
+1874,
+987
+],
+"done": []
+},
+{
+"name": "4th Lane",
+"m": 72,
+"cls": 4,
+"at": [
+2858,
+2010
+],
+"done": []
+},
+{
+"name": "M. G. Road #1",
+"m": 50,
+"cls": 4,
+"at": [
+505,
+-2061
+],
+"done": []
+},
+{
+"name": "MHB colony road",
+"m": 14,
+"cls": 4,
+"at": [
+1858,
+1073
+],
+"done": []
+},
+{
+"name": "MHB Colony Rd",
+"m": 3,
+"cls": 4,
+"at": [
+1874,
+1137
+],
+"done": []
+},
+{
+"name": "Omkar Ananta internal road",
+"m": 369,
+"cls": 6,
+"at": [
+3842,
+2039
+],
+"done": []
+},
+{
+"name": "Dindoshi BEST Bus Depot",
+"m": 363,
+"cls": 6,
+"at": [
+2388,
+1150
+],
+"done": []
+},
+{
+"name": "Megh Malhar Complex Rd",
+"m": 292,
+"cls": 6,
+"at": [
+2366,
+1391
+],
+"done": []
+},
+{
+"name": "Mistree Lane",
+"m": 200,
+"cls": 6,
+"at": [
+15,
+-901
+],
+"done": []
+},
+{
+"name": "Dindoshi Bus Station Road",
+"m": 159,
+"cls": 6,
+"at": [
+2457,
+1198
+],
+"done": []
+},
+{
+"name": "walking area",
+"m": 255,
+"cls": 7,
+"at": [
+2256,
+1673
+],
+"done": []
+},
+{
+"name": "Walking Track",
+"m": 203,
+"cls": 7,
+"at": [
+-995,
+-660
+],
+"done": []
+},
+{
+"name": "society park",
+"m": 192,
+"cls": 7,
+"at": [
+2253,
+1674
+],
+"done": []
+},
+{
+"name": "society path",
+"m": 134,
+"cls": 7,
+"at": [
+2260,
+1616
+],
+"done": []
+},
+{
+"name": "Kandivali Railway FOB",
+"m": 81,
+"cls": 7,
+"at": [
+1046,
+-1807
+],
+"done": []
+},
+{
+"name": "Children's academy",
+"m": 15,
+"cls": 7,
+"at": [
+1302,
+149
+],
+"done": []
+}
+]
+}

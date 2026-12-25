@@ -46,7 +46,7 @@ def pose(c,m,q):
         v+=w*(m['p']@R[b].T+O[b]);n+=w*(m['n']@R[b].T)
     v=v*s_
     return v,n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-6),pt('Head',P['Head'])*s_
-SEAT={'bike':dict(hip=[0,.9,-.36],lean=.2,foot=[.17,.4,-.02],hand=[.27,1.1,.17],knee=.2,s=.95),'scoot':dict(hip=[0,.93,-.38],lean=.1,foot=[.13,.38,.12],hand=[.27,1.03,.15],knee=.12,s=.95),'auto':dict(hip=[0,.7,.02],lean=.2,foot=[.16,.36,.45],hand=[.24,.98,.45],knee=.25,s=.92)}
+SEAT={'bike':dict(hip=[0,1.0,-.27],lean=.3,foot=[.17,.36,-.06],hand=[.33,1.06,.24],knee=.2,s=.95),'rx':dict(hip=[0,.9,-.34],lean=.18,foot=[.17,.35,-.1],hand=[.27,1.08,.13],knee=.2,s=.95),'scoot':dict(hip=[0,.87,-.33],lean=.12,foot=[.12,.4,.16],hand=[.29,1.01,.21],knee=.1,s=.95),'auto':dict(hip=[0,.7,.02],lean=.2,foot=[.16,.36,.45],hand=[.24,.98,.45],knee=.25,s=.92)}
 if __name__=='__main__':
     b=lambda a:base64.b64encode(a.tobytes()).decode();out={}
     for k,q in SEAT.items():

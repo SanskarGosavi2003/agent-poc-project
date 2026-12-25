@@ -5,7 +5,7 @@
 4. Coordinates: EPSG:32643 minus the centre of (72.8055..72.8785, 19.1675..19.2055); x = E - cx, z = cy - N.
 5. Checks: `jam.js`, `bump.js`, `pil.js` (pillars against lanes), `bf.js`.
 
-Now: up47 is Khandwala Lane (south 160 m from street views; the last 90 m still to look at). Next: Highway pillars, decks and metro line from street views, replacing the rules in up46.
+Now: every road is being rebuilt with the `street-match` skill (.claude/skills/street-match/SKILL.md); `streets.json` (made by `streets.py`) is the register of what is traced. up47 (Khandwala Lane, south part) was modelled from notes and must be redone the same way.
 
 ## Highway, traffic and riders (up48 to up52)
 - `src/metro_line.json`: ground line of the east metro, measured from Apple overhead pictures (reference only, pictures are not kept here). `src/metroroads.py` rewrites roads.json from the version in commit 04369e0 so roads sit on their real side of the columns. It is not part of chk.sh.
@@ -13,3 +13,8 @@ Now: up47 is Khandwala Lane (south 160 m from street views; the last 90 m still 
 - up49: no animals placed by chance. Add one only where a picture shows it.
 - up50: curves through junctions, lane choice, give way; walkers avoid the open underpass; water stops the car and walker. Check: move.js.
 - up51: seated people from `src/people/ride.py` into riders.json (publish it with the page). up52: softer headlights. Pictures: ppl.js, nite.js.
+
+## Collisions, two-wheelers, traced street (up53 to up55)
+- up53: vehicles, parked vehicles, stalls and posts collide with mass and friction; struck traffic slides and then returns to its lane. `crash.js` tests it.
+- up54: Pulsar, RX and Dio with separate turning wheels. `vehicles/conv2.js` with `veh2.cfg.json` converts, `pack2.py` packs, `view3.js` pictures them. Riders re-seated in `people/ride.py`.
+- up55: Khandwala Lane east row, z -386 to -331, traced from square-on views. `lane_road.py` moved the lane to its real line and 9 m width. Seen: every front, board and roofline. Estimated: building depths, the hidden left end of the jeweller, small print. The store's first word cannot be read and is left as marks.
