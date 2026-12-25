@@ -24,3 +24,10 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - Row surfaces (`rowMat`): every `wall`, `shut`, `win` and fence marks the sheet with a surface number, and the shader lays the matching scanned Poly Haven surface over the paint, plus relief from the paint itself. New bulk materials: `conc`, `old`, `bark`, `pave`. Helpers: `limb`, `wire`, `litter`, `sack`, `shift`. `lane2.sh` renders the pairs.
 - `host.py` builds `malad/site` (git-ignored) for a static host, with three.js included. Run it after every build.
 - `move.js` compares consecutive frames only; `node move.js <page>` tests another build.
+
+### up58, up59 (Priti Apartment, inside)
+- up58: gate moved to its measured place (name pillar z -317.1..-319.5, double pillar -321.0..-324.1), watchman's cabin, corner window, dish, rag roof with crates and knotted sheet.
+- up59: New Liberty Footwear front, stained block along the drive, compound wall and planting, banyan, palms, ashoka, drive, parked cars, wing on stilts, cream block. Rows not parallel to the lane use `U:1` (picture centre given in metres along the row).
+- Estimated: floors above the pictures, back faces, the yard behind the wing, car models. Temporary road works in the pictures left out.
+- gate.sh compares with the pictures, yard.sh looks from inside, ray.js x,z lists the ground layers under a point.
+- up55: palm, banana, hanging roots; bush takes a height factor.
