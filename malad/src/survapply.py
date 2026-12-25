@@ -2,7 +2,7 @@
 import json,subprocess,math,glob,collections,os
 import numpy as np
 W='/home/user/agent-poc-project/malad/';os.chdir('/home/user/agent-poc-project')
-TAGS=[('s1',1),('s2',1),('lk',1),('mx',0),('wa',1),('wb',1),('ea',1)]   # 0: building ids not confirmed yet, road rows only
+TAGS=[('s1',1),('s2',1),('lk',1),('mx',1),('wa',1),('wb',1),('ea',1)]   # 0: building ids not confirmed yet, road rows only
 M={}
 for f in glob.glob('/tmp/claude-0/s/559722869345/scratchpad/mly/meta_*.json'):M.update(json.load(open(f)))
 def rot(v):
@@ -24,6 +24,7 @@ for t,okb in TAGS:
         if F:
             h=round((F*3.05+(.6 if v.get('ground')=='shops' else .1))*10)
             if v.get('type') in('shed','hut') and F==1:h=min(h,40)
+            if any(w in str(v.get('note','')).lower() for w in('cut off','hidden','at least','kept from the map','out of frame')):h=max(h,b[1])   # top not seen: a minimum
             n['height changed']+=abs(h-b[1])>15;b[1]=h
         s=T.get(v.get('type'))
         if s is not None and not(b[0]==6 and s!=6):n['type changed']+=s!=b[0];b[0]=s
