@@ -40,6 +40,9 @@ for b,ed in C:
             s=(X-a[0])*dx+(Z-a[1])*dz;dp=abs((X-a[0])*wx+(Z-a[1])*wz);w=min(b['w'],L-.15,8.);h=b['h']*min(1,w/b['w']*1.05);over=max(0,w/2-s,s+w/2-L)
             if over>5 or dp>13:continue
             tp=b['y']+h/2-(B[i][1]/10-.1);sc=over*1.3+dp*.35+(1.4 if tp>0 else 0)+(4 if L<b['w']*.6 else 0)
+            if best is not None and sc>=best[0]:continue
+            sm=min(max(s,w/2),L-w/2);ax_,az_=a[0]+dx*sm,a[1]+dz*sm;ry=LineString([(ax_+wx*.3,az_+wz*.3),(ax_+wx*5,az_+wz*5)])
+            if any(int(j)!=i and geo[int(j)].intersects(ry) and B[int(j)][1]/10>b['y']-h/2 for j in bt.query(ry)):continue
             if best is None or sc<best[0]:best=(sc,i,e,L,a,(dx,dz),(wx,wz),s,w,h)
     if not best:stat['no wall']+=1;continue
     sc,i,e,L,a,d,wn,s,w,h=best;s=min(max(s,w/2+.05),L-w/2-.05);y=min(max(b['y'],h/2+2.05),B[i][1]/10-h/2-.05)
