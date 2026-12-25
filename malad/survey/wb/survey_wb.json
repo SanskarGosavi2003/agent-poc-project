@@ -1,6 +1,28 @@
 {
 "version": "corrected: marks remade with the fixed camera heading (survey.py ac1f85b), every building looked at again",
 "b": {
+"10051": {
+"p": "247706164782831",
+"sure": 3,
+"type": "glass",
+"wall": "#cfd3d4",
+"trim": "#a8202c",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "same glass block"
+},
+"10061": {
+"p": "133389559797711",
+"sure": 3,
+"type": "tower",
+"wall": "#e0d3cc",
+"trim": "#a89c94",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "pinkish-white flats with rounded bays; top cut off"
+},
 "10388": {
 "p": "1641302720584389",
 "sure": 2,
@@ -68,6 +90,17 @@
 "age": "worn",
 "ground": "wall",
 "note": "white flats with grilled windows and a plain white end wall behind mossy wall; top cut off"
+},
+"10573": {
+"p": "268052812591161",
+"sure": 2,
+"type": "flats",
+"wall": "#d9c08c",
+"trim": "#7a5a48",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "cream-yellow flats with window grilles; at least 6 floors"
 },
 "10601": {
 "p": "299296912517571",
@@ -340,6 +373,53 @@
 "ground": "wall",
 "note": "blue and white striped tin, black base"
 },
+"14248": {
+"p": "1283450690468749",
+"sure": 3,
+"type": "flats",
+"wall": "#d8c39c",
+"trim": "#8a7a5a",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "cream flats with louvres behind stained wall; top cut off"
+},
+"14350": {
+"p": "879446151110916",
+"sure": 3,
+"floors": 2,
+"type": "hut",
+"wall": "#cfc6b8",
+"trim": "#8f8a84",
+"roof": "sheet",
+"age": "old",
+"ground": "plain",
+"note": "long two-storey cream chawl, window bands, sloping sheet roof"
+},
+"14389": {
+"p": "725690700609505",
+"sure": 3,
+"floors": 1,
+"type": "bungalow",
+"wall": "#cfc9bd",
+"trim": "#a0604f",
+"roof": "tile",
+"age": "old",
+"ground": "wall",
+"note": "low house, tiled roof with blue tarp, tin eave"
+},
+"14393": {
+"p": "884014910885788",
+"sure": 3,
+"floors": 2,
+"type": "office",
+"wall": "#d8dad8",
+"trim": "#6f7470",
+"roof": "sheet",
+"age": "worn",
+"ground": "wall",
+"note": "long white block, dark window bands, balcony; at least 2 floors, map has 5"
+},
 "14473": {
 "p": "494181637078686",
 "sure": 3,
@@ -473,6 +553,159 @@
 "ground": "wall",
 "note": "old flats with dark boards, parking in front; top cut off"
 },
+"14616": {
+"p": "890189780751296",
+"sure": 2,
+"floors": 1,
+"type": "other",
+"wall": "#b9ab95",
+"trim": "#7a4a35",
+"roof": "sheet",
+"age": "old",
+"ground": "wall",
+"note": "stained compound wall and rusted gate, low sheds inside"
+},
+"14658": {
+"p": "1618852959121764",
+"sure": 2,
+"type": "shops",
+"wall": "#c9bfae",
+"trim": "#3f7fa8",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "shops with sign boards at ground, top cut off"
+},
+"14719": {
+"p": "2073470619749467",
+"sure": 3,
+"type": "shops",
+"wall": "#dfe3e0",
+"trim": "#c0392f",
+"age": "new",
+"ground": "shops",
+"note": "glass chemist front with red sign band, raised step"
+},
+"14752": {
+"p": "1866376997872670",
+"sure": 3,
+"type": "shops",
+"wall": "#2f62a8",
+"trim": "#b9aeb0",
+"age": "new",
+"ground": "wall",
+"note": "car-service hoarding in blue with a racing-car picture above a low pinkish slatted wall; top cut off"
+},
+"14755": {
+"p": "562209266246465",
+"sure": 1,
+"floors": 1,
+"type": "shops",
+"wall": "#d9d2c0",
+"trim": "#c8502c",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream low block with long orange sign band"
+},
+"14759": {
+"p": "653108014040861",
+"sure": 3,
+"type": "shops",
+"wall": "#e8e2d4",
+"trim": "#2a2c2e",
+"age": "worn",
+"ground": "shops",
+"note": "cream wall with white window cage, dark shopfronts and shutters on a raised step"
+},
+"14797": {
+"p": "532967259627732",
+"sure": 3,
+"type": "building_site",
+"wall": "#2f7fc0",
+"trim": "#2f7fc0",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "tall blue tin behind a cream gate pillar and blue railing"
+},
+"14798": {
+"p": "1201157614511881",
+"sure": 3,
+"type": "building_site",
+"wall": "#2a62a8",
+"trim": "#dfe3e4",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "tall blue tin with white panels, concrete barrier at the foot"
+},
+"14818": {
+"p": "919951373381856",
+"sure": 3,
+"type": "building_site",
+"wall": "#4f9ad0",
+"trim": "#d5d8d8",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "blue tin with white tin on top, old wall stubs"
+},
+"14834": {
+"p": "1376106157330086",
+"sure": 3,
+"floors": 1,
+"type": "shed",
+"wall": "#cfc4ac",
+"trim": "#5f5a50",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "tall industrial sheds, cream with dark tin upper part"
+},
+"14840": {
+"p": "1088019483052615",
+"sure": 3,
+"type": "shopsflats",
+"wall": "#d9b078",
+"trim": "#c0604a",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream-orange flats with red lattice shaft, chemist and sweet shop below; top cut off, at least 4 floors"
+},
+"14844": {
+"p": "1388576589725454",
+"sure": 1,
+"type": "glass",
+"wall": "#6f8fa3",
+"trim": "#d8dcde",
+"roof": "flat",
+"age": "new",
+"ground": "plain",
+"note": "blue-grey glass office with white bands at the far left; other buildings may stand in between"
+},
+"14853": {
+"p": "1180461550143669",
+"sure": 2,
+"type": "flats",
+"wall": "#cdbb9c",
+"trim": "#6f6258",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "cream flats partly seen behind stalls and railing"
+},
+"14856": {
+"p": "2160177338269277",
+"sure": 2,
+"type": "shops",
+"wall": "#b8a890",
+"trim": "#5f5450",
+"age": "worn",
+"ground": "shutters",
+"note": "shop front with grille and brown shutter, raised step; top cut off"
+},
 "15082": {
 "p": "1546854879979165",
 "sure": 3,
@@ -508,6 +741,16 @@
 "age": "worn",
 "ground": "shops",
 "note": "blue tin shop row, narrow white 3-storey corner block at its right end"
+},
+"15229": {
+"p": "1306013677417954",
+"sure": 3,
+"type": "shops",
+"wall": "#8c8f94",
+"trim": "#e4e4e0",
+"age": "worn",
+"ground": "shutters",
+"note": "shop row, big grey roller shutter, white frames, artificial-grass step; top cut off"
 },
 "15233": {
 "p": "1772601963506931",
@@ -670,9 +913,31 @@
 "ground": "wall",
 "note": "tall dark grey tin hoarding"
 },
+"15536": {
+"p": "1903452713714986",
+"sure": 3,
+"type": "bungalow",
+"wall": "#dedbd0",
+"trim": "#7a7668",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "cream-white house with stair tower behind tall stone wall; at least 2 floors"
+},
+"15537": {
+"p": "1903452713714986",
+"sure": 2,
+"type": "flats",
+"wall": "#cfc8b8",
+"trim": "#8a8478",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "beige flats behind the same stone wall; at least 4 floors"
+},
 "15540": {
 "p": "1474486981348312",
-"sure": 3,
+"sure": 2,
 "type": "bungalow",
 "wall": "#e3b48d",
 "trim": "#6d655c",
@@ -751,6 +1016,28 @@
 "age": "old",
 "ground": "plain",
 "note": "white and peach, many window grilles"
+},
+"15743": {
+"p": "1601952314141079",
+"sure": 3,
+"type": "flats",
+"wall": "#cdbf9f",
+"trim": "#6a5a4a",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "badly stained cream flats, grilles and add-on balconies, behind light blue tin; at least 3 floors"
+},
+"15744": {
+"p": "1601952314141079",
+"sure": 3,
+"type": "flats",
+"wall": "#e6e4de",
+"trim": "#8a8a88",
+"roof": "flat",
+"age": "old",
+"ground": "wall",
+"note": "white flats, blank end wall with pipes, behind light blue tin on a stone wall; at least 4 floors"
 },
 "15749": {
 "p": "707779218799228",
@@ -842,6 +1129,17 @@
 "age": "old",
 "ground": "shops",
 "note": "low shop row, black tarp eave, yellow and red boards"
+},
+"16310": {
+"p": "1628438664851407",
+"sure": 2,
+"type": "flats",
+"wall": "#e6d9bd",
+"trim": "#b09a78",
+"roof": "flat",
+"age": "old",
+"ground": "plain",
+"note": "cream flats behind trees, photo hazy"
 },
 "16669": {
 "p": "827530852203212",
@@ -1054,15 +1352,50 @@
 "note": "long white flats, grey curved balconies over the entries, wavy compound rail; at least 6 floors"
 },
 "17204": {
-"p": "2061212521085529",
+"p": "1578734326889665",
 "sure": 3,
 "type": "flats",
-"wall": "#ddd8cc",
-"trim": "#3a3a3c",
+"wall": "#e3e0da",
+"trim": "#5f5a55",
 "roof": "flat",
 "age": "worn",
 "ground": "wall",
-"note": "cream-white flats, black window grilles, society wall with name board, spiked gate; at least 5 floors"
+"note": "white flats, dark window recesses, black compound fence; at least 4 floors"
+},
+"17228": {
+"p": "844270008240945",
+"sure": 3,
+"floors": 7,
+"type": "shopsflats",
+"wall": "#ddd5bf",
+"trim": "#7a3a38",
+"roof": "flat",
+"age": "worn",
+"ground": "shops",
+"note": "cream flats, maroon strip, dental clinic and salon on ground floor"
+},
+"17231": {
+"p": "830457789818694",
+"sure": 3,
+"type": "flats",
+"wall": "#b9bdc4",
+"trim": "#2f3a48",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "society with grey-blue compound wall, black gate, tarp shed, black name board; block itself cut off"
+},
+"17232": {
+"p": "841104438799210",
+"sure": 3,
+"floors": 1,
+"type": "other",
+"wall": "#d9b98a",
+"trim": "#d9563a",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "cream municipal hall, orange and green band, balustrade on terrace"
 },
 "17242": {
 "p": "2306084016521808",
@@ -1207,6 +1540,62 @@
 "ground": "plain",
 "note": "small shed with patched tin roof behind an old wall"
 },
+"18517": {
+"p": "914392333522172",
+"sure": 3,
+"type": "office",
+"wall": "#8f8c94",
+"trim": "#3a3c42",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "grey mottled stone cladding with frosted glass, curved white canopy at the gate; top cut off"
+},
+"21570": {
+"p": "1358553145469611",
+"sure": 3,
+"floors": 2,
+"type": "hut",
+"wall": "#a8905f",
+"trim": "#7d7a74",
+"roof": "sheet",
+"age": "old",
+"ground": "shops",
+"note": "dull yellow two-storey chawl, tin eave with stalls below"
+},
+"21592": {
+"p": "1078023634376782",
+"sure": 2,
+"type": "flats",
+"wall": "#cfd0bc",
+"trim": "#8a8a7c",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "pale cream flats behind trees"
+},
+"21626": {
+"p": "1078023634376782",
+"sure": 3,
+"type": "flats",
+"wall": "#dddcd8",
+"trim": "#4f4a4a",
+"roof": "flat",
+"age": "worn",
+"ground": "parking",
+"note": "white flats, brown strip, open parking at ground; at least 4 floors"
+},
+"21645": {
+"p": "1569987287465698",
+"sure": 3,
+"type": "flats",
+"wall": "#dfe4ea",
+"trim": "#7fb4d8",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "white flats with light blue strip behind tin fence; at least 5 floors"
+},
 "35524": {
 "p": "1301793408632281",
 "sure": 2,
@@ -1273,7 +1662,7 @@
 },
 "36608": {
 "p": "1474486981348312",
-"sure": 3,
+"sure": 2,
 "floors": 1,
 "type": "hut",
 "wall": "#d8b98a",
@@ -1474,6 +1863,105 @@
 "ground": "shops",
 "note": "small household-goods stall beside a roller shutter"
 },
+"43952": {
+"p": "800682258219118",
+"sure": 2,
+"type": "shops",
+"wall": "#2a2e30",
+"trim": "#1f6a50",
+"age": "worn",
+"ground": "shops",
+"note": "dark glass restaurant front with green sign box and blue tin; top cut off"
+},
+"44433": {
+"p": "237402159169574",
+"sure": 3,
+"type": "other",
+"wall": "#5f6468",
+"trim": "#3a3e42",
+"roof": "flat",
+"age": "new",
+"ground": "parking",
+"note": "metro station, dark grey slatted sides on tall pillars"
+},
+"44480": {
+"p": "543133191529691",
+"sure": 3,
+"type": "office",
+"wall": "#c9ac8c",
+"trim": "#4a4f58",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "beige stone front with big dark glass, bank at ground; top cut off"
+},
+"44653": {
+"p": "2138509859914094",
+"sure": 3,
+"type": "shops",
+"wall": "#8a2f34",
+"trim": "#b9b3a6",
+"age": "worn",
+"ground": "shops",
+"note": "bank with red sign above a grey retaining wall, top cut off"
+},
+"44709": {
+"p": "1283450690468749",
+"sure": 2,
+"type": "flats",
+"wall": "#e4e2dc",
+"trim": "#4a4a50",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "white flats with curved balconies behind trees"
+},
+"45192": {
+"p": "1401549828192470",
+"sure": 3,
+"type": "flats",
+"wall": "#b9bcc4",
+"trim": "#7a6a62",
+"roof": "flat",
+"age": "old",
+"ground": "plain",
+"note": "grey flats, brown window grilles and hoods; photo is blurred, at least 3 floors"
+},
+"46319": {
+"p": "237402159169574",
+"sure": 2,
+"type": "building_site",
+"wall": "#2f7fc0",
+"trim": "#e6e6e6",
+"roof": "flat",
+"age": "new",
+"ground": "wall",
+"note": "blue and white striped tin"
+},
+"46433": {
+"p": "870818668677828",
+"sure": 2,
+"floors": 1,
+"type": "other",
+"wall": "#d8d5cc",
+"trim": "#a8a49c",
+"roof": "flat",
+"age": "worn",
+"ground": "plain",
+"note": "tall blank off-white wall of a low block, blue sheet roof beside it"
+},
+"46448": {
+"p": "268052812591161",
+"sure": 2,
+"floors": 1,
+"type": "shed",
+"wall": "#7d8085",
+"trim": "#4f7fa8",
+"roof": "sheet",
+"age": "old",
+"ground": "wall",
+"note": "rusted tin sheds behind a black wall"
+},
 "46551": {
 "p": "1098993218879325",
 "sure": 3,
@@ -1520,6 +2008,17 @@
 "age": "old",
 "ground": "shops",
 "note": "white two-storey hut row with balcony and shops"
+},
+"46587": {
+"p": "247706164782831",
+"sure": 3,
+"type": "glass",
+"wall": "#cfd3d4",
+"trim": "#a8202c",
+"roof": "flat",
+"age": "new",
+"ground": "shops",
+"note": "glass office block, white bands, red car showroom strip at ground; top cut off, at least 6 floors"
 },
 "46651": {
 "p": "1078870113093363",
@@ -1650,6 +2149,50 @@
 "ground": "shops",
 "note": "low stalls with blue tarp"
 },
+"47160": {
+"p": "1417754543807750",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#4a4a48",
+"trim": "#7a5a40",
+"roof": "sheet",
+"age": "worn",
+"ground": "shops",
+"note": "small cold-drink shop, low wall and log fence beside it"
+},
+"47166": {
+"p": "1308676398066016",
+"sure": 3,
+"type": "shops",
+"wall": "#dcdedd",
+"trim": "#2f7fb0",
+"age": "new",
+"ground": "shops",
+"note": "glass shopfronts on a raised black step, top cut off"
+},
+"47239": {
+"p": "1745026944298915",
+"sure": 2,
+"floors": 1,
+"type": "shops",
+"wall": "#4a2a2a",
+"trim": "#2a6db5",
+"age": "old",
+"ground": "plain",
+"note": "dark maroon tiled entrance, torn posters"
+},
+"47244": {
+"p": "1388576589725454",
+"sure": 2,
+"type": "building_site",
+"wall": "#3f6f3a",
+"trim": "#3f6f3a",
+"roof": "flat",
+"age": "worn",
+"ground": "wall",
+"note": "tall green tin with stalls in front"
+},
 "47270": {
 "p": "680883944279600",
 "sure": 3,
@@ -1703,6 +2246,18 @@
 "age": "worn",
 "ground": "shops",
 "note": "row of sheds with tin and tarp eaves"
+},
+"47466": {
+"p": "1544990636704681",
+"sure": 3,
+"floors": 1,
+"type": "shed",
+"wall": "#2f8fd6",
+"trim": "#8a8f94",
+"roof": "sheet",
+"age": "worn",
+"ground": "plain",
+"note": "blue tin shed with sloping sheet roof, iron gate"
 },
 "47533": {
 "p": "1275926526799915",
