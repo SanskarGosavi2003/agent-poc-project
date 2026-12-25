@@ -7,7 +7,7 @@ from shapely.ops import nearest_points
 from pyproj import Transformer
 O='/home/user/agent-poc-project/malad/';P=Transformer.from_crs(4326,32643,always_xy=True).transform
 cx,cy=P((72.8055+72.8785)/2,(19.1675+19.2055)/2)
-B=json.load(open(O+'buildings.json'));B=json.load(open('../ph/buildings_full.json'));R=json.load(open(O+'roads.json'));B=[b[:6] for b in B]
+B=json.load(open(O+'buildings.json'));B=json.load(open('../ph/buildings_clip.json'));R=json.load(open(O+'roads.json'));B=[b[:6] for b in B]
 if '--orig' in sys.argv:pass
 geo=[Polygon([(b[5][i]/10,b[5][i+1]/10) for i in range(0,len(b[5]),2)]) if len(b[5])>5 else Point(0,9e5) for b in B];bt=STRtree(geo)
 rl=[(LineString([(r[5][i]/10,r[5][i+1]/10) for i in range(0,len(r[5]),2)]),r[2]) for r in R if r[2]<7 and not r[6]];rt=STRtree([a for a,_ in rl])

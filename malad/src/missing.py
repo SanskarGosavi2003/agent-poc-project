@@ -52,6 +52,7 @@ def add(cells,off):
     if q.area<12 or e[0]<2.8 or e[1]/e[0]>5:return
     if h>32 and (e[0]<9 or q.area<120 or d2<8):h=9 if q.area<60 else 14
     elif h>11 and (e[0]<6 or q.area<55):h=min(h,9 if q.area<55 else 14)
+    if q.distance(Point(-752,1511))<14:return # Inorbit's open car-park entrance
     for i in bt.query(q):
         if bg[int(i)].is_valid and bg[int(i)].intersects(q):q=q.difference(bg[int(i)].buffer(.3,join_style=2))
     if q.geom_type=='MultiPolygon':q=max(q.geoms,key=lambda s:s.area)

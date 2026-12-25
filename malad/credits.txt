@@ -43,3 +43,4 @@ lorry: "TATA 2515" by danieljorge435 (https://sketchfab.com/danieljorge435), CC-
 mini: "Japanese Mini Truck" by chirag.swamy.1993 (https://sketchfab.com/chirag.swamy.1993), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/japanese-mini-truck-d5d938791b30473498507ade5ad92066
 bike: "125cc Naked Motorcycle" by drydoctoregg (https://sketchfab.com/drydoctoregg), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/125cc-naked-motorcycle-c8c2a4c00c464c99969b1fc7503b14d2
 scoot: "Vespa" by idth006 (https://sketchfab.com/idth006), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/vespa-7f658ba5c8e045d08969753abc88b903
+Reference only, not included: visitor photos of Inorbit Mall and Infiniti Mall on Wanderlog.
