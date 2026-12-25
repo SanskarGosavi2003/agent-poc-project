@@ -31,3 +31,10 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - Estimated: floors above the pictures, back faces, the yard behind the wing, car models. Temporary road works in the pictures left out.
 - gate.sh compares with the pictures, yard.sh looks from inside, ray.js x,z lists the ground layers under a point.
 - up55: palm, banana, hanging roots; bush takes a height factor.
+
+### up60, up61 (rest of the shop rows, z -300 to -223)
+- up60 west: Evolve, consultancy, paper mart, matching centre, clinic, trees, tea stall; side lane; Hari Smruti, Kumar's Cafe, Ambika Grain Stores, credit society, Kalastu, glass centre.
+- up61 east: Khandwala Arcade (Kirti S.K. to Cosmos Bank), flats above, both gates. Outline 20779 is pulled back behind the new front.
+- sq.py flattens a square-on view to scale. cams.py solves camera spots and shop edges together from several views: use it whenever two views disagree.
+- west.sh, east.sh compare with the pictures. allchk.sh runs every check in four groups.
+- Not copied from boards: phone, tax and licence numbers. Not modelled: road works.

@@ -1,0 +1,2 @@
+# Khandwala Arcade renders beside the pictures; camera spots from cams.py
+NODE_PATH=node_modules node facecmp.js warm:1108.1,2.6,-248.7,1122.5,2.6,-244.5,51.8,11 e258:1108.6,2.6,-257.9,1117.9,2.6,-255.3,51.8,11 c24:1108.1,2.6,-248.7,1122.5,2.6,-244.5,51.8,11 c30:1100.1,2.6,-232.2,1121,2.6,-238.8,51.8,11 c36:1101.9,2.6,-225.7,1118.5,2.6,-230,51.8,11 && venv/bin/python facecmp.py ref/kl/cmpe.png ref/kl e258 c24 c30 c36

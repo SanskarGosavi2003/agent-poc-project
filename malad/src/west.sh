@@ -1,0 +1,2 @@
+# square-on renders of the west side, z -250 to -297, beside the pictures
+NODE_PATH=node_modules node facecmp.js warm:1108.7,2.6,-284.9,1101,2.6,-283,51.8,11 y283:1108.7,2.6,-284.9,1101,2.6,-283,51.8,11 y292:1111.2,2.6,-292.9,1103.5,2.6,-291,51.8,11 b266:1108.6,2.6,-267.2,1101.5,2.6,-266,51.8,11 b257:1107.1,2.6,-258.2,1100,2.6,-257,51.8,11 && venv/bin/python facecmp.py ref/kl/cmpw.png ref/kl y283 y292 b266 b257
