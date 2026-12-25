@@ -1,6 +1,6 @@
 # cred.py : credit every photographer whose photo is on a shop board (CC BY-SA 4.0), from ../mly/used.json
 import json,glob,os,collections
-O='/home/user/agent-poc-project/malad/';M='../mly/';U=set(json.load(open(M+'used.json')));C=collections.defaultdict(list)
+O='/home/user/agent-poc-project/malad/';M='../mly/';U=set(json.load(open(M+'used.json')))|set(json.load(open(M+'extra_used.json')));C=collections.defaultdict(list)
 for f in glob.glob(M+'meta_*.json'):
     for i,m in json.load(open(f)).items():
         if i in U:C[(m.get('creator') or {}).get('username','unknown')].append(i);U.discard(i)
