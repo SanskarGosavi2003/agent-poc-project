@@ -29,3 +29,17 @@ Ground, wall and roof surfaces, leaves and skies: Poly Haven, CC0.
 Map: OpenStreetMap contributors (ODbL), Overture Maps, Microsoft building footprints. Heights: Google Open Buildings. Ground colour: Copernicus Sentinel-2.
 Rendering: three.js, MIT.
 Shop boards without a mapped name, facade detail, footfall and traffic are illustrative.
+
+
+Vehicles (Sketchfab models, found through Objaverse; simplified, hidden interiors removed, recoloured, textures combined; veh.json and vatlas.webp).
+The Venue and city bus parts of veh.json are adapted from CC BY-SA 4.0 models and are shared under CC BY-SA 4.0.
+swift: "Suzuki Swift" by Casacade Models (https://sketchfab.com/CasacadeOperations), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/suzuki-swift-218c3c0c6afd4d0eb343bd50d8868fd0
+venue: "2020 Hyundai Venue" by Carz_s13 (https://sketchfab.com/carzgfx), CC-BY-SA-4.0 (http://creativecommons.org/licenses/by-sa/4.0/), https://sketchfab.com/3d-models/2020-hyundai-venue-90472979c9a24f31a432b58c06381085
+tucson: "2015 Hyundai Tucson" by razor24 (https://sketchfab.com/razor24), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/2015-hyundai-tucson-7674a3bd168a451daf73fc0a33d39589
+nano: "Tata Nano" by BumpkinCZ (https://sketchfab.com/BumpkinCZ), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/tata-nano-b40695a12723449dbdc5976700c8f1b6
+auto: "Autorickshaw1" by IanWhittaker (https://sketchfab.com/IanWhittaker), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/autorickshaw1-51e82b5a013e4eb182a5ba69cef13b5a
+bus: "City bus" by 1-3D.com (https://sketchfab.com/1-3D.com), CC-BY-SA-4.0 (http://creativecommons.org/licenses/by-sa/4.0/), https://sketchfab.com/3d-models/city-bus-ae4eddff111e4a34bf11d16ef5cbd8f1
+lorry: "TATA 2515" by danieljorge435 (https://sketchfab.com/danieljorge435), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/tata-2515-be4e08a68a0441f8a41619c3abd73a3a
+mini: "Japanese Mini Truck" by chirag.swamy.1993 (https://sketchfab.com/chirag.swamy.1993), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/japanese-mini-truck-d5d938791b30473498507ade5ad92066
+bike: "125cc Naked Motorcycle" by drydoctoregg (https://sketchfab.com/drydoctoregg), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/125cc-naked-motorcycle-c8c2a4c00c464c99969b1fc7503b14d2
+scoot: "Vespa" by idth006 (https://sketchfab.com/idth006), CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/vespa-7f658ba5c8e045d08969753abc88b903

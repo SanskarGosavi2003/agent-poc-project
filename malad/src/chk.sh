@@ -1,2 +1,2 @@
-set -o pipefail; cd /tmp/claude-0/s/559722869345/scratchpad/malad; python up.py && python up2.py && python up3.py && python up4.py && python up5.py && python up6.py && python up7.py && python up8.py && python up9.py && python build.py && python3 -c "
+set -o pipefail; cd /tmp/claude-0/s/559722869345/scratchpad/malad; python up.py && python up2.py && python up3.py && python up4.py && python up5.py && python up6.py && python up7.py && python up8.py && python up9.py && python up10.py && python build.py && python3 -c "
 import re;s=open('/home/user/agent-poc-project/malad/index.html').read();open('chk.mjs','w').write(s[s.index('<script type=\"module\">')+22:s.rindex('</script>')])" && node --check chk.mjs 2>&1 | cut -c1-1500 | head -12
