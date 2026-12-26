@@ -134,6 +134,8 @@
  // the porch, two storeys, three wide arches each
  {const u=4.2;f.put('box',u,-1,2.6,11,10.3,5.2,st);for(const y of[4.4,9])f.put('box',u,y,2.7,11.4,.35,5.8,tr);for(let k=0;k<2;k++)for(let i=-1;i<2;i++){f.put('rarch',u+i*3.4,k*4.75+.1,5.12,2.9,3.7,.35,tr);f.put('arch',u+i*3.4,k*4.75+.1,5.3,2.55,3.5,1,k?gl:'#24201c');if(k)for(const e of[-.5,.5])f.put('box',u+i*3.4+e,4.9,5.34,.1,3,1,wf)}for(const s of[-1,1])for(let k=0;k<2;k++){f.put('rarch',u+s*5.42,k*4.75+.1,2.6,2.9,3.7,.35,tr,s*PI/2);f.put('arch',u+s*5.6,k*4.75+.1,2.6,2.55,3.5,1,'#24201c',s*PI/2)}
   for(let i=0;i<18;i++)f.put('box',u-5.4+i*.635,9.35,5.3,.24,.85,.24,tr);f.put('box',u,10.2,5.3,11.4,.2,.4,tr)}
+ // paved yard round the building
+ {const Y=(u,v)=>[-1253-u*.587+v*.81,318.5-u*.81-v*.587];flat(0,.06,[Y(-17.5,-53),Y(17.5,-53),Y(17.5,9.5),Y(-17.5,9.5)])}
  // low wall and gate posts on the road
  for(let i=0;i<9;i++)if(i!=4)f.put('box',-16+i*4,-.5,9.5,3.7,1.6,.35,'#8f897c');for(const s of[-1,1]){f.put('box',s*2.2,-.5,9.5,.7,2.8,.7,tr);f.put('pyr',s*2.2,2.3,9.5,.9,.5,.9,tr)}
 }
@@ -158,8 +160,30 @@
  for(const u of[11.5,16,20.4])win(f,u,7.4,-.95,2.3,2.4,4);f.put('box',13.6,4.9,-.7,9.4,1.3,.35,'#b5261e');sign(-1340.2,195,A,13.6,5.55,-.5,5,.85,'#b5261e','#ffffff',['ICICI Bank']);f.put('box',11,.1,-.88,1.7,3,.2,'#7f98a6');f.put('box',15.8,.1,-.88,4.6,4.4,.2,'#6b2f33');for(let i=0;i<10;i++)f.put('box',15.8,.3+i*.42,-.76,4.5,.06,.06,'#54252a');f.put('box',20.6,.1,-.88,2.2,4.4,.2,sl);f.put('box',20.6,4.9,-.7,3.6,1.3,.35,'#1d3f7c');for(let y=6.6;y<15;y+=2.1)f.put('box',8.5,y,-.92,35,.06,.06,c2);
  // Causeway side and back
  {const k=FR(-1367.1,211.2,A+PI);k.put('box',0,5,.2,35,.35,.8,c2);for(let i=0;i<8;i++){win(k,-15.2+i*4.35,7,.06,1.9,2.6);win(k,-15.2+i*4.35,11,.06,1.9,2);k.put('box',-15.2+i*4.35,.1,.1,3.2,4.2,.25,i%3?sl:'#4b4640')}}
- // the divider on Shivaji Marg with its black and white kerb and hedge
- {const P=[[-1313.5,199],[-1323.5,183],[-1333,167.5]];for(let s=0;s<2;s++){const[a,b]=P[s],[d,e]=P[s+1],l=Math.hypot(d-a,e-b),r=-Math.atan2(e-b,d-a),D=FR((a+d)/2,(b+e)/2,r);D.put('box',0,-.3,0,l,.72,1.5,'#6b5a42');const n=Math.round(l/.9);for(let i=0;i<n;i++)for(const w of[-1,1])D.put('box',(i+.5)*l/n-l/2,-.3,w*.8,l/n,.85,.25,i%2?'#22211f':'#dedacb');for(let i=0;i<l/2.4;i++)D.put('hemi',-l/2+1.2+i*2.4,.35,0,.55,.55+.2*sin(i*2.3),.5,'#466331')}}
+}
+{/* Dhanraj Mahal: front read off Wikimedia Commons "Dhanraj Mahal Front View.jpg" and "Dhanraj Mahal Entry Gate.jpg"; plan from the mapped outline; the back wings are plain. The gateway is open and can be walked through */
+ name('Dhanraj Mahal');hide(-1240,215,-1205,245);bare(-1385,125,-1130,480);bare(-1286,175,-1160,290,1);bare(-1300,290,-1225,370,1);bare(-1385,165,-1322,232,2);const W2=(u,v)=>[-1253.7+u*.623-v*.782,256.6+u*.782+v*.623];flat(0,.06,[W2(-31,-27),W2(30,-27),W2(30,14),W2(-31,14)]);flat(0,.06,[W2(-15,-41),W2(1,-41),W2(1,-27),W2(-15,-27)]);const f=FR(-1253.7,256.6,-.898),st='#a39a84',mr='#56393a',gr='#5d7a66',hd='#8d8672',wf='#e6e3da',gl='#46525a',rf='#55655c',B=(u0,u1,v0,v1,y,h,c)=>f.put('box',(u0+u1)/2,y,(v0+v1)/2,u1-u0,h,v1-v0,c);
+ B(-30,-3.3,-10.5,0,-1,21.6,st);B(3.3,29.2,-10.5,0,-1,21.6,st);B(-3.3,3.3,-10.5,0,7.2,13.4,st);B(15.3,29.2,-40,7,-1,21.6,st);B(-30,-14,-10.5,7,-1,21.6,st);B(-27,15.3,-41,-27.5,-1,21.6,st);B(-15.6,1.3,-80,-41,-1,21.6,st);B(-26.5,-15.6,-66.3,-54.6,-1,21.6,st);B(-26,25.8,-93.3,-80,-1,21.6,st);
+ const wing=(a,b,c,d)=>{const L=Math.hypot(c-a,d-b),r=-Math.atan2(d-b,c-a);return[(a+c)/2,(b+d)/2,r,L]};
+ // solid behind the splayed corners
+ for(const s of[-1,1])f.put('box',s*12.2,-1,1.6,4.6,21.6,3.2,st);
+ // one stretch of front: maroon ribs, hooded windows, banded top floor, shops and grilles below, tiled eaves on brackets
+ const face=(U,V,r,L,n,gate)=>{const P=(p,u,y,v,w,h,d,c)=>f.put(p,U+u*cos(r)+v*sin(r),y,V-u*sin(r)+v*cos(r),w,h,d,c,r),S=L/n;P('box',0,7.35,.12,L,1.05,.45,mr);for(let i=0;i<n;i++)P('box',-L/2+(i+.5)*S,7.65,.3,S*.62,.42,.2,gr);P('box',0,16.9,.1,L,.75,.35,mr);for(let i=0;i<n;i++)P('box',-L/2+(i+.5)*S,17.1,.24,S*.6,.3,.14,gr);
+  for(let i=0;i<=n;i++){const u=-L/2+i*S,g=gate&&Math.abs(u)<3.2;P('box',u,g?7.3:-.5,.16,.62,g?13.2:21,.62,mr);P('box',u,20.2,.55,.34,.55,1.3,mr);g||P('pyr',u,7,.4,.6,-.9,.6,mr)}
+  for(let i=0;i<n;i++){const u=-L/2+(i+.5)*S,w=Math.min(1.65,S*.55);for(let k=0;k<4;k++){const y=k==3?17.95:8.75+k*2.75,h=k==3?1.6:1.55;P('box',u,y-.1,.06,w+.26,h+.2,.22,wf);for(const e of[-1,1]){P('box',u+e*w*.25,y,.12,w*.44,h,.2,gl);P('box',u+e*w*.25,y+h*.6,.17,w*.44,.06,.16,wf)}if(k<3){P('box',u,y+h+.22,.42,w+.55,.1,.85,hd);for(const e of[-1,1])P('box',u+e*(w/2+.2),y+h-.12,.3,.08,.4,.55,hd)}}
+   if(gate&&Math.abs(u)<3.3)continue;P('box',u,-.3,.05,S-.6,4,.25,(i*7+n)%3?'#2c2b2b':'#6d6a66');P('box',u,3.75,.3,S-.5,.6,.5,mr);P('box',u,4.75,.12,S*.62,2.1,.2,wf);P('box',u,4.85,.2,S*.52,1.85,.2,gate&&Math.abs(u)<7?'#3d2b28':gl);if(gate&&Math.abs(u)<7)for(let a=0;a<4;a++){P('box',u,5+a*.45,.32,S*.52,.09,.1,mr);P('box',u+(a-1.5)*S*.12,4.85,.32,.09,1.85,.1,mr)}}
+  P('box',0,20.6,.75,L+1.2,.18,2.1,rf);P('box',0,20.78,.45,L+.9,.22,1.5,rf);P('box',0,21,.1,L+.4,.2,.9,rf)};
+ {const W=15.4;face(0,0,0,W+4.8,9,true)}
+ for(const s of[-1,1]){const[U,V,r,L]=s>0?wing(10,.1,15.2,7):wing(-15.2,7,-10,.1);face(U,V,r,L,3)}
+ face(22.2,7,0,14,5);face(-22.6,7,0,14.8,5);face(29.2,-16.5,PI/2,47,14);face(-30,-1.75,-PI/2,17.5,5);
+ // gateway: chamfered head, dark soffit, name over it, open iron gates, passage walls
+ for(const s of[-1,1]){f.put('box',s*3.35,-.5,-5.2,.5,7.8,11,mr);f.put('box',s*2.75,6.45,-5.2,1.5,.35,10.9,mr,0);f.put('box',s*3,5.9,-5.2,.7,1.2,10.9,mr);f.put('box',s*3.4,-.5,.35,1.1,7.9,.9,mr);for(let i=0;i<7;i++)f.put('box',s*2.95,.1,-1-i*.36,.05,3.4,.05,'#1d1d1f');for(const y of[.4,2,3.3])f.put('box',s*2.95,y,-2.1,.06,.06,2.4,'#1d1d1f')}f.put('box',0,7,-5.2,6.4,.3,10.9,'#2b2020');f.put('box',0,7.15,.4,7.9,.95,.8,mr);sign(-1253.7,256.6,-.898,0,7.55,.84,5,.62,'#56393a','#1f1616',['DHANRAJ MAHAL']);
+ // penthouse over the gate
+ f.put('box',0,20.6,-4.6,11.6,5.7,8,st);for(const s of[-1,1]){f.put('box',s*5.6,20.6,-.5,.5,5.6,.5,mr);f.put('box',s*3,20.6,-.5,.45,5.6,.45,mr);f.put('box',s*4.3,21.4,-.55,1.9,1.5,.2,'#b6b8b2')}for(const y of[21.2,23.7]){f.put('box',0,y,-.55,5.2,1.45,.2,wf);for(let i=0;i<8;i++)f.put('box',-2.2+i*.63,y+.12,-.46,.46,1.2,.16,gl)}f.put('box',0,23,-.4,11.8,.35,.8,mr);f.put('box',0,26.3,-4.2,13.4,.3,10,rf);
+ for(const[u0,u1,v0,v1]of[[-29.6,28.8,-10.2,-1],[15.6,28.9,-39.6,-10],[-26.6,15,-40.6,-28],[-15.2,1,-79.6,-41],[-25.6,25.4,-93,-80.4]])B(u0,u1,v0,v1,20.6,.5,'#8b8779');
+ const bk=(u,v,r,L,n)=>{for(let k=0;k<6;k++)f.row(u,v,r,L,1+k*3.3,1.5,1.7,n,wf,{sq:1,g:gl})};bk(9.4,-10.5,PI,11.6,3);bk(-16.7,-10.5,PI,26,8);bk(-6,-27.5,0,40,11);bk(-15.6,-48,-PI/2,12,4);bk(1.3,-60,PI/2,38,11);bk(0,-93.3,PI,50,14);
+ // steel posts before the gate
+ for(const s of[-1,1]){for(let i=0;i<4;i++)f.put('cyl',s*(3.9+i*.9),-.2,8.6,.09,1.15,.09,'#a9acae')}
 }
 {name('BMC Headquarters');hide(-1202,-1625,-1108,-1532);const st='#8d8064',tr='#b8ab8c',rf='#6d4a3e',o={p:1,step:3.7,w:1.9};
  {const f=FR(-1113,-1587,1.47);f.block(-34,30,-16,0,0,22,4,st,tr,o);f.put('gab',-2,22,-8,16.6,6,64.5,rf,PI/2);for(const u of[-34,-12,10])f.turret(u,0,1.7,0,25,'spire',7,st,tr,rf,{p:1});for(const u of[-23,-1,20]){f.put('gab',u,22,-.4,8,5.5,1.6,st);f.row(u,.5,0,.1,22.6,1.5,3,1,tr,{p:1})}f.put('box',-2,3.9,1.6,64,.3,3.2,tr);for(let u=-33;u<30;u+=3.7)f.put('cyl',u,0,2.9,.25,4,.25,tr)}
