@@ -59,7 +59,7 @@
  // ---- the ground round it: dark stone setts, four lawns with light paths, low sea wall, lamp posts, launches
  const at=(u,v)=>[-1144+u*cos(.649)+v*sin(.649),493-u*sin(.649)+v*cos(.649)],sq=(u0,v0,u1,v1)=>[at(u0,v0),at(u1,v0),at(u1,v1),at(u0,v1)];
  const shore=[[-1244.3,511.8],[-1238.9,506.2],[-1229.7,501.4],[-1190.3,494.8],[-1190.7,498.4],[-1180.8,497.7],[-1156.2,527.8],[-1151.1,529],[-1148.2,526.4],[-1148.3,522.2],[-1137,513.7],[-1133.6,518.3],[-1122,509.6],[-1125.5,505],[-1115.4,497.5],[-1110.4,497.8],[-1107.4,495.1],[-1107.5,489.3],[-1132.3,456.9],[-1104.2,393]];
- flat(0,0,[...shore,[-1150,392],[-1176,398],[-1224,446],[-1236,476]]);flat(2,.05,sq(-27,-88,27,-31));
+ flat(0,0,[...shore,[-1150,392],[-1176,398],[-1226,444],[-1229.5,458],[-1236,476]]);flat(2,.05,sq(-27,-88,27,-31));
  for(const[a,b]of[[-25,-3.4],[3.4,25]])for(const[c,d]of[[-55,-33],[-85,-61]]){flat(1,.12,sq(a,c,b,d));const e=(u,v,w,D)=>{f.put('box',u,0,v,w,.62,D,'#8b7f6a');f.put('box',u,.62,v,w+.12,.1,D+.12,'#b5a88e')};for(const v of[c,d])e((a+b)/2,v,b-a,.35);for(const u of[a,b])e(u,(c+d)/2,.35,d-c);f.put('hemi',(a+b)/2,.1,(c+d)/2,2.6,.9,2.6,'#46632f');f.put('cyl',(a+b)/2,.1,(c+d)/2,3.1,.35,3.1,'#8c5a3c')
   for(const v of[c+3,d-3])palm(...at(a<0?a+1.6:b-1.6,v))}
  const L=FR(-1144,493,0);for(let i=0;i+1<shore.length;i++){const[a,b]=shore[i],[c,d]=shore[i+1],l=Math.hypot(c-a,d-b),r=-Math.atan2(d-b,c-a),x=(a+c)/2+1144,z=(b+d)/2-493;L.put('box',x,-2.5,z,l+.5,3.55,.75,'#6d675c',r);L.put('box',x,1.05,z,l+.7,.16,.95,'#99917f',r);for(let k=2;k<l-1;k+=3){const t=k/l;L.put('box',a+(c-a)*t+1144,1.2,b+(d-b)*t-493,.42,.35,.42,'#7d766a',r)}}
@@ -116,6 +116,50 @@
  {const c='#cfc4b0',c3='#e0d6c3',U=60.5,V=-13;f.put('box',U,-1,V,19,76,22,c);f.put('box',43+14.5,-1,-38,29,14,46,c);f.put('box',57.5,12.6,-38,30,.7,47,c3);f.put('box',U,-1,-3,19.6,11,8,c);f.put('box',U,9.6,-2.6,20.6,.8,9,c3);for(let i=0;i<5;i++){q('rpar',U-7.6+i*3.8,.1,-1.5,2.9,8.4,.4,c3);q('parch',U-7.6+i*3.8,.1,-1.3,2.9,8.4,1,gl)}
   for(let i=0;i<19;i++){const y=12.4+i*3.12;for(const[r,L,a,b,n]of[[0,18.6,U,V+11,6],[PI,18.6,U,V-11,6],[PI/2,21.6,U+9.5,V,7],[-PI/2,21.6,U-9.5,V,7]]){f.row(a,b,r,L,y,1.75,2.35,n,c3,{p:1,g:gl});f.put('box',a+sin(r)*.35,y-.35,b+cos(r)*.35,L,.22,.8,c3,r)}}
   for(const[r,L,a,b,n]of[[0,18.6,U,V+11,6],[PI,18.6,U,V-11,6],[PI/2,21.6,U+9.5,V,7],[-PI/2,21.6,U-9.5,V,7]])f.row(a,b,r,L,71.6,2,3.2,n,c3,{p:1,g:gl});for(let k=0;k<4;k++)f.put('box',U,75+k*.7,V,19.6+k*1.1,.7,22.6+k*1.1,k%2?c:c3);f.put('box',U,77.8,V,10,3.6,9,c)}
+}
+{/* Royal Bombay Yacht Club, residential chambers: seen on Wikimedia Commons "Royal Bombay Yacht Club outside view.jpg" and "Yacht Club Mumbai.jpg" (round corner tower with gallery and cone, grey bands and arch rings on brown brick, two-storey arcaded porch). Which corner has the tower is worked out from the chamfer in the mapped outline and the light in the photos; the other three sides are plain rows */
+ name('Royal Bombay Yacht Club');hide(-1282,324,-1267,340);const f=FR(-1253,318.5,2.198),st='#85674e',tr='#c3bdae',rf='#6d6a66',gl='#333c43',wf='#dcd8cc',H=4.5;
+ f.put('box',0,-1,-24.5,20,24,49,st);f.put('box',0,-1,-24.5,20.5,1.9,49.5,'#8f897c');
+ // window: grey ring, brick reveal, white frame
+ const win=(P,u,y,w,h)=>{P('rarch',u,y,.05,w+.75,h+.4,.3,tr);P('arch',u,y,.2,w,h,1,wf);for(const e of[-1,1])P('box',u+e*w*.23,y+.1,.21,w*.36,h*.72,.3,gl);P('box',u,y-.25,.2,w+.7,.22,.5,tr)};
+ const side=(P,L,n)=>{for(let k=1;k<5;k++)P('box',0,k*H+.05,.05,L,.28,.35,tr);for(let k=0;k<5;k++)P('box',0,k*H+2.55,.02,L,.16,.2,tr);for(let i=0;i<n;i++){const u=((i+.5)/n-.5)*L;for(let k=0;k<5;k++){if(k==4)for(const e of[-1,1])win(P,u+e*.75,k*H+.95,1,2.5);else win(P,u,k*H+1,1.5,2.7)}}
+  P('box',0,22.6,.1,L+.4,.35,1,tr);P('box',0,22.95,.2,L+.6,.25,1.3,tr);for(let i=0;i<L/1.1;i++)P('box',-L/2+.55+i*1.1,22.25,.25,.35,.38,.6,tr);P('box',0,24.05,.1,L,.2,.4,tr);for(let i=0;i<L/.62;i++)P('box',-L/2+.3+i*.62,23.2,.1,.24,.85,.24,tr)};
+ side((p,u,y,v,w,h,d,c)=>f.put(p,u,y,v,w,h,d,c),20,4);side((p,u,y,v,w,h,d,c)=>f.put(p,-10-v,y,-24.5+u,w,h,d,c,-PI/2),49,10);side((p,u,y,v,w,h,d,c)=>f.put(p,10+v,y,-24.5-u,w,h,d,c,PI/2),49,10);side((p,u,y,v,w,h,d,c)=>f.put(p,-u,y,-49-v,w,h,d,c,PI),20,4);
+ f.put('hip',0,24,-28,17,4.2,38,rf);f.put('box',2,23,-6,6.5,2.6,6.5,st);f.put('pyr',2,25.6,-6,7.4,4,7.4,rf);f.put('cone',2,29.4,-6,.12,1.6,.12,tr);
+ // the round tower
+ {const u=-9.2,v=-1.2,c=(y,R,h,k)=>f.put('cyl',u,y,v,R,h,R,k),W=(P,n,y,R,w,h)=>{for(let i=0;i<n;i++){const a=(i+.5)*2*PI/n;P(a,u+sin(a)*R,v+cos(a)*R,y,w,h)}};
+  c(-1,4.6,23.5,st);for(let k=1;k<5;k++)c(k*H+.05,4.75,.3,tr);for(let k=0;k<5;k++)c(k*H+2.55,4.66,.16,tr);
+  for(let k=0;k<5;k++)for(let i=0;i<9;i++){const a=(i+.5)*2*PI/9;f.row(u+sin(a)*4.42,v+cos(a)*4.42,a,.1,k*H+.95,1.15,k==4?2.9:2.4,1,tr,{g:gl,sq:k==0||k==3})}
+  for(let i=0;i<26;i++){const a=i*2*PI/26;f.put('box',u+sin(a)*4.8,22.1,v+cos(a)*4.8,.32,.8,.8,tr,a)}c(22.9,5.3,.35,tr);c(23.25,4.9,2.3,tr);for(let i=0;i<22;i++){const a=i*2*PI/22;f.row(u+sin(a)*4.78,v+cos(a)*4.78,a,.1,23.6,.75,1.45,1,tr,{g:gl})}c(25.5,5.5,.3,tr);c(25.8,5.2,.25,'#a9a396');f.put('cone',u,26,v,4.7,5.6,4.7,rf);f.put('cone',u,31.4,v,.14,2,.14,tr)}
+ // the porch, two storeys, three wide arches each
+ {const u=4.2;f.put('box',u,-1,2.6,11,10.3,5.2,st);for(const y of[4.4,9])f.put('box',u,y,2.7,11.4,.35,5.8,tr);for(let k=0;k<2;k++)for(let i=-1;i<2;i++){f.put('rarch',u+i*3.4,k*4.75+.1,5.12,2.9,3.7,.35,tr);f.put('arch',u+i*3.4,k*4.75+.1,5.3,2.55,3.5,1,k?gl:'#24201c');if(k)for(const e of[-.5,.5])f.put('box',u+i*3.4+e,4.9,5.34,.1,3,1,wf)}for(const s of[-1,1])for(let k=0;k<2;k++){f.put('rarch',u+s*5.42,k*4.75+.1,2.6,2.9,3.7,.35,tr,s*PI/2);f.put('arch',u+s*5.6,k*4.75+.1,2.6,2.55,3.5,1,'#24201c',s*PI/2)}
+  for(let i=0;i<18;i++)f.put('box',u-5.4+i*.635,9.35,5.3,.24,.85,.24,tr);f.put('box',u,10.2,5.3,11.4,.2,.4,tr)}
+ // low wall and gate posts on the road
+ for(let i=0;i<9;i++)if(i!=4)f.put('box',-16+i*4,-.5,9.5,3.7,1.6,.35,'#8f897c');for(const s of[-1,1]){f.put('box',s*2.2,-.5,9.5,.7,2.8,.7,tr);f.put('pyr',s*2.2,2.3,9.5,.9,.5,.9,tr)}
+}
+{/* Regal Cinema: front read off Wikimedia Commons "Front view of Regal Cinema, Colaba, Mumbai.jpg", the Shivaji Marg side off "Side view of Regal Cinema, Colaba, Mumbai.jpg", on the mapped outline. Film posters are left as plain coloured panels */
+ name('Regal Cinema');hide(-1362,190,-1352,208);const A=2.251,f=FR(-1340.2,195,A),g=FR(-1369.5,181,A+PI/2),c='#d6b26a',c2='#c39c55',dk='#8a6a38',gl='#4a565c',wf='#e4dfd0',sl='#77736c';
+ f.put('box',6.5,-1,-16,40,16,30,c);f.put('box',24,-1,-6.2,8,16,8,c,PI/4);f.put('box',27,-1,-14,5,17,13.4,c);f.put('box',6.5,15,-.95,40.4,.5,.5,c2);f.put('box',6.5,15,-31,40.4,.5,.5,c2);
+ const win=(o,u,y,v,w,h,n=3)=>{o.put('box',u,y-.12,v,w+.24,h+.24,.2,c2);o.put('box',u,y,v+.06,w,h,.2,gl);for(let i=0;i<=n;i++)o.put('box',u-w/2+i*w/n,y,v+.12,.07,h,.16,wf);for(let i=0;i<=3;i++)o.put('box',u,y+i*h/3-.03,v+.12,w,.07,.16,wf)};
+ // main front: stepped top, two vertical fins, tall name, marquee and foyer
+ for(const[w,h]of[[13.4,16.4],[10.6,17.5],[6.6,18.3],[3.2,18.8]])g.put('box',0,-1,-.4,w,h+1,1.2,c);for(let y=8;y<18;y+=1.2)g.put('box',0,y,.22,6.4,.05,.1,c2);
+ for(const s of[-1,1]){g.put('box',s*4.4,7.6,.3,.5,8,.35,c2);g.put('box',s*4.4,15.2,.38,.95,.6,.45,dk);g.put('box',s*4.4,14.4,.36,.65,.6,.4,dk);win(g,s*4.4,6.8,.4,.7,3,1)}
+ sign(-1369.5,181,A+PI/2,.9,14.3,.34,1.15,7.4,'#d6b26a','#6e3a22',['R','E','G','A','L']);sign(-1369.5,181,A+PI/2,.9,9.7,.36,2.8,1.15,'#d6b26a','#6e3a22',['रिगल']);g.put('box',.8,6,.35,6.2,3.1,.25,'#27466b');g.put('box',.8,6.15,.5,5.8,2.8,.06,'#c8743a');
+ g.put('box',.2,4.2,2.3,13.6,1.5,4.6,'#d8c88c');g.put('box',.2,4.1,2.3,13.9,.16,4.9,dk);g.put('box',.2,5.7,2.3,13.9,.16,4.9,dk);for(let i=0;i<4;i++)g.put('box',.2,4.45+i*.33,4.66,13.2,.04,.06,'#9c8c58');sign(-1369.5,181,A+PI/2,.2,4.95,4.72,3.4,.6,'#efe6bd','#3a2f22',['REGAL']);
+ g.put('box',0,.1,.24,11.6,4,.2,'#2a211b');for(let i=-2;i<3;i++){g.put('box',i*2.3,.1,.4,1.9,2.9,.12,'#54362a');g.put('box',i*2.3,.9,.48,1.3,1.6,.06,gl)}for(let i=0;i<4;i++)g.put('box',0,-.2+i*.13,2.6-i*.5,12,.14,.6,'#a39a8b');for(const s of[-1,1])g.put('box',s*6.3,0,.5,.8,4.2,1,c2);g.put('cyl',.6,18.8,-.4,.05,5,.05,'#7d7f80');
+ // the tall slab tower and the poster strip beside it
+ g.put('box',-9.4,-1,-3.4,4.1,22.6,5,c);g.put('box',-9.4,21.6,-3.1,4.9,.45,6.4,c2);g.put('box',-7.6,6,.35,1.8,9.6,.25,'#1f2430');for(let i=0;i<3;i++)g.put('box',-7.6,6.4+i*3.1,.5,1.5,2.7,.06,['#b4532d','#8c3f28','#c47a35'][i]);
+ // the bank's corner: open loggia on top, banded frieze, wide steel windows, shutter
+ {const k=FR(-1355.2,178.6,2.79),q=k.put;q('box',0,-1,-1.2,7.6,16,2.6,c);q('box',0,15,-1,8,.4,3.2,c2);for(let i=0;i<4;i++)q('box',-2.4+i*1.6,11.6,.16,1.15,1.9,.1,'#2a2620');q('box',0,11.2,.2,6.8,.25,.35,c2);q('box',0,13.7,.2,6.8,.25,.35,c2);win(k,0,7.3,.15,4,2.9,4);q('box',0,5,.35,7.8,1.4,.4,'#1d3f7c');sign(-1355.2,178.6,2.79,0,5.7,.58,6,.95,'#1d3f7c','#ffffff',['HDFC BANK']);q('box',0,.1,.15,3.4,4,.2,sl);for(let i=0;i<9;i++)q('box',0,.3+i*.42,.26,3.3,.06,.06,'#5d5a55');for(const s of[-1,1]){q('box',s*2.2,.1,.2,.8,3.9,.3,'#dcd8ce');q('box',s*2.2,2.2,.24,.82,.6,.3,'#b03a33')}}
+ // Shivaji Marg side
+ f.put('box',-10.3,-1,-.75,6.6,18,.6,c);f.put('box',-10.3,17,-.75,4.4,.7,.6,c);f.put('box',-10.3,5,-.6,7,.35,.8,c2);win(f,-10.3,7,-.42,2.7,2.7,4);win(f,-10.3,11.6,-.42,2.7,2.1,4);f.put('box',-10.3,.1,-.5,6.2,4.8,.3,'#26262e');f.put('box',-11.2,.9,-.32,2.4,2.4,.1,'#5d6a70');sign(-1340.2,195,A,-9.2,4.1,-.3,2.6,.8,'#26262e','#efece4',['shaze']);
+ for(const u of[-5.4,-.6]){win(f,u,7,-.95,1.5,2.7,3)}for(const u of[1.7,4,6.4]){win(f,u,6.9,-.95,1.25,2.6,3);win(f,u,11,-.95,1.1,1.9,2)}f.put('box',-5.4,.1,-.9,1.4,4.4,.2,'#3c4043');f.put('box',-1.6,.1,-.9,1.4,4.4,.2,'#3c4043');
+ sign(-1340.2,195,A,2.85,8.9,-.82,.6,4.6,'#d6b26a','#6e3a22',['R','E','G','A','L']);f.put('box',4,4.4,.4,8.6,1.3,2.8,'#b9c4c9');f.put('box',4,4.3,.4,8.9,.14,3,'#5d4636');f.put('box',4,5.7,.4,8.9,.14,3,'#5d4636');for(let i=-1;i<2;i++)f.put('box',4+i*2.6,.1,-.88,1.9,3.8,.2,i?'#3a2620':'#1f1a17');for(const s of[-1,1])f.put('box',4+s*3.9,.1,-.8,.8,4.1,.3,'#7c2f2a');
+ for(const u of[11.5,16,20.4])win(f,u,7.4,-.95,2.3,2.4,4);f.put('box',13.6,4.9,-.7,9.4,1.3,.35,'#b5261e');sign(-1340.2,195,A,13.6,5.55,-.5,5,.85,'#b5261e','#ffffff',['ICICI Bank']);f.put('box',11,.1,-.88,1.7,3,.2,'#7f98a6');f.put('box',15.8,.1,-.88,4.6,4.4,.2,'#6b2f33');for(let i=0;i<10;i++)f.put('box',15.8,.3+i*.42,-.76,4.5,.06,.06,'#54252a');f.put('box',20.6,.1,-.88,2.2,4.4,.2,sl);f.put('box',20.6,4.9,-.7,3.6,1.3,.35,'#1d3f7c');for(let y=6.6;y<15;y+=2.1)f.put('box',8.5,y,-.92,35,.06,.06,c2);
+ // Causeway side and back
+ {const k=FR(-1367.1,211.2,A+PI);k.put('box',0,5,.2,35,.35,.8,c2);for(let i=0;i<8;i++){win(k,-15.2+i*4.35,7,.06,1.9,2.6);win(k,-15.2+i*4.35,11,.06,1.9,2);k.put('box',-15.2+i*4.35,.1,.1,3.2,4.2,.25,i%3?sl:'#4b4640')}}
+ // the divider on Shivaji Marg with its black and white kerb and hedge
+ {const P=[[-1313.5,199],[-1323.5,183],[-1333,167.5]];for(let s=0;s<2;s++){const[a,b]=P[s],[d,e]=P[s+1],l=Math.hypot(d-a,e-b),r=-Math.atan2(e-b,d-a),D=FR((a+d)/2,(b+e)/2,r);D.put('box',0,-.3,0,l,.72,1.5,'#6b5a42');const n=Math.round(l/.9);for(let i=0;i<n;i++)for(const w of[-1,1])D.put('box',(i+.5)*l/n-l/2,-.3,w*.8,l/n,.85,.25,i%2?'#22211f':'#dedacb');for(let i=0;i<l/2.4;i++)D.put('hemi',-l/2+1.2+i*2.4,.35,0,.55,.55+.2*sin(i*2.3),.5,'#466331')}}
 }
 {name('BMC Headquarters');hide(-1202,-1625,-1108,-1532);const st='#8d8064',tr='#b8ab8c',rf='#6d4a3e',o={p:1,step:3.7,w:1.9};
  {const f=FR(-1113,-1587,1.47);f.block(-34,30,-16,0,0,22,4,st,tr,o);f.put('gab',-2,22,-8,16.6,6,64.5,rf,PI/2);for(const u of[-34,-12,10])f.turret(u,0,1.7,0,25,'spire',7,st,tr,rf,{p:1});for(const u of[-23,-1,20]){f.put('gab',u,22,-.4,8,5.5,1.6,st);f.row(u,.5,0,.1,22.6,1.5,3,1,tr,{p:1})}f.put('box',-2,3.9,1.6,64,.3,3.2,tr);for(let u=-33;u<30;u+=3.7)f.put('cyl',u,0,2.9,.25,4,.25,tr)}

@@ -1,9 +1,9 @@
 // where can the car jam? args: static | dyn part parts
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const D='/home/user/agent-poc-project/malad',N=__dirname+'/../city/node_modules/three/';
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const D='/Users/sanskargosavi/Desktop/agent-poc-project/malad',N=__dirname+'/node_modules/three/';
 (async()=>{const srv=http.createServer((q,r)=>{const f=D+(q.url=='/'?'/index.html':q.url);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':/html$/.test(f)?'text/html':'application/json'});if(f.endsWith('index.html'))b=(''+b).replace('window.__city={','window.__city={DE,RD,nodes,wg,stepDrive,eAt,cellB,PK,');r.end(b)})}).listen(0);
-const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:320,height:240}});p.on('pageerror',e=>console.log('PAGEERR',(e.stack||''+e).slice(0,500)));
+const b=await chromium.launch({args:['--use-angle=metal']}),p=await b.newPage({viewport:{width:320,height:240}});p.on('pageerror',e=>console.log('PAGEERR',(e.stack||''+e).slice(0,500)));
 await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({path:N+r.request().url().split('0.170.0/')[1],contentType:'text/javascript'}));
-await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>window.__city,null,{timeout:40000});
+await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>window.__city,null,{timeout:90000});
 const res=await p.evaluate(([kind,part,parts])=>{const c=__city,P=c.pc,t0=performance.now();c.hold=true;c.set({run:false,hour:14});c.setMode('drive');const G=c.GAR[P.car];
  if(kind=='static'&&1){const S={};const L=[];for(const r of c.RD){if(r[2]>6)continue;const p=r.p,k=r[2],s=S[k]??={m:0,all:0,some:0,wall:0,bld:0,deckall:0};let last=null;for(let i=0;i<p.length/3-1;i++){const ax=p[i*3],ay=p[i*3+1],az=p[i*3+2],dx=p[i*3+3]-ax,dy=p[i*3+4]-ay,dz=p[i*3+5]-az,l=Math.hypot(dx,dz);if(l<.5)continue;const ux=dx/l,uz=dz/l,h=Math.atan2(ux,uz);
    for(let q=1;q<l;q+=2){s.m+=2;const m=Math.max(0,r.w/2-G.w),O=[0,-m*.5,m*.5,-m,m];let bad=0,src='';const y=(r[6]?ay+dy*q/l:c.surf(ax+ux*q,az+uz*q,ay).y)+.1;for(const o of O){let hit=0;for(const k of[-1,0,1]){const e=k*(G.len/2-G.w),x=ax+ux*(q+e)-uz*o,z=az+uz*(q+e)+ux*o,w={x,z};if(c.push(w,G.w,y+.5)&&Math.hypot(w.x-x,w.z-z)>.05){hit=1;src=c.cellB(x,z).some(b=>x>b.bb[0]-1&&x<b.bb[2]+1&&z>b.bb[1]-1&&z<b.bb[3]+1)?'b':'w'}}bad+=hit}

@@ -1,8 +1,8 @@
 // pillars:  is the ride? walks every road's lane line every .5 m and measures vertical kinks and steps
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const D='/home/user/agent-poc-project/malad',N=__dirname+'/../city/node_modules/three/';
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const D='/Users/sanskargosavi/Desktop/agent-poc-project/malad',N=__dirname+'/node_modules/three/';
 (async()=>{const srv=http.createServer((q,r)=>{const f=D+(q.url=='/'?'/index.html':q.url);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':/html$/.test(f)?'text/html':'application/json'});if(f.endsWith('index.html'))b=(''+b).replace('window.__city={','window.__city={DE,RD,nodes,eAt,');r.end(b)})}).listen(0);
-const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:320,height:240}});p.on('pageerror',e=>console.log('PAGEERR',(e.stack||''+e).slice(0,400)));
+const b=await chromium.launch({args:['--use-angle=metal']}),p=await b.newPage({viewport:{width:320,height:240}});p.on('pageerror',e=>console.log('PAGEERR',(e.stack||''+e).slice(0,400)));
 await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({path:N+r.request().url().split('0.170.0/')[1],contentType:'text/javascript'}));
-await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>window.__city,null,{timeout:40000});
+await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>window.__city,null,{timeout:90000});
 const P=await p.evaluate(()=>PILT());fs.writeFileSync('pil.json',JSON.stringify(P));
 const n={};for(const q of P){const k=q[3];n[k]??={n:0,inlane:0};n[k].n++;if(q[4]<.5)n[k].inlane++}console.log(JSON.stringify(n));console.log('bad',JSON.stringify(P.filter(q=>q[3]!='none'&&q[4]<.5).slice(0,20)));console.log('none',JSON.stringify(P.filter(q=>q[3]=='none').map(q=>[q[0]|0,q[1]|0])));await b.close();srv.close()})().catch(e=>{console.log(e.message.slice(0,500));process.exit(1)})
