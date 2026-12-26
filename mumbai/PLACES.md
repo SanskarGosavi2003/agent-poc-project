@@ -21,7 +21,7 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 13 | Azad Maidan | basic |
 | 14 | Prince of Wales Museum (CSMVS) | rough model |
 | 15 | Jehangir Art Gallery | basic |
-| 16 | Regal Cinema | basic |
+| 16 | Regal Cinema | **photo-matched** front and side; back plain |
 | 17 | National Gallery of Modern Art | basic |
 | 18 | Asiatic Library Town Hall | rough model |
 | 19 | Horniman Circle | basic |
