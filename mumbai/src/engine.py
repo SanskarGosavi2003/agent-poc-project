@@ -124,4 +124,6 @@ W2=O+'build/';os.makedirs(W2,exist_ok=True);open(W2+'app.html','w').write(t)
 b=open(W+'build.py').read();M=os.path.abspath(W+'..')+'/'
 b=re.sub(r"open\('[^']*?/app\.html'\)",f"open('{W2}app.html')",b);b=b.replace("open(O+'index.html','w')",f"open('{O}city.html','w')")
 open(W2+'build.py','w').write(b);p=subprocess.run([sys.executable,W2+'build.py'],capture_output=True,text=True);print(p.stdout,p.stderr[-600:])
+# 8. tracks on viaducts and banks, open flyover ramps, lamp posts, then light and sky choices
+import tracks,look;s=look.apply(tracks.apply(open(O+'city.html').read()));open(O+'city.html','w').write(s)
 s=open(O+'city.html').read();open(W2+'chk.mjs','w').write(s[s.index('<script type="module">')+22:s.rindex('</script>')]);print(subprocess.run(['node','--check',W2+'chk.mjs'],capture_output=True,text=True).stderr[:900] or 'syntax ok')
