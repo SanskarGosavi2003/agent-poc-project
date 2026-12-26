@@ -58,3 +58,9 @@ description: Checkpoints every road in the Malad 3D page must pass, from first p
 - Painted walls are `plain`; bare stained concrete is `conc`. Shop interiors must stay dark, awnings must throw shade, whites must look white.
 - Get building heights from the lean of the walls in the overhead picture (about 0.18 m east and 0.30 m south per metre of height in close_se.jpg; measure it again for every other picture).
 - Add the finished stretch to `DONE` so that no generated grass or lamp stands in it, and look at the stretch at 13:00, 17:30 and 20:30.
+
+## Night and goods
+- Look at every new stretch at 21:00 as well as by day: open shops glow, light falls on the pavement, shut shops stay dim, trees and compounds stay dark.
+- Goods must read as packets, bottles, jars, clothes or sweets from 5 m, never as plain blocks. Glass in front of goods is `clear`, not `gl`.
+- Compare at the street camera's angle (51.8 degrees vertical) from the same spot; a wider view hides mistakes in size.
+- Make sure the pictures are new: delete the old renders first and stop if the build failed.

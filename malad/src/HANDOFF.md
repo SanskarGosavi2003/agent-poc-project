@@ -96,3 +96,14 @@ All knobs in LT (also window.__city.LT): sun nearly overhead and a little north 
 - lt.sh + lightcmp.js/.py: builds, renders views_df.txt under the settings in work/lv.json and compares brightness levels and colour with the street pictures. Pictures: levels 18 45 76 126 165 191 223, RGB 119 123 115; page after up73: 14 37 86 138 175 199 214, RGB 131 128 120. Do not judge light by eye alone.
 - bld.sh builds and fails loudly; speed.js times frames of two page files (up73 costs under 3 percent).
 - Leaves pass sunlight; plaster is scanned less strongly; use kind 'plain' for painted walls, 'conc' only for bare stained concrete.
+
+## up74: lit shops, better goods, paved edges; Daftary Road north side x 1203-1266
+- Night: every `rowKit` row lights itself. `lay` marks pieces deeper than 0.3 m and lower than 4.4 m as shop interiors (0.8), boards 0.4, the rest of the front 0.14; plain goods inside the shop line go to the `lit` material; interiors at least 1 m wide throw a warm patch on the ground (`glowM`). Glass (`win`) is lit at random. `dark:1` in the row options turns it all off (trees, compounds, houses without shops).
+- `clear` is see-through glass for sweet cases and shop windows; `gl` stays opaque, so never put `gl` in front of a painted interior.
+- STKIT: `shelf` paints runs of packets, bottles and jars with labels and shade; `strips` hangs sachets; `jewel` paints necks, chains and ring trays.
+- `paved()`: map of finished roads made from DONE and Khandwala Lane; the ground there is worn concrete, not earth. Adding a DONE strip is enough.
+- New stretch: Ellora gate, wall and lane trees; chawl row (building 21039) Amar Fashion to Jai Shree Ram Dugdhalay; low row (21058) vada pav counter to Rashmin. Fronts, boards, wall and trees seen in street views; roofs behind the ridge, backs and the lane side past the first metres are estimated. Phone numbers and tax numbers on boards left out.
+- A sheet is 1024 px high: at K px per metre nothing above 1024/K metres can be painted (K 200: 5.1 m, K 148: 6.9 m).
+- Compare with view angle 51.8 (vertical), which is the street camera's; 80 is far too wide.
+- Next: north side from x 1270 (new grey glass building behind black granite posts, building 21080, its drive and steps), then the south side x 1222-1270 at Shivaji Chowk, then on to x 1610; west of x 1126 after that.
+- Checks on up74: same as up73 except traffic overlaps 3 (was 0): brief brushes at the junctions near (1412,-213), (1418,-240) and (1188,-266), away from this stretch; the test is seeded, and the new rows shift the random traffic. To fix: vehicles giving way where lanes cross. Frame time unchanged (42/45/48 ms).
