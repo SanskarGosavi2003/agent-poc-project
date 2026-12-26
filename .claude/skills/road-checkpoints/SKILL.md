@@ -52,3 +52,9 @@ description: Checkpoints every road in the Malad 3D page must pass, from first p
 - [ ] `streets.json` stretch marked done; HANDOFF lists what was seen, what is estimated, what is open.
 - [ ] Commit and push to the working branch; read the live version, publish over it, run `host.py`.
 - [ ] Show own renders (never the reference pictures) and say what is estimated. Then start the next road without waiting.
+
+## Light and heights (added 2026-12-26)
+- Compare the light by numbers: put the road's street views in `malad/work/views_*.txt`, run `bash lt.sh a` in malad/src. The middle level and the red/green/blue means should be within about 15 of the pictures. If one road is off, suspect its materials (too stained, too dark) before touching the map-wide light in up73.
+- Painted walls are `plain`; bare stained concrete is `conc`. Shop interiors must stay dark, awnings must throw shade, whites must look white.
+- Get building heights from the lean of the walls in the overhead picture (about 0.18 m east and 0.30 m south per metre of height in close_se.jpg; measure it again for every other picture).
+- Add the finished stretch to `DONE` so that no generated grass or lamp stands in it, and look at the stretch at 13:00, 17:30 and 20:30.

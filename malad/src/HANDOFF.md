@@ -85,3 +85,14 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - south.sh compares with the pictures. fit.py shows where ground points in a picture land for each possible camera spot.
 - Known fault: vehicles turn too sharply (up to 3.48 rad/s, 4 to 6 sudden jumps a run) on bends outside the lane, worst near (1320,-550). turnwhere.js lists the places. The number changes with how traffic is dealt out, so compare places, not only the maximum.
 - Still open in the lane: z -207 to Daftary Road on the east, a strip of brick by the reading room, tree crowns too thin.
+
+## up72: Daftary Road, south side x 1137-1218
+Shailesh Niwas (Ratna Shaila, Manubhai, Jain Dugdhalay, dental boards, side on Subhash Lane), Rupshri lane, Sethia Darshan with both gateways, Centre Plaza on its six steps, planted divider with twin lamps. South fronts face north: left end = EAST.
+- Sethia Darshan is a tower of about 63 m straight on the road (its walls lean +0.18 x, +0.30 z per metre of height in the overhead picture close_se.jpg; base = roof corner minus lean x height). Pool on the roof. Centre Plaza by the same measure is about 28 m. Use this lean to get heights of other buildings.
+- DONE = strips where nothing generated may stand (grass, moved lamps). Add one strip [x0,z0,x1,z1,half width] for every finished road.
+- Estimated: Sethia's upper front windows, Centre Plaza's curved east end and backs, first floor above about 7 m on Shailesh Niwas, Subhash Lane shop boards other than Jain Dugdhalay and the dental clinic.
+## up73: daylight of the whole map
+All knobs in LT (also window.__city.LT): sun nearly overhead and a little north (as in the pictures), sky, bounce, haze, exposure, ACES film curve, contrast, white balance, wide occlusion. Night and dusk keep their old look (everything fades with LT.day).
+- lt.sh + lightcmp.js/.py: builds, renders views_df.txt under the settings in work/lv.json and compares brightness levels and colour with the street pictures. Pictures: levels 18 45 76 126 165 191 223, RGB 119 123 115; page after up73: 14 37 86 138 175 199 214, RGB 131 128 120. Do not judge light by eye alone.
+- bld.sh builds and fails loudly; speed.js times frames of two page files (up73 costs under 3 percent).
+- Leaves pass sunlight; plaster is scanned less strongly; use kind 'plain' for painted walls, 'conc' only for bare stained concrete.

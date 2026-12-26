@@ -1,0 +1,6 @@
+// bls.js x0 x1 z0 z1 : building outlines of the built page inside a rectangle (index, height, corners in metres); run from malad/work
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const W=process.cwd(),D=W+'/..',N=W+'/node_modules/three/';
+(async()=>{const srv=http.createServer((q,r)=>{const f=D+(q.url=='/'?'/index.html':q.url);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':/html$/.test(f)?'text/html':/webp$/.test(f)?'image/webp':/jpg$/.test(f)?'image/jpeg':'application/json'});r.end(b)})}).listen(0);
+const b=await chromium.launch({args:['--use-angle=metal']}),p=await b.newPage();await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({path:N+r.request().url().split('0.170.0/')[1],contentType:'text/javascript'}));
+await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>window.__city,null,{timeout:60000});
+console.log(await p.evaluate(([a,b,c,d])=>__city.BL.map((q,i)=>[i,q]).filter(([,q])=>{for(let i=0;i<q[5].length;i+=2)if(q[5][i]>a*10&&q[5][i]<b*10&&q[5][i+1]>c*10&&q[5][i+1]<d*10)return 1}).map(([i,q])=>i+' '+JSON.stringify(q).slice(0,330)).join('\n'),process.argv.slice(2).map(Number)));await b.close();srv.close()})().catch(e=>{console.log(e.message.slice(0,400));process.exit(1)})
