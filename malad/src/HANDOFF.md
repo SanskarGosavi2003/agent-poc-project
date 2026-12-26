@@ -52,6 +52,13 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - outl.js + outl.py: page outlines over the overhead picture (best way to find wrong buildings). gridtop.py: metre grid. The overhead has 3.54 px per metre at most. Tall roofs lean about 2 m east and 3 to 4 m south in it. Flyover view is flat here: no 3D buildings, so heights come from street pictures only.
 - Web search for the societies' photos gave nothing usable (2026-12-26).
 
+### up69-up71 (Daftary Road, north side, x 1126-1210)
+- up69 Agrawal Clinic building (J. I. Ethnic Wear, Milan Timber Mart, Suburban Diagnostics) and its two walled side lanes; also removes the random black kerb railings everywhere (nothing supported them). up70 1, Khandwala Shopping Centre (JPC Shroff Sons, Rahul Electronic, New Asia Oil Centre, bag shop, Laxmi Stores, Bleach, Abhyudaya Bank boards) and the lane to the back galli. up71 Ellora Shopping Centre (Bata to R. S. Fruit Supplier).
+- `STKIT(A)` (from up71) holds shared street things: foot, tree, awn, carton, crate, can, tubs, stools, shelf(x0,x1,yLow,yHigh,...), tarp, bars, jaali. Use it on every later row. `shut` takes the colour first. A picture sheet is one canvas: do not `lay` a wall over an area that also carries a board.
+- `road.py` fetches views to one side of a road; `who.js` names what is drawn at a screen point.
+- Estimated: floors above the first, sides, backs, depths.
+- USER 2026-12-26: every single piece on the map at Khandwala Lane's level or better, most important places first.
+
 ### up68 (compounds)
 - Priti Apartment's rear building (4 levels, brown bands, cream piers, sheet eaves) from a photo on NoBroker's page for the society; looked at only. `wall(kind,h,line)` builds a compound wall with plinth, coping, posts and collision and leaves gaps at roads and buildings; `gate`, `cabin`, `pump`, `bench`, `bin`. Lines marked (s) are seen in the overhead, (e) are estimated plot edges. Cabins, pump rooms, benches: places estimated.
 - USER 2026-12-26: search building names online for pictures; build internal compounds and walls wherever they can be worked out.

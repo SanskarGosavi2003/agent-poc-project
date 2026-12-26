@@ -15,7 +15,7 @@ r("for(const p of LAND.plants)TR.push(p);","for(const p of LAND.plants)TR.push(p
 r("solid('conc','#8d6a5e',0,14.4,2.9,9.5,-11.5,-.03);solid('plain','#2a2623',.2,14.2,0,2.9,-11.4,-4.2);","solid('conc','#8d6a5e',0,14.4,2.9,9.5,-6.9,-.03);solid('plain','#2a2623',.2,14.2,0,2.9,-6.8,-4.2);")
 row=r"""
  // ---- backs, ends and roofs of the traced rows
- {const dirt=(k,a)=>'#'+new THREE.Color(k).multiplyScalar(a).getHexString(),shell=(a,b,up,o)=>{const ln=hypot(b[0]-a[0],b[1]-a[1]);let gy=-1e9;for(let k=0;k<=ln;k+=3)gy=max(gy,ter(a[0]+(b[0]-a[0])*k/ln,a[1]+(b[1]-a[1])*k/ln));const F=frame(a[0],a[1],(b[0]-a[0])/ln,(b[1]-a[1])/ln,gy+up),{u0,u1,w0,w1,y0,y1,fh,c,t:tr,roof}=o;let s=o.s??5;const n=()=>{s=s*16807%2147483647;return s/2147483647};
+ let shell;{const dirt=(k,a)=>'#'+new THREE.Color(k).multiplyScalar(a).getHexString();shell=(a,b,up,o)=>{const ln=hypot(b[0]-a[0],b[1]-a[1]);let gy=-1e9;for(let k=0;k<=ln;k+=3)gy=max(gy,ter(a[0]+(b[0]-a[0])*k/ln,a[1]+(b[1]-a[1])*k/ln));const F=frame(a[0],a[1],(b[0]-a[0])/ln,(b[1]-a[1])/ln,gy+up),{u0,u1,w0,w1,y0,y1,fh,c,t:tr,roof}=o;let s=o.s??5;const n=()=>{s=s*16807%2147483647;return s/2147483647};
    const face=k=>{const L=k=='b'||k=='f'?u1-u0:w1-w0,N=Math.round((y1-y0)/fh),H=(y1-y0)/N;
      // p along the wall, d how far it stands out
      const B=(m,cl,p,q,a1,b1,d0,d1)=>k=='b'?F.B(m,cl,u0+p,u0+q,a1,b1,w0-d1,w0-d0):k=='f'?F.B(m,cl,u0+p,u0+q,a1,b1,w1+d0,w1+d1):k=='l'?F.B(m,cl,u0-d1,u0-d0,a1,b1,w0+p,w0+q):F.B(m,cl,u1+d0,u1+d1,a1,b1,w0+p,w0+q);

@@ -33,6 +33,8 @@ description: Checkpoints every road in the Malad 3D page must pass, from first p
 - [ ] Every small galli off the road is built: mouth, width, bend, paving, drain, doors, steps, wires, and the houses along it.
 - [ ] Sources tried for each, in order: overhead picture, street views from other roads and angles, the 3D aerial view, then public photos and listings on the web (reference only, never copied into the page). Write down which source gave what.
 - [ ] Read every building and society name off the boards first, then search each NAME online ("<name> Malad East"): flat and shop listings often show the compound, the back, the gate and the number of floors. NoBroker project pages have had real photos (Priti Apartment: courtyard side and gate). Square Yards pages mostly show stock pictures. Floor counts in listings disagree with each other: trust a count only when a picture agrees.
+- [ ] Take out generated things the pictures do not show on this stretch: railings, street trees, stalls, parked vehicles, grass, name boards.
+- [ ] Order of work across the map: main roads first, then named lanes, then unnamed gallis; nothing is dropped.
 - [ ] Anything no source shows is built plainly to fit its neighbours and listed as estimated.
 
 ## 4. Looking
