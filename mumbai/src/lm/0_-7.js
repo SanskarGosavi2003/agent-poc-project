@@ -4,12 +4,8 @@
  const both=g=>{for(const w of[-1,1])g(w,(p,u,y,v,W,H,D,c)=>f.put(p,u,y,w*v,W,H,D,c,w<0?PI:0))};
  // stepped plinth
  f.put('box',0,-1,0,46.5,1.45,22.5,'#746a58');f.put('box',0,-1,0,45,1.75,21,'#83765f');const B=.75;
- // side halls, solid behind their carved fronts
- for(const s of[-1,1]){f.put('box',s*14.2,0,0,11.8,16,17,st);
-  // stone courses
-  for(let y=1.9;y<10.4;y+=1.06)f.put('box',s*14.2,y,0,11.86,.07,17.06,dk);
-  f.put('box',s*14.2,B,0,12.2,.8,17.5,lt);f.put('box',s*14.2,B+.8,0,12,.25,17.3,dk)}
- both((w,q)=>{for(const s of[-1,1]){const c=s*13.4;
+ // the tall sunk panel of a side bay, on the fronts and (Commons: "Gateway of India from Taj front road") on the short ends
+ const panel=(q,c)=>{
   // the tall sunk panel: raised frame round it, two mouldings
   for(const e of[-1,1]){q('box',c+e*3.45,B+.8,8.6,.42,9,.5,lt);q('box',c+e*3,B+.8,8.52,.2,8.7,.3,dk)}q('box',c,10.1,8.6,7.3,.42,.5,lt);q('box',c,9.85,8.52,6.2,.2,.3,dk);
   for(const e of[-1,1]){q('disc',c+e*2.35,9.2,8.6,.3,.3,.2,lt);q('disc',c+e*2.35,9.2,8.7,.15,.15,.2,dk)}
@@ -19,6 +15,14 @@
   // door: carved square frame, cusped arch, dark inside, strips of pierced stone beside it
   q('box',c,B,8.55,4,4.35,.5,lt);q('box',c,B,8.62,3.5,4.05,.5,st);q('box',c,B,8.7,2.9,3.75,.5,dk);q('rpar',c,B,8.75,2.05,3.35,.45,lt);q('parch',c,B,9.05,2.05,3.35,1,vo);
   for(const e of[-1,1]){q('box',c+e*2.5,B+.9,8.6,.62,7.6,.35,sh);for(let y=1.9;y<9;y+=.62){q('pyr',c+e*2.5,y,8.78,.42,.34,.16,ja);q('box',c+e*2.5,y+.44,8.78,.56,.07,.16,ja)}}
+ };
+ // side halls, solid behind their carved fronts
+ for(const s of[-1,1]){f.put('box',s*14.2,0,0,11.8,16,17,st);
+  // stone courses
+  for(let y=1.9;y<10.4;y+=1.06)f.put('box',s*14.2,y,0,11.86,.07,17.06,dk);
+  f.put('box',s*14.2,B,0,12.2,.8,17.5,lt);f.put('box',s*14.2,B+.8,0,12,.25,17.3,dk)}
+ both((w,q)=>{for(const s of[-1,1]){const c=s*13.4;
+  panel(q,c);
   // heavy cornice on carved brackets
   for(let k=0;k<9;k++){const u=s*(9.35+k*1.27);q('box',u,10.35,8.95,.34,.45,.9,dk);q('box',u,10.7,9.2,.36,.45,1.4,lt);q('box',u,11.05,9.45,.38,.4,1.9,st);q('hemi',u,10.1,8.95,.2,-.25,.2,dk)}
   q('box',s*14.6,11.45,9.4,13.4,.28,2.6,lt);q('box',s*14.8,11.73,9.6,13.8,.2,3.1,dk);q('box',s*14.5,11.93,9.1,13,.3,1.9,st);
@@ -28,7 +32,8 @@
   q('box',s*14.3,14.75,8.75,12.4,.25,.9,dk);q('box',s*14.35,15,8.9,12.8,.28,1.3,lt);q('box',s*14.2,15.28,8.45,12,.35,.5,st);for(let k=0;k<20;k++)q('box',s*(8.6+k*.6),15.6,8.45,.42,.62,.34,k%2?dk:st);q('box',s*14.2,16.2,8.45,12,.12,.5,dk)}});
  for(const s of[-1,1]){// short ends: three arches, the same bands carried round
   const e=(p,y,v,o,W,H,D,c)=>f.put(p,s*(20.1+o),y,v,W,H,D,c,s*PI/2);
-  for(const v of[-5.4,0,5.4]){e('rpar',B,v,.1,3,7.4,.4,lt);e('parch',B,v,.36,3,7.4,1,vo);e('box',4.4,v,.4,2.9,.3,.3,lt);for(let k=-4;k<=4;k++)e('box',4.7,v+k*.31,.42,.08,k%4==0&&k?1.7:3,.1,ja);for(let k=0;k<8;k++)e('box',4.8+k*.33,v,.44,2.7-k*k*.03,.08,.1,ja)}
+  panel((p,u,y,v,W,H,D,c)=>e(p,y,u,v-8.5,W,H,D,c),0);
+  e('box',13.25,0,.08,6.6,1.25,.3,sh);for(let k=0;k<12;k++){const v=-3.02+k*.55;e('onion',13.32,v,.26,.2,.62,.1,ja);e('pyr',13.95,v,.26,.4,.45,.12,ja);e('disc',13.6,v+.27,.24,.12,.12,.12,ja)}
   for(let k=0;k<13;k++){const v=-7.8+k*1.3;e('box',10.35,v,.35,.34,.45,.9,dk);e('box',10.7,v,.6,.36,.45,1.4,lt);e('box',11.05,v,.85,.38,.4,1.9,st)}e('box',11.45,0,.8,19.6,.28,2.6,lt);e('box',11.73,0,1,20.6,.2,3.1,dk);e('box',11.93,0,.5,18.8,.3,1.9,st);
   e('box',14.75,0,.2,17.8,.25,.9,dk);e('box',15,0,.3,18.4,.28,1.3,lt);for(let k=0;k<28;k++)e('box',15.6,-8.2+k*.6,-.1,.42,.62,.34,k%2?dk:st)}
  // the middle: great arch right through, vaulted passage
@@ -58,23 +63,60 @@
  for(const[a,b]of[[-25,-3.4],[3.4,25]])for(const[c,d]of[[-55,-33],[-85,-61]]){flat(1,.12,sq(a,c,b,d));const e=(u,v,w,D)=>{f.put('box',u,0,v,w,.62,D,'#8b7f6a');f.put('box',u,.62,v,w+.12,.1,D+.12,'#b5a88e')};for(const v of[c,d])e((a+b)/2,v,b-a,.35);for(const u of[a,b])e(u,(c+d)/2,.35,d-c);f.put('hemi',(a+b)/2,.1,(c+d)/2,2.6,.9,2.6,'#46632f');f.put('cyl',(a+b)/2,.1,(c+d)/2,3.1,.35,3.1,'#8c5a3c')
   for(const v of[c+3,d-3])palm(...at(a<0?a+1.6:b-1.6,v))}
  const L=FR(-1144,493,0);for(let i=0;i+1<shore.length;i++){const[a,b]=shore[i],[c,d]=shore[i+1],l=Math.hypot(c-a,d-b),r=-Math.atan2(d-b,c-a),x=(a+c)/2+1144,z=(b+d)/2-493;L.put('box',x,-2.5,z,l+.5,3.55,.75,'#6d675c',r);L.put('box',x,1.05,z,l+.7,.16,.95,'#99917f',r);for(let k=2;k<l-1;k+=3){const t=k/l;L.put('box',a+(c-a)*t+1144,1.2,b+(d-b)*t-493,.42,.35,.42,'#7d766a',r)}}
- for(const[u,v]of[[-32,-20],[32,-20],[-32,-45],[32,-45],[-32,-70],[32,-70],[-14,-26],[14,-26],[-58,-15],[-70,-38]]){f.put('cyl',u,0,v,.2,.9,.2,'#2c3330');f.put('cyl',u,.9,v,.08,4.2,.08,'#2c3330');f.put('box',u,4.7,v,1.5,.08,.08,'#2c3330');for(const e of[-.75,.75])f.put('hemi',u+e,4.35,v,.26,.4,.26,'#f3f0e2')}
+ for(const[u,v]of[[-32,-20],[32,-20],[-32,-45],[32,-45],[-32,-70],[32,-70],[-14,-26],[14,-26],[-58,-15],[-70,-38]]){f.put('oct',u,0,v,.32,.5,.32,'#23292a');f.put('cyl',u,.5,v,.13,.9,.13,'#23292a');f.put('cyl',u,1.4,v,.07,3.4,.07,'#23292a');for(let i=0;i<4;i++){const a=i*PI/2,x=u+sin(a)*.62,z=v+cos(a)*.62;f.rod([u,4.3,v],[x,4.75,z],.035,'#23292a');f.put('oct',x,4.75,z,.15,.42,.15,'#f3f0e2');f.put('cone',x,5.17,z,.2,.22,.2,'#23292a')}f.put('oct',u,4.8,v,.17,.5,.17,'#f3f0e2');f.put('cone',u,5.3,v,.23,.3,.23,'#23292a')}
+ for(const s of[-1,1])for(let k=0;k<16;k++){const u=-26+k*3.47;if(s<0&&Math.abs(u)<7)continue;const v=s*14.2;f.put('cyl',u,0,v,.09,1,.09,'#23292a');if(k<15&&!(s<0&&Math.abs(u+3.47)<7)){f.rod([u,.92,v],[u+1.73,.62,v],.03,'#d8d3c4');f.rod([u+1.73,.62,v],[u+3.47,.92,v],.03,'#d8d3c4')}}
+ // the promenade south along the Taj: stone paving, wall on the water, lamps
+ flat(0,0,[[-1244.3,511.8],[-1410.1,890.6],[-1416,888],[-1250,509]]);{const a=[-1244.3,511.8],b=[-1410.1,890.6],l=Math.hypot(b[0]-a[0],b[1]-a[1]),r=-Math.atan2(b[1]-a[1],b[0]-a[0]),P=t=>[a[0]+(b[0]-a[0])*t+1144,a[1]+(b[1]-a[1])*t-493];for(let i=0;i<20;i++){const[x,z]=P((i+.5)/20);L.put('box',x,-2.5,z,l/20+.1,3.55,.75,'#6d675c',r);L.put('box',x,1.05,z,l/20+.1,.16,.95,'#99917f',r)}for(let k=6;k<l;k+=24){const[x,z]=P(k/l);L.put('cyl',x-1.6,0,z-.7,.17,.9,.17,'#2c3330');L.put('cyl',x-1.6,.9,z-.7,.07,4.2,.07,'#2c3330');L.put('hemi',x-1.6,5,z-.7,.3,.45,.3,'#f3f0e2')}}
  // launches: white hull with a red band, tyres, lower cabin, open upper deck under a canopy
  const boat=(x,z,a,k)=>{const b=FR(x,z,a),W='#e9e7df',R=['#b5342c','#1f5f8b','#2f7a4f'][k%3];b.put('box',0,.35,0,3.6,1.15,11,W);b.put('pyr',0,.35,6.6,3.4,1.15,4.6,W);b.put('box',0,1.35,0,3.72,.22,11.1,R);b.put('box',0,.3,0,3.5,.3,10.6,R);b.put('box',0,1.5,-.6,2.9,1.75,7.4,W);for(let i=-3;i<=3;i++)for(const s of[-1,1]){b.put('box',s*1.47,2.1,-.6+i*1.02,.06,.75,.75,'#27323a');b.put('disc',s*1.88,1,i*1.45,.34,.34,.16,'#1b1b1c',PI/2)}b.put('box',0,3.25,-.5,3.5,.14,8.6,W);for(const s of[-1,1]){b.put('box',s*1.7,4,-.5,.05,.06,8.4,R);b.put('box',s*1.7,3.65,-.5,.04,.05,8.4,R);for(let i=0;i<6;i++)b.put('cyl',s*1.65,3.35,-4.5+i*1.6,.045,2,.045,W)}b.put('box',0,5.3,-.5,3.6,.1,8.8,k%2?'#d9d4c4':R);b.put('box',0,3.4,2.6,1.7,1.5,1.3,W);b.put('cyl',0,5.3,1.5,.04,2.4,.04,W);b.put('box',.32,7.1,1.5,.6,.38,.03,['#e88b2c','#c8322b','#2d66a8'][k%3])};
  [[-28,24,.4],[-23,26,.4],[-17,27,.45],[27,22,-.3],[33,20,-.3],[39,19,-.25],[34,33,.1],[-36,30,.3],[-34,46,1],[-10,42,1.4],[12,48,1.2],[50,30,.6],[-62,52,1.3],[30,70,.9],[-20,78,1.5],[70,58,.4]].forEach(([u,v,a],k)=>{const[x,z]=at(u,v);boat(x,z,.649+a,k)});
 }
-{name('Taj Mahal Palace');hide(-1372,408,-1238,588);const f=FR(-1270,518,1.15),st='#b9ab93',tr='#e6dcc6',rf='#a4523f',o={step:3.4,w:1.7};
- f.block(-68,34,-20,0,0,25,6,st,tr,o);f.block(-68,-48,-62,-20,0,24,6,st,tr,o);f.block(14,34,-62,-20,0,24,6,st,tr,o);
- for(const u of[-68,-40,6,34])f.turret(u,0,3.2,0,30,'dome',5.2,st,tr,rf);for(const u of[-68,34])f.turret(u,-20,2.8,0,29,'dome',4.6,st,tr,rf);
- for(const[a,b]of[[-64,-44],[-36,-27],[-7,2],[10,30]]){f.put('hip',(a+b)/2,26,-10,b-a,5,17,rf);for(let i=0;i<5;i++)for(let u=a+2.5;u<b;u+=3.4){f.put('box',u,5+i*4.17,.65,2.6,.18,1.3,tr);f.put('box',u,5.2+i*4.17,1.2,2.6,.9,.1,'#8b7f6c')}}
- // middle bay and the great dome
- f.block(-29,-5,-24,2.5,0,30,7,st,tr,o);for(const[u,v]of[[-29,2.5],[-5,2.5],[-29,-24],[-5,-24]])f.turret(u,v,2,30,6,'dome',3.4,st,tr,rf);
- f.put('oct',-17,30,-11,10,6,10,st);f.put('oct',-17,35.8,-11,10.6,.6,10.6,tr);for(let i=0;i<8;i++){const a=i*PI/4+PI/8;f.row(-17+sin(a)*9.2,-11+cos(a)*9.2,a,5.6,31,1.6,3.6,2,tr)}f.put('dome',-17,36.4,-11,9.6,15,9.6,rf);for(let i=0;i<8;i++){const a=i*PI/4;for(let k=0;k<7;k++){const t=k/7,R=9.7*(1.02-t*t*.98);f.put('box',-17+sin(a)*R,36.5+15*t,-11+cos(a)*R,.5,2.3,.5,tr,a)}}
- f.put('oct',-17,51,-11,1.9,4,1.9,tr);f.put('onion',-17,55,-11,2,3,2,rf);f.put('cone',-17,57.8,-11,.2,4,.2,tr);
- for(let u=-66;u<34;u+=3.3)f.put('box',u,3.7,2.1,.25,.2,2.6,tr);f.put('box',-17,3.9,1.8,100,.18,3.4,'#cfc4ae');
- // the tower of 1973 beside it, with its rows of pointed balconies
- {const c='#d8cfbd',n=21;f.put('box',55,-1,-14,30,78,24,c);f.put('box',55,-1,-10,38,14,34,c);f.put('box',55,12.8,-10,39,.7,35,tr);for(let i=0;i<n;i++){const y=14+i*3;for(const[r,L,U,V]of[[0,30,55,-2],[PI,30,55,-26],[PI/2,24,70,-14],[-PI/2,24,40,-14]])f.row(U,V,r,L-.6,y,2.1,2.5,round_(L/3),tr,{p:1})}f.put('box',55,77,-14,31.5,1.2,25.5,tr);f.put('box',55,78,-14,18,4,12,c);f.row(55,7,0,36,2,3.6,8,7,tr,{p:1})}
- function round_(x){return Math.round(x)}}
+{/* Taj Mahal Palace: sea front read off Wikimedia Commons "Taj Mahal Palace Hotel Seaside View.jpg" (order and number of bays, storeys, colours), fitted to the mapped outline (111 m of front). Heights scaled from the same photo. Sides carry the same bays; the back is plain */
+ name('Taj Mahal Palace');hide(-1372,408,-1238,588);const A0=1.147,f=FR(-1270,518,A0),S=FR(-1296.7,583.4,A0-PI/2),st='#6f675a',cr='#cbb688',c2='#b39d70',rf='#8c4236',dm='#9c342d',wf='#d9d4c4',gl='#39444b',dk='#2b2723';
+ // body and roofs
+ f.put('box',-15,-1,-10.7,111,32,26.6,st);f.put('box',-57.2,-1,-46,27,32,53,st);f.put('box',-15,-1,-10.6,111.6,1.9,27.2,'#5d564b');f.put('hip',-15,31,-10.7,109,4.6,24,rf);f.put('hip',-57.2,31,-47,24.5,4.6,50,rf);
+ // one window: cream surround, white frame, dark glass; round-headed or square
+ const win=(q,u,y,w,h,r=1)=>{q(r?'rarch':'box',u,y,.06,w+.5,r?h+.3:h+.45,.3,cr);if(r)q('arch',u,y,.2,w,h,1,wf);else q('box',u,y,.12,w,h,.32,wf);const n=w>1.7?3:2,W=(w-.12*(n+1))/n;for(let i=0;i<n;i++)q('box',u+(i-(n-1)/2)*(W+.12),y+.12,.2,W,h*(r?.62:.9),.34,gl)};
+ const bal=(q,u,y,L,d)=>{q('box',u,y-.22,d/2,L,.22,d,cr);q('box',u,y+.85,d-.08,L,.13,.18,cr);const n=Math.max(3,Math.round(L/.42));for(let i=0;i<n;i++)q('box',u-L/2+(i+.5)*L/n,y,d-.08,.13,.86,.12,cr)};
+ // an ordinary bay: arcade, a pair of arched windows, three oriels one above the other each under its own tiled hood, an arched window, the attic with a small gable
+ const bay=(q,u,p)=>{q('rarch',u,0,.1,p*.76,4.35,.5,cr);q('arch',u,0,.3,p*.76,4.35,1,dk);
+  for(const e of[-1,1])win(q,u+e*p*.2,5.5,1.25,2.7);bal(q,u,5.35,p*.86,.75);
+  for(let k=0;k<3;k++){const y=9.9+k*4.55;for(const e of[-.9,.9]){q('box',u+e,y-.9,.4,.22,.5,.8,c2);q('box',u+e,y-.45,.55,.22,.45,1.1,cr)}q('box',u,y,.75,2.7,2.95,1.5,cr);q('box',u,y,.78,2.9,.18,1.66,c2);for(let i=-1;i<2;i++)q('box',u+i*.8,y+1.15,1.38,.62,1.5,.3,gl);for(let i=-1;i<2;i++)q('box',u+i*.8,y+.3,1.4,.62,.65,.24,c2);for(const e of[-1,1])q('box',u+e*1.36,y+1.15,.75,.06,1.5,.85,gl);q('hip',u,y+2.95,.75,3.5,.85,2.5,rf);for(const e of[-1,1])q('box',u+e*p*.38,y+.9,.1,.5,1.7,.3,wf)}
+  win(q,u,23.7,1.9,2.7);q('gab',u,27.1,.5,2.6,.9,1.1,cr);for(let i=-1;i<2;i++)q('box',u+i*p*.3,28.85,.12,p*.2,1.5,.35,gl);q('gab',u,30.9,.1,2.9,1.7,.9,cr);q('cone',u,32.4,.1,.12,1.3,.12,dk)};
+ // courses that run along a whole front
+ const bands=(q,u,L)=>{for(const[y,h,d,c]of[[4.75,.32,.7,cr],[8.9,.22,.35,c2],[23,.28,.5,cr],[27.95,.3,1,cr],[30.55,.45,1.3,cr]])q('box',u,y,.1,L,h,d,c);q('box',u,28.25,.5,L,.6,.12,cr);for(let y=6;y<27;y+=1.45)q('box',u,y,.02,L,.09,.12,'#7d735f')};
+ const F=(o,v=2.6)=>(p,u,y,w,W,H,D,c,r=0)=>o.put(p,u,y,v+w,W,H,D,c,r),q=F(f),s=F(S,0);
+ for(const[a,b]of[[-50.5,-23.5],[-6.5,20.5]]){const p=(b-a)/6;bands(q,(a+b)/2,b-a);for(let i=0;i<6;i++)bay(q,a+(i+.5)*p,p)}
+ // open loggias next to the corner towers: big glazed arches below, four tiers of cream balconies, gable on top
+ for(const u of[-56.6,26.8]){q('box',u,0,.35,11.6,31.6,.9,st);bands((...z)=>{z[3]+=.5;q(...z)},u,11.6);for(const e of[-1,1]){const x=u+e*2.75;q('rarch',x,0,.9,4.5,4.4,.5,cr);q('arch',x,0,1.1,4.5,4.4,1,dk);q('rarch',x,5.4,.9,4.1,3.3,.4,cr);q('arch',x,5.4,1.05,4.1,3.3,1,'#2f6f86');for(let i=-1;i<2;i++)q('box',x+i*.95,5.4,1.12,.14,2.9,1.05,wf)}
+  for(let k=0;k<5;k++){const y=9.7+k*4.3;q('box',u,y,.95,5.8,3.3,.5,k?'#332d27':st);if(!k)for(let i=-1;i<2;i++)win((...z)=>{z[3]+=.9;q(...z)},u+i*2,y+.2,1.35,2.5);else{bal((...z)=>{z[3]+=.7;q(...z)},u,y,6.3,1.5);for(let i=0;i<5;i++)q('box',u-3+i*1.5,y,2.05,.2,3.4,.2,cr);for(let i=0;i<4;i++)q('rarch',u-2.25+i*1.5,y+2.1,2.05,1.25,1.05,.16,cr);q('box',u,y+3.3,1.4,6.5,.3,1.6,cr)}for(const e of[-1,1])win((...z)=>{z[3]+=.75;q(...z)},u+e*4.5,y+.2,1.4,2.5,k%2)}
+  q('gab',u,31.4,1,7.4,3.4,1.6,cr);q('gab',u,31.6,1.2,5.4,2.4,1.6,rf);q('cone',u,34.6,1,.14,1.7,.14,dk)}
+ // the middle: three bays, tall traceried window, gable
+ {const u=-15;q('box',u,0,.5,17.4,35,3.2,st);const m=(...z)=>{z[3]+=2.1;q(...z)};bands(m,u,17.4);for(const e of[-1,0,1]){const x=u+e*5.5;m('rarch',x,0,.1,4.4,4.4,.5,cr);m('arch',x,0,.3,4.4,4.4,1,dk);m('box',x,5.3,.1,4.3,3.3,.3,cr);for(let i=-1;i<2;i++)m('box',x+i*1.3,5.6,.2,1.1,2.6,.3,gl);
+   for(let k=0;k<4;k++){const y=9.7+k*4.4;if(!e&&k==3)continue;for(const i of e?[-.95,.95]:[-1.35,0,1.35])win(m,x+i,y+.3,1.1,2.6);bal(m,x,y,4.7,1.1)}m('box',x+(e||1)*2.75,5,.2,.55,26,.6,c2)}
+  m('rpar',u,22.6,.15,4.9,7.6,.4,cr);m('parch',u,22.6,.4,4.9,7.6,1,wf);for(const i of[-1.35,0,1.35])m('parch',u+i,22.7,.55,1.1,i?4:5.4,1,gl);m('disc',u,28.3,.75,.6,.6,.3,gl);bal(m,u,22.5,5.4,1.2);
+  m('gab',u,33.4,-.6,8,4.2,2,cr);m('gab',u,33.8,-.35,5.6,2.7,2,st);for(const e of[-1,1]){m('hip',u+e*6.3,34.6,-1,5.4,3,5,rf);m('box',u+e*6.3,31.6,-.8,4.6,3,4,cr);for(let i=-1;i<2;i++)m('box',u+e*6.3+i*1.3,32.2,1.25,.95,1.7,.2,gl)}}
+ // drum, great dome, lantern and four small domed turrets
+ {const u=-15,v=-9;f.put('box',u,31,v,21,6,21,st);f.put('hip',u,36.8,v,23,3.4,23,rf);f.put('oct',u,37.6,v,9.2,11,9.2,st);for(const[y,R,h]of[[39,9.6,.4],[44.8,9.5,.3],[47.6,9.9,.5],[48.1,10.3,.35]])f.put('oct',u,y,v,R,h,R,cr);
+  for(let i=0;i<8;i++){const a=i*PI/4+PI/8;f.row(u+sin(a)*8.55,v+cos(a)*8.55,a,6.2,40.2,1.45,4,3,cr,{g:gl});for(const e of[-1,1])f.put('cyl',u+sin(a)*8.8+cos(a)*3.3*e,39,v+cos(a)*8.8-sin(a)*3.3*e,.3,8.8,.3,cr)}
+  f.put('dome',u,48.4,v,8.2,11,8.2,dm);for(let i=0;i<8;i++){const a=i*PI/4;let P=null;for(let k=0;k<=8;k++){const g=k/8*PI/2*.96,p=[u+sin(a)*8.26*cos(g),48.4+11.05*sin(g),v+cos(a)*8.26*cos(g)];if(P)f.rod(P,p,.13,'#a8433b');P=p}}
+  f.put('oct',u,58.8,v,1.9,.6,1.9,cr);f.put('oct',u,59.4,v,1.15,3.6,1.15,gl);for(let i=0;i<8;i++){const a=i*PI/4;f.put('cyl',u+sin(a)*1.45,59.4,v+cos(a)*1.45,.16,3.6,.16,cr)}f.put('oct',u,63,v,2,.45,2,cr);f.put('onion',u,63.4,v,1.6,2.6,1.6,dm);f.put('cone',u,65.7,v,.16,3,.16,cr);
+  for(const a of[-1,1])for(const b of[-1,1]){const x=u+a*8.6,z=v+b*8.6;f.put('oct',x,36,z,2.4,9.8,2.4,st);for(let i=0;i<8;i++){const g=i*PI/4+PI/8;f.row(x+sin(g)*2.2,z+cos(g)*2.2,g,.1,40.6,.95,3.3,1,cr,{g:gl})}for(const y of[39.6,44.8,45.8])f.put('oct',x,y,z,2.75,.35,2.75,cr);f.put('dome',x,46.1,z,2.35,3.4,2.35,dm);f.put('cone',x,49.3,z,.18,2.6,.18,cr)}}
+ // round corner towers: shaft, balcony on brackets, tall upper arcade, ribbed onion dome, gilt spike
+ for(const[u,v]of[[-67.4,-.4],[37.2,-.4]]){const c=(y,R,h,k)=>f.put('cyl',u,y,v,R,h,R,k),ring=(n,y,R,w,h,k)=>{for(let i=0;i<n;i++){const a=(i+.5)*2*PI/n;f.row(u+sin(a)*R,v+cos(a)*R,a,.1,y,w,h,1,cr,{g:k??gl})}};
+  c(-1,5.4,16.5,st);for(const y of[4.75,9,13.2])c(y,5.6,.32,cr);ring(10,.1,5.15,2.1,4.1,dk);ring(12,5.5,5.2,1.35,2.6);ring(12,9.8,5.2,1.25,2.4);
+  c(14.7,5.7,.5,c2);c(15.2,6.1,.5,cr);c(15.7,6.4,.35,cr);for(let i=0;i<44;i++){const a=i*2*PI/44;f.put('box',u+sin(a)*6.2,16.05,v+cos(a)*6.2,.16,.95,.14,cr,a)}for(let i=0;i<16;i++){const a=(i+.5)*2*PI/16;f.put('box',u+sin(a)*6.2,17,v+cos(a)*6.2,2.5,.15,.22,cr,a)}
+  c(15.5,4.3,13,st);ring(10,16.6,4.1,1.2,2.6);ring(10,21,4.1,1.1,2.4);for(const y of[20,24.3])c(y,4.5,.28,cr);c(25.2,4.7,.4,cr);c(25.6,4,6.6,cr);ring(10,26.4,3.85,1.4,4.4);c(31.6,4.6,.4,cr);c(32,4.9,.35,c2);
+  const D=[[4.05,.75],[4.45,.8],[4.6,.8],[4.45,.8],[4.05,.75],[3.4,.65],[2.5,.55],[1.5,.45]];let y=32.35;for(const[R,h]of D){c(y,R,h,dm);c(y+h-.1,R+.07,.1,'#b04a40');y+=h}c(y,.8,.4,cr);f.put('onion',u,y+.3,v,.6,1,.6,cr);f.put('cone',u,y+1.1,v,.2,3.6,.2,'#c9a24a')}
+ // south side, 75 m back from the sea: the same bays; a round tower at its far end
+ bands(s,-39,62);for(let i=0;i<11;i++)bay(s,-67.5+i*5.65,5.65);S.turret(-73.5,-1.6,3.6,0,30,'dome',5,st,cr,dm);
+ // back and court sides: plain rows
+ f.block(-43.6,40.4,-24.2,-23.6,0,30.6,7,st,cr,{sides:'b',step:4.2,w:1.7,para:0});f.block(-43.8,-43.2,-72,-24.5,0,30.6,7,st,cr,{sides:'r',step:4.2,w:1.7,para:0});f.block(-70,-44,-72.9,-72.3,0,30.6,7,st,cr,{sides:'b',step:4.2,w:1.7,para:0});f.block(40,40.6,-23,-3,0,30.6,7,st,cr,{sides:'r',step:4.2,w:1.7,para:0});
+ // the tower of 1973 beside it: pale, rows of pointed windows, tall open arches at the foot, flaring crown
+ {const c='#cfc4b0',c3='#e0d6c3',U=60.5,V=-13;f.put('box',U,-1,V,19,76,22,c);f.put('box',43+14.5,-1,-38,29,14,46,c);f.put('box',57.5,12.6,-38,30,.7,47,c3);f.put('box',U,-1,-3,19.6,11,8,c);f.put('box',U,9.6,-2.6,20.6,.8,9,c3);for(let i=0;i<5;i++){q('rpar',U-7.6+i*3.8,.1,-1.5,2.9,8.4,.4,c3);q('parch',U-7.6+i*3.8,.1,-1.3,2.9,8.4,1,gl)}
+  for(let i=0;i<19;i++){const y=12.4+i*3.12;for(const[r,L,a,b,n]of[[0,18.6,U,V+11,6],[PI,18.6,U,V-11,6],[PI/2,21.6,U+9.5,V,7],[-PI/2,21.6,U-9.5,V,7]]){f.row(a,b,r,L,y,1.75,2.35,n,c3,{p:1,g:gl});f.put('box',a+sin(r)*.35,y-.35,b+cos(r)*.35,L,.22,.8,c3,r)}}
+  for(const[r,L,a,b,n]of[[0,18.6,U,V+11,6],[PI,18.6,U,V-11,6],[PI/2,21.6,U+9.5,V,7],[-PI/2,21.6,U-9.5,V,7]])f.row(a,b,r,L,71.6,2,3.2,n,c3,{p:1,g:gl});for(let k=0;k<4;k++)f.put('box',U,75+k*.7,V,19.6+k*1.1,.7,22.6+k*1.1,k%2?c:c3);f.put('box',U,77.8,V,10,3.6,9,c)}
+}
 {name('BMC Headquarters');hide(-1202,-1625,-1108,-1532);const st='#8d8064',tr='#b8ab8c',rf='#6d4a3e',o={p:1,step:3.7,w:1.9};
  {const f=FR(-1113,-1587,1.47);f.block(-34,30,-16,0,0,22,4,st,tr,o);f.put('gab',-2,22,-8,16.6,6,64.5,rf,PI/2);for(const u of[-34,-12,10])f.turret(u,0,1.7,0,25,'spire',7,st,tr,rf,{p:1});for(const u of[-23,-1,20]){f.put('gab',u,22,-.4,8,5.5,1.6,st);f.row(u,.5,0,.1,22.6,1.5,3,1,tr,{p:1})}f.put('box',-2,3.9,1.6,64,.3,3.2,tr);for(let u=-33;u<30;u+=3.7)f.put('cyl',u,0,2.9,.25,4,.25,tr)}
  {const f=FR(-1172,-1553.5,-.625);f.block(-33,31,-16,0,0,22,4,st,tr,o);f.put('gab',-1,22,-8,16.6,6,64.5,rf,PI/2);for(const u of[-33,-11,11])f.turret(u,0,1.7,0,25,'spire',7,st,tr,rf,{p:1});for(const u of[-22,0,21]){f.put('gab',u,22,-.4,8,5.5,1.6,st);f.row(u,.5,0,.1,22.6,1.5,3,1,tr,{p:1})}f.put('box',-1,3.9,1.6,64,.3,3.2,tr);for(let u=-32;u<31;u+=3.7)f.put('cyl',u,0,2.9,.25,4,.25,tr)}

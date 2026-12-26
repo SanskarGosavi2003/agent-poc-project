@@ -130,3 +130,7 @@ https://www.mapillary.com/app/?pKey=8444813078974315
 Photos looked at to measure landmarks (none is shown in the game):
 Gateway of India: "Mumbai 03-2016 30 Gateway of India" by A.Savin, Wikimedia Commons, Free Art License
 https://commons.wikimedia.org/wiki/File:Mumbai_03-2016_30_Gateway_of_India.jpg
+Taj Mahal Palace: "Taj Mahal Palace Hotel Seaside View" by SuyogJoshiPhotography, Wikimedia Commons, CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Taj_Mahal_Palace_Hotel_Seaside_View.jpg
+Gateway of India, side: "Gateway of India from Taj front road" by Prateek.urs, Wikimedia Commons, CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Gateway_of_India_from_Taj_front_road.jpg

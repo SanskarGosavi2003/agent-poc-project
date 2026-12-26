@@ -6,8 +6,8 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 
 | # | Place | Status |
 |---|---|---|
-| 1 | Gateway of India | **photo-matched**, plaza first version |
-| 2 | Taj Mahal Palace | rough model |
+| 1 | Gateway of India | **photo-matched**; plaza, sea wall and launches first version |
+| 2 | Taj Mahal Palace | **photo-matched** sea front, promenade; back and 1973 tower rough |
 | 3 | Chhatrapati Shivaji Maharaj Terminus | rough model |
 | 4 | BMC Headquarters | rough model |
 | 5 | Flora Fountain | rough model |

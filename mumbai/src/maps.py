@@ -54,6 +54,9 @@ for f in sorted(os.listdir(P+'/s'))+['0_0.json']:
         if p[0].lower() not in seen and big and len(p[0])>3:seen.add(p[0].lower());names.append([p[0],'Place' if p[1]=='None' else p[1],p[2],p[3],c,r])
     for n,(L,x,z,cl) in best.items():names.append([n,'Road',round(x),round(z),c,r])
     o['p']=pl;s=json.dumps(o,separators=(',',':'),ensure_ascii=False);open(f'{P}/m/{k}.json','w').write(s);tot+=len(s)
+# the 115 important places come first; listings elsewhere that only borrow such a name are dropped
+top=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'places100.json')));tn={q[1].lower() for q in top};tn|={n+', mumbai' for n in tn}
+names=[[q[1],'Famous place',round(q[3]),round(q[4]),*map(int,q[2].split('_'))] for q in top]+[n for n in names if n[0].lower() not in tn]
 s=json.dumps(names,separators=(',',':'),ensure_ascii=False);open(P+'/m/names.json','w').write(s)
 s=json.dumps(OV,separators=(',',':'));open(P+'/m/over.json','w').write(s);print('overview',round(len(s)/1e6,1),'MB')
 print('map files',len(os.listdir(P+'/m')),round(tot/1e6,1),'MB; search list',len(names),round(len(s)/1e6,1),'MB')
