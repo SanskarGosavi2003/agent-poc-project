@@ -8,7 +8,7 @@ M={
 'Chhatrapati Shivaji Maharaj Terminus':('Chhatrapati Shivaji Maharaj Terminus','P','outer long sides and back estimated'),
 'BMC Headquarters':('BMC Headquarters','P','north end mirrored, courtyard side plain'),
 'Regal Cinema':('Regal Cinema','P','back plain'),
-'Flora Fountain':('Flora Fountain','R','very simple'),
+'Flora Fountain':('Flora Fountain','P','back sides and the garden\'s far side estimated'),
 'Bombay High Court':('Bombay High Court','P','Maidan side; north half mirrored, back and courts estimated'),
 'Rajabai Clock Tower':('Rajabai Clock Tower and University Library','P','tower above 24 m; foot and library estimated'),
 'University of Mumbai Fort':('University Convocation Hall','R',''),
