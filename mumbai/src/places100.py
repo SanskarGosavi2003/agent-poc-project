@@ -123,6 +123,8 @@ def spot(a):
     x=(a[1]-72.842)*105250;y=(a[0]-19.1865)*110660;c=round(x/7732);r=round(y/4112);return f'{c}_{r}',x-c*7732,r*4112-y
 H=os.path.dirname(os.path.abspath(__file__))+'/../work/sq/';D={k:{n:json.load(open(H+k+'/'+n+'.json')) for n in('buildings','places','land','base')} for k in S if os.path.isdir(H+k)};O=[];miss=[]
 def cen(o):return sum(o[::2])/len(o[::2])/10,sum(o[1::2])/len(o[1::2])/10
+# where a visitor should arrive, when the middle of the named building faces the wrong street
+FRONT={'Chhatrapati Shivaji Maharaj Terminus':(-1088,-1480)}
 for i,l in enumerate(L):
     n,*p=l.split('|');p=re.compile('|'.join(p),re.I);best=None;sp=spot(NEAR[n]) if n in NEAR else None
     ok=lambda x,z:not sp or hypot(x-sp[1],z-sp[2])<600
@@ -138,6 +140,7 @@ for i,l in enumerate(L):
             if h:
                 h.sort(key=lambda q:len(q[0]));q=h[0];best=(k,q[2],q[3],[],'listing: '+q[0]);break
     if not best and sp:best=(*sp,[],'known spot')
+    if n in FRONT and best:best=(best[0],*FRONT[n],*best[3:])
     if best:O.append([i+1,n,best[0],round(best[1]),round(best[2]),best[3],best[4]])
     else:miss.append(n)
 json.dump(O,open(os.path.dirname(os.path.abspath(__file__))+'/places100.json','w'),ensure_ascii=False,indent=0)

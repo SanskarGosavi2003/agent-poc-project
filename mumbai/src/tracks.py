@@ -91,11 +91,11 @@ const LIFT=new Map,liftAt=(x,z)=>{let m=0,b=15;for(let u=-1;u<2;u++)for(let v=-1
  // the same street over neighbouring tracks is one crossing: all of them climb or none
  const done=new Set;for(const A of XM){if(done.has(A))continue;const K=[A];done.add(A);for(let i=0;i<K.length;i++)for(const B of XM)if(!done.has(B)&&hypot(B.px-K[i].px,B.pz-K[i].pz)<26&&(B.r===K[i].r||B.r[4]==K[i].r[4]&&B.r[4]||B.r[0]==K[i].r[0]||B.r[0]==K[i].r[1]||B.r[1]==K[i].r[0]||B.r[1]==K[i].r[1])){done.add(B);K.push(B)}
   const big=K.some(q=>q.r[2]<5||q.r[2]==5&&q.r[4]),room=min(...K.map(q=>min(9,...q.T.up.map(([s,y])=>y-7+GR*max(0,abs(s-q.s)-14)))));
-  if(big&&room>FT-.6)for(const q of K)(q.T.lf??=[]).push([q.s,min(FT,room),wd(q.r)/2/q.sn+3]);else for(const q of K)cutR.push(q)}
+  if(big&&room>FT-.6)for(const q of K)(q.T.lf??=[]).push([q.s,min(FT,room),wd(q.r)/2/q.sn+3]);else for(const q of K)if(q.r[2]>4)cutR.push(q)/* a through road is never ended: where the line has no room to climb it crosses on the level */}
  for(const T of TRKL)if(T.lf){T.h=T.sl.map(s=>{let m=0;for(const[o,h,w]of T.lf)m=max(m,h-GR*max(0,abs(s-o)-w));return m});for(let k=0;k<6;k++){const H=T.h.slice();for(let i=1;i<H.length-1;i++)T.h[i]=max(H[i]>FT-.65?H[i]:0,(H[i-1]+H[i]*2+H[i+1])/4)}}
  // yard tracks beside a raised line rise with it at that street
  // lanes meeting a line low on its bank end there too
- for(const T of TRKL)if(T.h)for(const x of T.x){let i=0;while(T.sl[i+1]<x.s)i++;if(T.h[i]<4.2&&!cutR.some(c=>c.r===x.r&&hypot(c.px-x.px,c.pz-x.pz)<3))cutR.push({...x,T})}
+ for(const T of TRKL)if(T.h)for(const x of T.x){let i=0;while(T.sl[i+1]<x.s)i++;if(T.h[i]<4.2&&x.r[2]>4&&!cutR.some(c=>c.r===x.r&&hypot(c.px-x.px,c.pz-x.pz)<3))cutR.push({...x,T})}
  let ND=0;for(const r of RD)ND=max(ND,r[0],r[1]);const by=new Map;for(const q of cutR)if(!q.r[6]||1)(by.get(q.r)??by.set(q.r,[]).get(q.r)).push(q);const add=[];
  for(const[r,K]of by){const c=r[5],n=c.length/2,sl=[0];for(let i=1;i<n;i++)sl.push(sl[i-1]+hypot(c[2*i]-c[2*i-2],c[2*i+1]-c[2*i-1])/10);const S=K.map(q=>{const i=q.j/2;return sl[i]+(sl[i+1]-sl[i])*q.u}),lo=min(...S)-4.5,hi=max(...S)+4.5,L=sl[n-1],piece=(a,b)=>{const C=[],H=r[6]?[]:0,at=d=>{let i=0;while(i<n-2&&sl[i+1]<d)i++;const t=(d-sl[i])/(sl[i+1]-sl[i]||1);C.push(Math.round(lerp(c[2*i],c[2*i+2],t)),Math.round(lerp(c[2*i+1],c[2*i+3],t)));if(H)H.push(lerp(r[6][i],r[6][i+1],t))};at(a);for(let i=0;i<n;i++)if(sl[i]>a+.5&&sl[i]<b-.5){C.push(c[2*i],c[2*i+1]);if(H)H.push(r[6][i])}at(b);return[C,H]};
   r.cut=1;if(lo>9){const o=r.slice();[o[5],o[6]]=piece(0,lo);o[1]=++ND;o.ix=r.ix;add.push(o)}if(L-hi>9){const o=r.slice();[o[5],o[6]]=piece(hi,L);o[0]=++ND;o.ix=r.ix;add.push(o)}}
