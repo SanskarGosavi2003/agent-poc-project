@@ -231,25 +231,7 @@
 {/* Chhatrapati Shivaji Maharaj Terminus: plan from OpenStreetMap way 107441516 (C-shaped, 103.8 x 73.8 m); heights and widths read off Mapillary street photos (CC BY-SA 4.0) 950444049049796, 462604358289886, 4022237087994910, forecourt off 2165263840312482 and 5559257354163377. The outer long sides repeat the court side's bays and the back is plain: no photo of either yet */
  name('Chhatrapati Shivaji Maharaj Terminus');hide(-1079,-1549,-985,-1430);bare(-1086,-1552,-1034,-1424,1);bare(-1142,-1547,-1079,-1424,3);bare(-1090,-1440,-1040,-1424,3);const A=-1.484,X=-1067.8,Z=-1484,f=FR(X,Z,A),{round:rn,min,max}=Math,at=(u,v)=>[X+u*cos(A)+v*sin(A),Z-u*sin(A)+v*cos(A)];
  const st='#947549',s2='#775d3a',tr='#978d78',gy='#645e50',rd='#7c4c39',rf='#79604f',dm='#69655a',lt='#a59d8a',gl='#2f363c',dk='#17130f',ir='#1b1c1e',go='#c39a3a';
- // a face: a runs along it, b out of it
- const F=(U,V,r=0)=>{const c=cos(r),s=sin(r),P=(p,a,y,b,w,h,d,k,t=0)=>f.put(p,U+a*c+b*s,y,V-a*s+b*c,w,h,d,k,r+t);const q={P,
-  // one pointed light
-  li:(a,y,w,h,g=gl,k=tr)=>{P('rpar',a,y,.02,w,h,.24,k);P('parch',a,y,.12,w,h,1,g)},
-  // two lights and a roundel under one banded arch
-  tw:(a,y,w,h,k=tr)=>{P('rarch',a,y,.02,w+.35,h+.3,.26,rd);P('rarch',a,y,.04,w,h,.3,k);P('arch',a,y,.1,w,h,1,s2);for(const e of[-1,1]){P('parch',a+e*w*.24,y,.2,w*.36,h*.68,1,gl);P('box',a+e*w*.24,y+h*.3,.2,w*.36,.07,.06,lt)}P('disc',a,y+h*.8,.14,w*.17,w*.17,.14,k);P('disc',a,y+h*.8,.2,w*.12,w*.12,.14,gl);P('cyl',a,y,.2,.09,h*.58,.09,k);P('box',a,y-.22,.16,w+.7,.22,.5,k)},
-  // an open gallery: dark arches with banded heads on short columns, a pierced breast wall below
-  ga:(a,y,L,h,n,o={})=>{const w=L/n;for(let i=0;i<n;i++){const t=a+((i+.5)/n-.5)*L;P(o.r?'rarch':'rpar',t,y,.02,w*.8,h,.26,o.k??rd);P(o.r?'arch':'parch',t,y,.1,w*.8,h,1,dk);P('box',t,y,.2,w*.8,h*.24,.12,tr);for(const e of[-.25,0,.25])P('box',t+e*w*.8,y+h*.05,.25,w*.09,h*.13,.08,s2)}for(let i=0;i<=n;i++){const t=a+(i/n-.5)*L;P('cyl',t,y,.26,.13,h*.62,.13,o.c??s2);P('box',t,y+h*.6,.26,.42,.2,.42,tr);P('box',t,y,.26,.4,h*.26,.36,tr)}},
-  // string course with a row of small blocks under it
-  sc:(a,y,L,k=1)=>{P('box',a,y,.1,L,.26,.42*k,tr);const n=rn(L/.62);for(let i=0;i<n;i++)P('box',a+((i+.5)/n-.5)*L,y-.24,.1,.26,.22,.3*k,tr)},
-  // pierced parapet
-  pa:(a,y,L,h=.95)=>{P('box',a,y,.05,L,.2,.34,gy);P('box',a,y+h-.16,.05,L,.17,.38,gy);const n=rn(L/.5);for(let i=0;i<n;i++)P('box',a+((i+.5)/n-.5)*L,y+.18,.05,.2,h-.32,.22,gy)},
-  // steep gable with crockets up both slopes
-  gb:(a,y,w,h,d,k=st,m=0)=>{P('gab',a,y,-d/2+.1,w,h,d,k);const l=Math.hypot(w/2,h);for(const e of[-1,1]){f.rod([U+(a+e*w/2)*c+.12*s,y,V-(a+e*w/2)*s+.12*c],[U+a*c+.12*s,y+h,V-a*s+.12*c],m?.24:.12,gy);for(let i=1;i<m;i++){const t=i/m;P('box',a+e*w/2*(1-t),y+h*t+.12,.1,.16,.55,.2,gy);P('box',a+e*(w/2*(1-t)+.12),y+h*t+.5,.1,.36,.24,.24,gy)}}},
-  // sloping foot buttress
-  bu:(a,y,w)=>{for(let i=0;i<5;i++)P('box',a,-1,.25+.18*(4-i),w,y+1-(4-i)*.75,.4,i%2?lt:tr)}};return q};
- const pin=(u,y,v,R,h,k=gy)=>{f.put('oct',u,y,v,R,h*.4,R,k);f.put('oct',u,y+h*.4,v,R*1.3,h*.05,R*1.3,k);f.put('spire',u,y+h*.45,v,R*1.05,h*.45,R*1.05,k);f.put('box',u,y+h*.86,v,R*.24,h*.18,R*.24,k);f.put('box',u,y+h*.94,v,R*.9,h*.03,R*.24,k)};
- // round corner turret on a corbel
- const tur=(u,v,R,y0,y1,cone,k=st)=>{for(let i=0;i<4;i++)f.put('cyl',u,y0-1.1+i*.3,v,R*(.45+i*.18),.32,R*(.45+i*.18),i%2?tr:rd);f.put('oct',u,y0,v,R,y1-y0,R,k);for(const y of[y0,y0+(y1-y0)*.46,y1-1.2])f.put('oct',u,y,v,R*1.12,.2,R*1.12,tr);for(let i=0;i<8;i++){const a=i*PI/4;f.put('box',u+sin(a)*R*.93,y0+.5,v+cos(a)*R*.93,.11,(y1-y0)-2,.1,tr,a);f.put('box',u+sin(a+PI/8)*R*1.14,y1+.15,v+cos(a+PI/8)*R*1.14,.24,.5,.2,gy,a+PI/8)}f.put('oct',u,y1-.15,v,R*1.25,.35,R*1.25,gy);f.put('spire',u,y1+.15,v,R*.92,cone,R*.92,gy);f.put('box',u,y1+cone,v,.1,1,.1,gy);f.put('box',u,y1+cone+.45,v,.42,.12,.12,gy)};
+ const{F,pin,tur,rail}=KIT(f,{st,s2,tr,gy,rd,lt,gl,dk});
  /* ---- the two wings ---- */
  for(const s of[-1,1]){const uc=s*38.9,iu=s*25.9,ou=s*51.9,fr=F(uc,0),T=5.8;
   f.put('box',uc,-1,-37.2,26,17.5,73.2,st);f.put('box',uc,-1,-37,26.7,2.1,74.4,s2);f.put('gab',uc,16.6,-39.5,24.8,7.4,68,rf,0);f.put('box',uc,23.8,-39.5,.35,.35,68,gy);
@@ -317,7 +299,6 @@
  /* ---- plain back to the concourse ---- */
  f.row(0,-73.9,PI,102,1.2,2.2,3.6,24,tr,{g:gl});f.row(0,-73.9,PI,102,6.9,2,3.6,24,tr,{g:gl});f.row(0,-73.9,PI,102,12.4,1.8,3.2,24,tr,{g:gl});F(0,-73.8,PI).sc(0,11.6,103.8);F(0,-73.8,PI).sc(0,16.5,103.8);
  /* ---- forecourt: railings, gate with the lion and the tiger, garden ---- */
- const rail=(a,b,h,k,g,step)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],n=rn(L/step);for(const y of[.35,h-.25])f.put('box',m[0],y+.3,m[1],L,.07,.06,k,r);for(let i=0;i<=n;i++){const t=i/n,u=a[0]+(b[0]-a[0])*t,v=a[1]+(b[1]-a[1])*t,p=i%8==0;f.put('box',u,.1,v,p?.11:.045,h+.2,p?.11:.045,k,r);f.put('cone',u,h+.3,v,p?.1:.06,.24,p?.1:.06,g)}};
  for(const s of[-1,1]){rail([s*7.6,0],[s*25.6,0],2.3,'#3b2e1f',go,.4);f.put('box',s*16.6,-.5,0,18,1.25,.5,tr);f.put('box',s*16.6,2.1,0,18,.34,.09,'#7a5c28');
   // gate leaves
   rail([s*.9,0],[s*5.2,0],2.6,'#3b2e1f',go,.36);f.put('disc',s*3,1.9,.1,.42,.42,.08,go);
@@ -340,19 +321,79 @@
  const I1=[[-1109.6,-1486.9],[-1113.4,-1483.7],[-1130,-1498.1],[-1176,-1541.4],[-1141.1,-1515.7]],I2=[[-1102.1,-1495],[-1102.6,-1508],[-1103,-1516.4],[-1109.8,-1511.1],[-1117.2,-1508.8]],I3=[[-1108.8,-1470.3],[-1101.6,-1436],[-1100.9,-1436],[-1100.9,-1467.8]];
  for(const P of[I1,I2,I3])kerb(P,1);flat(1,.2,I2);flat(1,.2,[...I3].reverse());flat(0,-.02,[at(52.3,11),at(52.3,-74),at(64,-74),at(63,11)]);
 }
-{name('Bombay High Court');hide(-1604,-608,-1532,-440);const f=FR(-1594,-526,-1.722),st='#5f5a52',tr='#a89c85',rf='#7c4a3c',o={p:1,step:4,w:2.1};
- f.block(-78,78,-26,0,0,24,4,st,tr,o);for(const s of[-1,1]){f.put('gab',s*46,24,-13,27,10,62,rf,PI/2);f.block(s>0?56:-78,s>0?78:-56,-26,3,0,25,4,st,tr,o);f.put('gab',s*67,25,-11.5,23,9,30,rf);f.put('gab',s*67,25,3,22,9,.8,st);f.row(s*67,3.4,0,.1,26.4,2.4,4.6,1,tr,{p:1});f.turret(s*78,3,2,0,29,'spire',9,st,tr,rf,{p:1});f.turret(s*56,3,2,0,29,'spire',9,st,tr,rf,{p:1});
-  // the two octagonal towers by the middle
-  f.turret(s*17,2,4.2,0,36,'spire',14,st,tr,tr,{p:1});f.put('box',s*36,5,1.8,34,.35,3.8,tr);for(let u=20;u<54;u+=4)f.put('cyl',s*u,0,3.2,.32,5.2,.32,tr)}
- f.block(-13,13,-26,4,0,30,5,st,tr,o);f.block(-9,9,-24,-4,30,22,3,st,tr,{p:1,step:4.4,w:2.2});for(const[u,v]of[[-9,-4],[9,-4],[-9,-24],[9,-24]])f.turret(u,v,1.3,30,25,'spire',6,st,tr,tr,{win:0});f.put('hip',0,52.5,-14,18,9,20,rf);
- for(const s of[-1,1]){f.put('gab',s*13,30,4,5,5,1,st);f.put('cyl',s*13,35,4,.45,2.2,.45,tr);f.put('hemi',s*13,37.2,4,.4,.5,.4,tr)}f.put('rpar',0,.4,4.2,6,9.5,1.4,tr);f.put('parch',0,.4,5.5,6,9.5,1,'#22201d')}
-{name('Rajabai Clock Tower and University Library');hide(-1612,-400,-1572,-266);const st='#b39d74',tr='#d8c8a2',o={p:1,step:3.6,w:1.9};
- {const f=FR(-1597,-377,-PI/2);f.block(-22,28,-19,-4,0,16,2,st,tr,{...o,wh:.7});f.put('gab',3,16,-11.5,16,7,51,'#8a5a47',PI/2);
-  f.block(-7,7,-9,5,0,17,2,st,tr,{...o,step:7,w:3.4,wh:.75});for(const[u,v]of[[-7,5],[7,5],[-7,-9],[7,-9]])f.turret(u,v,1.2,0,20,'spire',5,st,tr,tr,{win:0});
-  f.block(-5.2,5.2,-7.2,3.2,17,18,3,st,tr,{p:1,step:3.4,w:1.4,para:0});f.block(-4.7,4.7,-6.7,2.7,35,14,1,st,tr,{p:1,step:4,w:1.6,wh:.4,para:0});
-  for(const[u,v,r]of[[0,2.95,0],[0,-6.95,PI],[4.95,-2,PI/2],[-4.95,-2,-PI/2]]){f.put('disc',u,45.6,v,2.3,2.3,.4,tr,r);f.put('disc',u+sin(r)*.2,45.6,v+cos(r)*.2,1.95,1.95,.3,'#f2eddc',r);f.put('box',u+sin(r)*.4,45.5,v+cos(r)*.4,.16,1.5,.08,'#1d1c1a',r);f.put('box',u+sin(r)*.4+cos(r)*.5,45.5,v+cos(r)*.4-sin(r)*.5,1.1,.15,.08,'#1d1c1a',r)}
-  f.put('box',0,49,-2,11,.7,11,tr);for(const[u,v]of[[-4.7,2.7],[4.7,2.7],[-4.7,-6.7],[4.7,-6.7]])f.turret(u,v,.85,35,17.5,'spire',4.5,st,tr,tr,{win:0});
-  f.turret(0,-2,3.9,49.7,13,'spire',18,st,tr,tr,{p:1})}}
+{/* Bombay High Court: plan from OpenStreetMap way 206805811; roofs, spires and heights of the south-west side read off Mapillary photo 1434126245151359, masonry, openings and fence off 2607460583089619 (both ruslan_fat, CC BY-SA 4.0), scale from the published 178 ft of the central tower. The north half mirrors the south; window rows behind the trees, and the courts, are estimated */
+ name('Bombay High Court');hide(-1607,-609,-1532,-440);bare(-1642,-612,-1530,-424,1);const A=-1.7304,X=-1597,Z=-529,f=FR(X,Z,A),{min,max,round:rn}=Math,at=(u,v)=>[X+u*cos(A)+v*sin(A),Z-u*sin(A)+v*cos(A)];
+ const st='#6b645a',s2='#575148',tr='#a8946c',gy='#6b6558',rd='#80574a',rf='#7d5a4c',lt='#b9a988',gl='#2b3239',dk='#14110e',{F,pin,tur,rail}=KIT(f,{st,s2,tr,gy,rd,lt,gl,dk});
+ // stepped tile roof with a flat top: w x d at the foot, w1 x d1 at the head
+ const roof=(u,v,w,d,w1,d1,y,h)=>{const n=rn(h/.36);for(let i=0;i<n;i++){const t=i/n;f.put('box',u,y+h*t,v,w+(w1-w)*t,h/n+.02,d+(d1-d)*t,rf)}};
+ // walls of a block with floors of a given pattern; g galleries on floors 1 and 2
+ const H=6.2,wall=(U,V,r,L,top,g)=>{const q=F(U,V,r),n=max(1,rn(L/4.3)),w=L/n,fl=rn(top/H);for(let i=0;i<n;i++){const a=((i+.5)/n-.5)*L;for(let k=0;k<fl;k++){const y=k*H+1;if(k==0)q.tw(a,y+.1,min(2.4,w*.62),3.9);else if(g&&(k==1||k==2))q.ga(a,y,w*.86,3.9,2,{c:rd,k:tr});else for(const e of[-1,1])q.li(a+e*w*.2,y+.2,min(1,w*.27),3.1)}}for(let k=1;k<fl;k++)q.sc(0,k*H,L);q.sc(0,top-.5,L+.3,1.4);q.pa(0,top,L,1);for(let i=0;i<=n;i++)q.P('box',(i/n-.5)*L,-1,.15,.55,top*.62,.7,s2)};
+ const mass=(u0,u1,v0,v1,h)=>{f.put('box',(u0+u1)/2,-1,(v0+v1)/2,u1-u0,h+1,v1-v0,st);f.put('box',(u0+u1)/2,-1,(v0+v1)/2,u1-u0+.7,1.9,v1-v0+.7,s2)};
+ // eight-sided tower with a stone spire and gablets
+ const oct=(u,v,R,y1,tip,win=1)=>{f.put('oct',u,-1,v,R,y1+1,R,st);for(let y=H;y<y1-1;y+=H)f.put('oct',u,y,v,R*1.06,.3,R*1.06,tr);f.put('oct',u,y1-.4,v,R*1.12,.6,R*1.12,tr);for(let i=0;i<8;i++){const a=i*PI/4,q=F(u+sin(a)*R*.925,v+cos(a)*R*.925,a);if(win){q.li(0,y1-5.2,R*.34,3.9,dk,tr);for(let k=0;k<4;k++)if((k+i)%2)q.P('box',0,k*H+2.6,.05,.4,2,.1,dk)}q.P('gab',0,y1,-.2,R*.7,R*.85,.5,tr);q.P('parch',0,y1+.1,.1,R*.28,R*.45,1,dk)}f.put('spire',u,y1,v,R*1.02,tip-y1-1.4,R*1.02,lt);for(const t of[.3,.55])f.put('oct',u,y1+(tip-y1)*t,v,R*1.07*(1-t),.22,R*1.07*(1-t),gy);f.put('box',u,tip-1.6,v,.22,1.8,.22,gy);f.put('box',u,tip-.7,v,1,.2,.22,gy)};
+ // front and rear ranges
+ mass(-46.7,46.7,-32.3,-11.5,25);mass(-39,39,-48.5,-42.6,18.6);mass(-52,50,-55.8,-48.2,18.6);mass(-4.4,4.4,-43,-26,18.6);roof(0,-21.9,93,20,86,1,25.2,8.4);roof(-1,-52,101,7,97,.6,18.8,3.6);
+ for(const s of[-1,1]){wall(s*30.7,-11.5,0,32,25,1);wall(s*13,-32.3,PI,51,25,0);wall(s*21.5,-42.6,0,34,18.6,0);wall(s*30,-55.8,PI,42,18.6,0);
+  // chimney-like gablets on the long roof
+  for(let i=0;i<4;i++){const u=s*(19+i*7.6);f.put('gab',u,25.4,-13.6,3.4,3.6,3.4,rf);f.put('gab',u,25.4,-11.9,3,3.1,.3,st);f.put('parch',u,25.7,-11.65,.9,1.7,1,gl)}
+  // pavilions: a forward one with its spire at the outer corner, a deeper one behind it
+  mass(min(s*46.7,s*66),max(s*46.7,s*66),-32.3,-6.6,30.5);mass(min(s*57.6,s*79.1),max(s*57.6,s*79.1),-46.7,-16.5,30.5);
+  wall(s*56.3,-6.6,0,19,30.5,1);wall(s*46.7,-9,-s*PI/2,4.6,30.5,0);wall(s*72.5,-16.5,0,12.8,30.5,1);wall(s*79.1,-31.6,s*PI/2,30,30.5,1);wall(s*68.3,-46.7,PI,21,30.5,0);wall(s*57.5,-39.5,-s*PI/2,14,30.5,0);wall(s*66,-11.6,s*PI/2,9,30.5,0);
+  roof(s*56.3,-18,18.6,22.5,2,6,30.7,7.4);roof(s*68.4,-31.6,20.8,29.4,2,10,30.7,7.2);
+  for(const[u,v,r]of[[56.3,-7.6,0],[72.4,-17.6,0],[78,-31.6,PI/2],[78,-24,PI/2],[78,-39,PI/2]]){const q=F(s*u,v,s*r);q.P('gab',0,31,-1.6,3.4,3.8,3.6,rf);q.P('gab',0,31,.15,3,3.3,.3,st);q.P('parch',0,31.3,.4,.9,1.8,1,gl)}
+  oct(s*66,-6.8,3.2,32,47.4);oct(s*79,-16.6,1.7,31.5,40.5,0);oct(s*79,-46.5,1.7,31.5,40.5,0);
+  // the towers either side of the entrance, each with its figure
+  oct(s*14.2,-2.6,2.9,28,44);f.put('hemi',s*14.2,43.8,-2.6,.42,1.5,.4,lt);f.put('hemi',s*14.2,45.2,-2.6,.2,.42,.2,lt)}
+ // the middle: entrance block, carriage porch, great tower
+ mass(-14.7,14.7,-26.3,-2.2,28);wall(0,-2.2,0,22.8,28,1);for(const s of[-1,1])wall(s*14.7,-7,s*PI/2,8.6,28,0);
+ {const p=F(0,7.2);for(const e of[-1,1]){const q=F(e*4.4,2.9,e*PI/2);q.P('span',0,-.5,-.7,9.4,8.4,.8,st);q.P('rpar',0,-.2,.12,6.5,6.9,.2,tr);q.pa(0,8.6,9.6);f.put('oct',e*4.4,-1,7.4,.95,11.4,.95,st);f.put('oct',e*4.4,10.2,7.4,1.1,.35,1.1,tr);f.put('spire',e*4.4,10.5,7.4,.95,3,.95,lt)}p.P('span',0,-.5,0,8.2,8.4,.8,st);p.P('rpar',0,-.2,.85,5.8,6.9,.2,tr);p.pa(0,8.6,7.4);f.put('box',0,7.9,2.9,9,.6,10,gy);F(0,-2.2).P('parch',0,.1,.3,4.4,6.4,1,dk);f.put('box',0,-.6,2.6,9.4,.7,11,gy)}
+ {const V=-14.2,W=18;f.put('box',0,26,V,W,11,W,st);for(const[a,b,r]of[[0,V+W/2,0],[W/2,V,PI/2],[0,V-W/2,PI],[-W/2,V,-PI/2]]){const q=F(a,b,r);q.P('box',0,26.8,.04,12.4,7,.2,tr);for(let i=0;i<8;i++){const x=(i-3.5)*1.48;q.P('parch',x,27.4,.16,.98,5.6,1,dk);for(const e of[-1,1])q.P('cyl',x+e*.68,27.4,.28,.13,4,.13,lt)}q.P('box',0,26.9,.2,12.6,.6,.5,lt);for(let i=0;i<14;i++)q.P('gab',(i-6.5)*1.02,34.3,.15,.95,1.3,.3,lt);q.P('box',0,33.9,.15,14.6,.4,.6,lt);q.P('box',0,35.6,.2,W-1,.5,.9,lt);q.P('box',0,36.1,.3,W-1,.9,1,tr);
+   // dormers, two rows of two
+   for(const[y,o,x,k]of[[40.4,2.1,3,1],[45.8,4.3,1.9,.85]])for(const e of[-1,1]){q.P('gab',e*x,y,-o-.9,2.5*k,4*k,3,rf);q.P('gab',e*x,y,-o+.62,2.2*k,3.6*k,.2,s2);q.P('parch',e*x,y+.2,-o+.76,.8*k,1.9*k,1,dk);const m=[a,b];f.rod([a+cos(r)*(e*x-1.25*k)+sin(r)*(-o+.7),y,b-sin(r)*(e*x-1.25*k)+cos(r)*(-o+.7)],[a+cos(r)*e*x+sin(r)*(-o+.7),y+4*k,b-sin(r)*e*x+cos(r)*(-o+.7)],.12,lt);f.rod([a+cos(r)*(e*x+1.25*k)+sin(r)*(-o+.7),y,b-sin(r)*(e*x+1.25*k)+cos(r)*(-o+.7)],[a+cos(r)*e*x+sin(r)*(-o+.7),y+4*k,b-sin(r)*e*x+cos(r)*(-o+.7)],.12,lt)}}
+  roof(0,V,W+.4,W+.4,5,5,37,16.7);f.put('box',0,53.6,V,5.3,.25,5.3,gy);for(let i=0;i<4;i++){const r=i*PI/2,q=F(sin(r)*2.5,V+cos(r)*2.5,r);for(let k=-3;k<=3;k++)q.P('box',k*.8,53.8,0,.07,2.6,.07,gy);for(const y of[54.8,56.3])q.P('box',0,y,0,5,.07,.07,gy)}
+  for(const a of[-1,1])for(const b of[-1,1]){const u=a*W/2,v=V+b*W/2;f.put('oct',u,24,v,1.55,14.6,1.55,st);for(const y of[27,33.6,37.6])f.put('oct',u,y,v,1.72,.4,1.72,tr);f.put('spire',u,38.6,v,1.6,7,1.6,gy);f.put('box',u,45.3,v,.16,1.1,.16,gy);f.put('box',u,45.8,v,.6,.14,.16,gy)}}
+ /* rubble-based railing round the grounds, with its gates on the road */
+ {const V=22.5,go='#b08d3c',ir='#17181a',ru='#7a705e',base=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];f.put('box',m[0],-.6,m[1],L,1.45,.55,ru,r);f.put('box',m[0],.8,m[1],L,.16,.7,lt,r);f.put('box',m[0],1.85,m[1],L,.06,.06,ir,r);rail(a,b,3.1,ir,go,.42)};
+  const pier=(u,v)=>{f.put('box',u,-.6,v,1.05,3,1.05,ru);f.put('box',u,2.3,v,1.25,.25,1.25,lt);f.put('hemi',u,2.5,v,.45,.5,.45,ru)};
+  for(const[a,b]of[[[99,V],[50.5,V]],[[43.5,V],[-55.5,V]],[[-62.5,V],[-66,V]],[[99,V],[99,-32]]])base(a,b);for(let u=-50;u<98;u+=12.5)if(Math.abs(u-47)>5)palm(...at(u,19.6));for(const u of[99,50.5,43.5,-55.5,-62.5])pier(u,V);pier(99,-32)}
+}
+{/* Rajabai Clock Tower: place and size from OpenStreetMap way 1466720480, stages and heights read off Mapillary photo 1434126245151359 (ruslan_fat, CC BY-SA 4.0), scale from the published 280 ft. Everything under 24 m, hidden by trees in it, and the library are estimated on the mapped outline */
+ name('Rajabai Clock Tower and University Library');hide(-1618,-400,-1574,-345);bare(-1636,-412,-1572,-318,1);const f=FR(-1610.3,-364.8,-PI/2),rn=Math.round;
+ const st='#86684a',s2='#6f5339',tr='#c0ab82',gy='#80725f',rd='#8c4f38',lt='#cdbd98',gl='#2d343a',dk='#16120f',rf='#7d5a4c',{F,pin,tur}=KIT(f,{st,s2,tr,gy,rd,lt,gl,dk});
+ const sides=(h,v0=0)=>[[0,v0+h,0],[h,v0,PI/2],[0,v0-h,PI],[-h,v0,-PI/2]];
+ // two lights under a pale pointed arch
+ const tl=(q,a,y,w,h)=>{q.P('rpar',a,y,.02,w+.5,h+.35,.3,lt);q.P('rpar',a,y,.05,w,h,.34,tr);q.P('parch',a,y,.12,w,h,1,s2);for(const e of[-1,1])q.P('parch',a+e*w*.24,y,.2,w*.36,h*.74,1,gl);q.P('disc',a,y+h*.77,.2,w*.12,w*.12,.1,dk);q.P('cyl',a,y,.26,.09,h*.62,.09,lt)};
+ // foot: carriage porch with an arch on each side, then a closed stage
+ for(const[a,b,r]of sides(6.6)){const q=F(a,b,r);q.P('span',0,-.6,-1.4,13.2,13.4,1.4,st);q.P('rpar',0,-.3,.02,9.24,11.1,.35,lt);q.P('box',0,12.7,-.6,13.2,11.6,1.3,st);q.sc(0,12.8,13.6,1.4);for(const e of[-1,1])tl(q,e*2.7,15.2,2.2,5.6);q.sc(0,22.6,13.6,1.4)}
+ f.put('box',0,12.2,0,12.6,11.8,12.6,st);for(const a of[-1,1])for(const b of[-1,1]){f.put('oct',a*6.4,-1,b*6.4,1.75,24.6,1.75,st);for(const y of[4,12.8,18,22.6])f.put('oct',a*6.4,y,b*6.4,1.95,.4,1.95,tr)}
+ // balcony at 24 m
+ f.put('box',0,23.7,0,15,.6,15,tr);for(const[a,b,r]of sides(7.3)){const q=F(a,b,r);q.P('box',0,24.3,0,14.6,.25,.45,lt);q.P('box',0,25.45,0,14.6,.25,.5,lt);for(let i=0;i<20;i++)q.P('cyl',(i-9.5)*.74,24.4,0,.14,1.15,.14,lt)}
+ // shaft: 10.2 m square with eight-sided corner piers
+ f.put('box',0,24,0,10.2,37,10.2,st);for(const a of[-1,1])for(const b of[-1,1]){f.put('oct',a*4.9,24,b*4.9,1.3,37,1.3,st);for(const[y,h]of[[32.4,.35],[39.4,.45],[46,.25]])f.put('oct',a*4.9,y,b*4.9,1.42,h,1.42,lt);for(let i=0;i<8;i++){const t=i*PI/4;f.put('box',a*4.9+sin(t)*1.45,59.2,b*4.9+cos(t)*1.45,.5,1.7,.5,lt,t)}f.put('oct',a*4.9,60.8,b*4.9,1.95,.5,1.95,gy);f.put('oct',a*4.9,61.3,b*4.9,1.85,1,1.85,gy)}
+ for(const[a,b,r]of sides(5.12)){const q=F(a,b,r);for(const y of[32.4,39.4])q.P('box',0,y,.1,8.4,.4,.45,lt);for(const e of[-1,1]){tl(q,e*1.85,26.9,1.75,4.7);tl(q,e*1.85,33.1,1.6,4.5);tl(q,e*1.45,40.7,2.3,9.3);for(const z of[-1.35,1.35])q.P('cyl',e*1.45+z,40.7,.25,.12,6.6,.12,lt)}
+  q.P('box',0,40.1,.2,6.4,.45,.6,lt);
+  // little balcony, dial, gable with its rose
+  q.P('box',0,51.3,.55,6,.3,1.2,gy);q.P('box',0,52.5,1.05,6,.25,.3,lt);for(let i=0;i<11;i++){q.P('box',(i-5)*.56,51.5,1.05,.22,1.05,.2,lt);q.P('box',(i-5)*.56,50.4,.35,.26,.95,.7,gy)}
+  for(const[R,d,k]of[[2.6,.12,s2],[2.45,.2,lt],[2.02,.28,'#1f1d1a'],[1.92,.33,'#eeeadb']])q.P('disc',0,55.8,d,R,R,.12,k);for(let i=0;i<12;i++){const t=i*PI/6;q.P('box',sin(t)*1.5,55.8+cos(t)*1.5-.2,.42,.13,.4,.04,'#1c1c1c')}q.P('disc',0,55.8,.4,.3,.3,.06,'#2a2826');q.P('box',.42,55.55,.44,1,.14,.05,'#141414');q.P('box',-.62,55.6,.46,1.4,.11,.05,'#141414');
+  for(const e of[-1,1])q.P('gab',0,56.6,-.05,.01,.01,.01,st);q.P('gab',0,56,-.02,6.4,7.2,.35,tr);q.P('gab',0,56.4,.02,5.3,6.1,.36,s2);q.P('disc',0,59.2,.25,.95,.95,.12,lt);for(let i=0;i<6;i++){const t=i*PI/3;q.P('disc',sin(t)*.6,59.2+cos(t)*.6,.32,.2,.2,.08,dk)}q.P('disc',0,55.8,.18,2.45,2.45,.12,lt);q.P('disc',0,55.8,.28,2.02,2.02,.12,'#1f1d1a');q.P('disc',0,55.8,.33,1.92,1.92,.12,'#eeeadb');
+  // corbelled head of the shaft
+  for(let i=0;i<13;i++)if(Math.abs(i-6)>2)q.P('box',(i-6)*.72,59.2,.2,.42,1.7,.6,lt);for(const e of[-1,1]){q.P('box',e*3.2,60.8,.3,3.6,.5,1,gy);q.P('box',e*3.2,61.3,.55,3.6,1,.3,gy)}}
+ f.put('box',0,60.8,0,11,.7,11,gy);for(const a of[-1,1])for(const b of[-1,1])f.rod([a*6.2,60.6,b*6.2],[a*7.6,60.8,b*7.6],.16,gy);
+ // open eight-sided lantern
+ f.put('oct',0,61.5,0,3.95,11.4,3.95,s2);for(let i=0;i<8;i++){const a=i*PI/4,b=a+PI/8,q=F(sin(a)*3.7,cos(a)*3.7,a);q.P('rpar',0,62.9,.02,2.3,7.5,.4,lt);q.P('parch',0,62.9,.14,2.1,7.2,1,rd);for(const e of[-1,1]){q.P('parch',e*.5,63,.22,.78,5.4,1,dk);for(let k=0;k<6;k++)q.P('box',e*.5,63.5+k*.72,.26,.76,.1,.08,rd)}q.P('disc',0,68.9,.25,.42,.42,.1,dk);q.gb(0,69.6,2.7,3.6,.45,gy,4);
+  const B=F(sin(b)*4.15,cos(b)*4.15,b);B.P('box',0,61.5,0,.75,9.6,1.1,gy);for(const y of[63.6,66,68.4]){B.P('gab',0,y,.45,.8,.9,.5,gy);B.P('hemi',0,y-1.3,.6,.22,.9,.2,lt)}pin(sin(b)*4.3,71,cos(b)*4.3,.36,5.6);
+  // ribs of the spire, set with crockets
+  const p0=[sin(b)*3.55,72.8,cos(b)*3.55],p1=[sin(b)*.25,83.6,cos(b)*.25];f.rod(p0,p1,.17,gy);for(let k=1;k<14;k++){const t=k/14,m=(c)=>p0[c]+(p1[c]-p0[c])*t;f.put('box',m(0)+sin(b)*.16,m(1),m(2)+cos(b)*.16,.2,.26,.34,gy,b)}
+  const D=F(sin(a)*2.75,cos(a)*2.75,a);if(i%2==0){D.P('gab',0,73,-.1,1.7,2.6,.8,gy);D.P('parch',0,73,.34,.85,1.5,1,dk)}}
+ f.put('oct',0,72.6,0,3.9,.4,3.9,gy);f.put('spire',0,72.9,0,3.5,11,3.5,'#8c7d68');f.put('oct',0,83.2,0,.5,.35,.5,gy);f.put('box',0,83.5,0,.2,1.6,.2,gy);f.put('box',0,84.3,0,.9,.18,.2,gy);
+ /* the library behind it, on its mapped outline: u -30.7..16.7, 19 m deep */
+ {const h=17,c=-7,L=47.4,v0=-5.4,v1=-24.2,vm=(v0+v1)/2;f.put('box',c,-1,vm,L,h+1,18.8,'#a58a62');f.put('box',c,-1,vm,L+.7,1.9,19.5,tr);f.put('gab',c,h+.1,vm,18.4,7.6,L-1,rf,PI/2);f.put('box',-4,-1,-29,10.2,h+1,9.8,'#a58a62');f.put('hip',-4,h,-29,10.8,5,10.4,rf);
+  for(const[u,l]of[[-19.6,22],[11.9,9]]){const q=F(u,v0,0);q.ga(0,1.2,l-1,5.6,rn(l/3.1),{c:lt,k:tr});q.ga(0,9.2,l-1,5.4,rn(l/3.1),{c:lt,k:tr});q.sc(0,8.2,l);q.sc(0,h-.6,l,1.3);q.pa(0,h-.2,l,1)}
+  for(const[a,b,r,l]of[[c,v1,PI,L],[16.7,vm,PI/2,18.8],[-30.7,vm,-PI/2,18.8]]){const q=F(a,b,r),n=rn(l/4);for(let i=0;i<n;i++)for(const y of[1.3,9.3])tl(q,((i+.5)/n-.5)*l,y,1.9,5);q.sc(0,8.2,l);q.sc(0,h-.6,l,1.3);q.pa(0,h-.2,l,1)}
+  for(const[a,r]of[[16.7,PI/2],[-30.7,-PI/2]]){const q=F(a,vm,r);q.gb(0,h,17,8,.8,'#a58a62',7);q.P('disc',0,h+2.9,.18,1.5,1.5,.12,lt);q.P('disc',0,h+2.9,.25,1.2,1.2,.12,gl)}
+  // corner stairs in open stone cages under spires
+  for(const u of[-30.7,16.7]){f.put('cyl',u,-1,v0,1.75,h+4,1.75,'#a58a62');for(let i=0;i<10;i++){const a=i*PI/5,q=F(u+sin(a)*1.74,v0+cos(a)*1.74,a);for(let k=0;k<4;k++)q.P('parch',0,1+k*4.6+(i%5)*.35,.06,.62,2.8,1,dk)}for(const y of[5.6,10.2,14.8,19.6])f.put('cyl',u,y,v0,1.95,.35,1.95,lt);f.put('spire',u,20.2,v0,1.85,6.4,1.85,lt);f.put('box',u,26.4,v0,.16,1.2,.16,lt)}}
+}
 {name('University Convocation Hall');hide(-1612,-296,-1576,-266);const f=FR(-1593,-268,0),st='#ab966f',tr='#d4c49e';
  f.block(-9,9,-30,0,0,17,2,st,tr,{p:1,step:4.2,w:2.2,wh:.72});f.put('gab',0,17,-15,19.6,10,31,'#8a5a47');f.put('gab',0,17,.2,18.5,10.5,1,st);f.put('disc',0,17.4,.75,3.4,3.4,.4,tr);f.put('disc',0,17.4,1,2.8,2.8,.3,'#3a4650');for(let i=0;i<6;i++)f.put('box',sin(i*PI/3)*1.4,17.4+cos(i*PI/3)*1.4-.1,1.35,.14,.2,.1,tr);for(const s of[-1,1])f.turret(s*9.4,0,1.9,0,26,'spire',9,st,tr,tr,{p:1});f.put('oct',0,-1,-30,8,17,8,st);f.put('cone',0,16,-30,8.6,8,8.6,'#8a5a47')}
 {name('Chhatrapati Shivaji Maharaj Museum (CSMVS)');hide(-1378,-90,-1298,-18);const f=FR(-1345,-46,-.70),st='#8d7350',tr='#cbb084',o={step:3.8,w:2};

@@ -156,3 +156,5 @@ sashazykov: https://www.mapillary.com/app/?pKey=468093697583833
 tranzitnotes: https://www.mapillary.com/app/?pKey=2165263840312482
 tranzitnotes: https://www.mapillary.com/app/?pKey=5559257354163377
 tranzitnotes: https://www.mapillary.com/app/?pKey=401764305332899
+ruslan_fat: https://www.mapillary.com/app/?pKey=1434126245151359
+ruslan_fat: https://www.mapillary.com/app/?pKey=2607460583089619

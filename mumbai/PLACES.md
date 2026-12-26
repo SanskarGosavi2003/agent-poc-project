@@ -4,7 +4,7 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 
 ## The 115 places, in order of work
 
-**5 photo-matched, 11 rough models, 99 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
+**7 photo-matched, 9 rough models, 99 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
 
 | # | Place | Status | Live |
 |---|---|---|---|
@@ -13,8 +13,8 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 3 | Chhatrapati Shivaji Maharaj Terminus | **photo-matched**; outer long sides and back estimated | not yet |
 | 4 | BMC Headquarters | **photo-matched**; north end mirrored, courtyard side plain | not yet |
 | 5 | Flora Fountain | rough model; very simple | yes |
-| 6 | Bombay High Court | rough model | yes |
-| 7 | Rajabai Clock Tower | rough model | yes |
+| 6 | Bombay High Court | **photo-matched**; Maidan side; north half mirrored, back and courts estimated | not yet |
+| 7 | Rajabai Clock Tower | **photo-matched**; tower above 24 m; foot and library estimated | not yet |
 | 8 | University of Mumbai Fort | rough model | yes |
 | 9 | Churchgate station | rough model; office block over the station | yes |
 | 10 | Western Railway Headquarters | basic | yes |
