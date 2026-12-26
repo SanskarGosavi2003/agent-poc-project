@@ -1,3 +1,5 @@
+> STOPPED 2026-12-26: `see.py` shows Apple Maps pictures, whose terms rule out this use. Do not run it. The files here were written from those pictures and are to be redone from open sources; see `../../APPLE-SOURCES.md`.
+
 # Matching a road so that someone who knows it recognises it
 Goal: a person from Malad drives down the road and knows where they are without being told. Not every shop: the right corners, big boards, building colours and heights, temples, mosques, churches, gates, big trees, walls, stations, malls, showrooms.
 

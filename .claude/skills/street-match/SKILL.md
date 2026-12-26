@@ -8,7 +8,7 @@ description: Rebuild a stretch of a real street in the Malad 3D page so it match
 Never model from written notes. Trace from the picture, render from the same spot, compare, correct.
 
 ## Rules
-- Apple pictures are reference only: a few places at a time, no bulk download, stop if throttled. They stay in `malad/work/ref/` (git-ignored). Never put them, or crops of them, in the repo or the page. Every texture is painted by code.
+- Do not use Apple Maps (street views, overhead or 3D pictures) or Google Street View, not even as reference: Apple's terms rule out derivative works and reuse of its content. Use Mapillary (CC BY-SA, with credit), openly licensed photos, OpenStreetMap, Overture and Sentinel-2. `see.py`, `face.py`, `along.py` and `view.py` open Apple pictures: do not run them. Every texture is painted by code.
 - Write only words that can be read in a picture. An unreadable board gets marks, not a guessed name.
 - Nothing is added because it is "typical". If no picture shows it, leave it out or list it as estimated.
 - Leave out people's faces, phone numbers and tax or registration numbers.

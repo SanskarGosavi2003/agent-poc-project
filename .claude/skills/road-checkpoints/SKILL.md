@@ -9,6 +9,7 @@ description: Checkpoints every road in the Malad 3D page must pass, from first p
 
 ## 1. Before modelling
 - [ ] Overhead picture taken; road line, width, junctions and dividers compared with `roads.json` and corrected first.
+- [ ] Sources allowed: Mapillary (with credit), openly licensed photos, OpenStreetMap, Overture, Sentinel-2. No Apple Maps or Google Street View pictures of any kind, not even as reference. Where the lines below say street views, overhead picture or 3D aerial view, only these sources count.
 - [ ] Street views saved for both sides, both ends, every side lane, gate and compound mouth. Few at a time; stop if throttled. List the stretches with no view.
 - [ ] Every picture labelled with what it really shows. The view may look another way than asked: check with the road's vanishing line, which side the row is on, and a landmark already built.
 - [ ] Generated things there listed: outlines, boards, trees, stalls, lamps, parked vehicles, pavement, weeds.

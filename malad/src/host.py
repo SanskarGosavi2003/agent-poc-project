@@ -8,11 +8,12 @@ C=H+'/../mumbai/work/page';os.makedirs(O+'/s')
 for f in os.listdir(C+'/s'):
     if re.fullmatch(r'-?\d+_-?\d+\.json',f):shutil.copy(f'{C}/s/{f}',O+'/s')
 A=''
-for src,name in((H+'/index.html','index.html'),(C+'/city.html','city.html')):
+for src,name in((H+'/index.html','malad.html'),(C+'/city.html','city.html')):
     t=open(src).read();a=re.search(r'<script type="importmap">.*?</script>',t)[0]
     t=t.replace(a,'<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>')
     t=t.replace('It needs WebGL and access to cdn.jsdelivr.net.','It needs WebGL.').replace('<title>Malad in 3D</title>','<title>Mumbai in 3D</title>');assert 'cdn.jsdelivr' not in t
     open(O+'/'+name,'w').write(t);A+=t
+open(O+'/index.html','w').write(open(H+'/src/shell.html').read().replace('@@ALT@@',repr(os.environ.get('ALT','https://b.mumbai3d.pages.dev'))))
 seen=set()
 def take(p):
     p=os.path.normpath(p)
@@ -25,7 +26,10 @@ shutil.copy(T+'/LICENSE',O+'/three/LICENSE')
 open(O+'/_headers','w').write('''/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Origin-Agent-Cluster: ?1
   Cache-Control: public, max-age=0, must-revalidate
+/version.json
+  Access-Control-Allow-Origin: *
 /three/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
