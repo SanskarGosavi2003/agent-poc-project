@@ -10,11 +10,11 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 |---|---|---|---|
 | 1 | Gateway of India | **photo-matched**; plaza, sea wall and launches first version | yes |
 | 2 | Taj Mahal Palace | **photo-matched**; sea front done; back and 1973 tower rough | yes |
-| 3 | Chhatrapati Shivaji Maharaj Terminus | **photo-matched**; outer long sides and back estimated | not yet |
-| 4 | BMC Headquarters | **photo-matched**; north end mirrored, courtyard side plain | not yet |
+| 3 | Chhatrapati Shivaji Maharaj Terminus | **photo-matched**; outer long sides and back estimated | yes |
+| 4 | BMC Headquarters | **photo-matched**; north end mirrored, courtyard side plain | yes |
 | 5 | Flora Fountain | rough model; very simple | yes |
-| 6 | Bombay High Court | **photo-matched**; Maidan side; north half mirrored, back and courts estimated | not yet |
-| 7 | Rajabai Clock Tower | **photo-matched**; tower above 24 m; foot and library estimated | not yet |
+| 6 | Bombay High Court | **photo-matched**; Maidan side; north half mirrored, back and courts estimated | yes |
+| 7 | Rajabai Clock Tower | **photo-matched**; tower above 24 m; foot and library estimated | yes |
 | 8 | University of Mumbai Fort | rough model | yes |
 | 9 | Churchgate station | rough model; office block over the station | yes |
 | 10 | Western Railway Headquarters | basic | yes |

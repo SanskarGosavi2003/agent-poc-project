@@ -178,3 +178,9 @@ up84 (written, not yet in chk.sh): K.shops / K.floors build shop fronts and uppe
 - A flat with exactly four corners is laid as a rectangle and shows only when its corners run the right way round; if it is missing, reverse them.
 - Island outlines: box minus the lanes (class width/2 + .45 m), not read off a render.
 - Looking without the Mac: the published site holds the packed squares, so city.html, s/<c_r>.json and lm/ from there with three 0.170.0 render in any headless Chromium (--use-angle=swiftshader), about 30 s a run.
+
+## 26 Dec 2026, published from the Mac
+- Live: CSMT, BMC, High Court, Rajabai Tower, viaducts, ramps, lamp posts, sky moods. All checks no worse than before; ramp.cjs on all 26 areas: walls across lanes 798 to 0, solid things on decks 2572 to 0, poles in lanes or decks 4142 to 0.
+- tracks.py ended three through roads at the railway (Milan Subway, N S Mankikar Marg, Lokmanya Tilak Terminus Road). Roads of class 4 and up are no longer cut: they cross on the level as before. Open: Milan Subway should dip under the line.
+- places100.py has FRONT: where a visitor arrives when a building's middle faces the wrong street. After changing it run maps.py, which writes the search list.
+- The sea change (look.py) is merged and waits for a frame rate check on the Mac.
