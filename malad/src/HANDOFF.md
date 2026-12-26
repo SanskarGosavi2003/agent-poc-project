@@ -120,3 +120,9 @@ All knobs in LT (also window.__city.LT): sun nearly overhead and a little north 
 - Kalpana Hospital building (21086) with Roopali Jewellers, Arihant Hardware, Neelkamal Aluminium, Rajguru Telecom, Lovely Kids Wear, Lucky Medical, Krishna Super Sale; upper floors, sides, back (back, east side and floors above the first are estimated). Kerb row: banyan, leaning tree, bus stop. Chowk row: memorial, flags, planter with gilded figures, trees, tin kiosk. Map building 47768 removed: street view shows the planter there, no house.
 - A painted piece on a side wall: `lay(...,-60)` then move `T[T.length-1][0]` (see `side` in up76). Two things painted at the same u and height must be in separate rows (one canvas per row).
 - Still to do here: gate and lane east of Roopali with Fone Shop (x 1288-1300), shed beside Roopali, Centre Plaza's curved east end, auto stand and shops on the east side of Shivaji Road (Eagle), black glass building on the north (21080), pedestrians crossing the plinth.
+
+## up77: new glass building on the north side (21080), x 1268-1306
+- Front row a (1273.5,-231.6), u along the shops, w towards the road: floor 1.2 m, three pale steps, tiled terrace, four grey steps, cut corner, side street shutters. Drive row west of it, tree row along the side lane. Map block 21081 removed: the pictures show the steps there.
+- Estimated: height (about 22 m, from the roof's shift overhead), windows above the second row, back, side street's low wall and the exact places of its trees.
+- `K.tree` branches are lists of points `[[x,y,w],...]`, not single points. Painting outside u 0..4096/K is lost: paint on a free part and move `T[T.length-1][0]`.
+- `isDone(x,z,3)` clears generated poles only within (width - 3) m of a DONE line, so give widths over 6.
