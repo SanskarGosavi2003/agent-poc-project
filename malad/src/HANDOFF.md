@@ -59,6 +59,9 @@ Now: every road is being rebuilt with the `street-match` skill (.claude/skills/s
 - Estimated: floors above the first, sides, backs, depths.
 - USER 2026-12-26: every single piece on the map at Khandwala Lane's level or better, most important places first.
 
+- `pairview.py` gives the camera square on to a front; earlier comparisons of this stretch were turned about 34 degrees. Checked square on: shops, boards, heights agree. Still weak: tree crowns too thin, shelf goods too blocky, first-floor windows of Khandwala Shopping Centre.
+- NEXT, south side (views in work/ref/df s1090-s1205): Shailesh Niwas (Ratna Shaila Jewellers), Rupshri Sadi lane, Sethia Darshan (Prakash Eye Care, Rajshree and Ratnamani Jewellers, arch, gate), Centre Plaza (Rahul Electronic, Gravity Traders, Dr. Bihani's, Olineo, Sudarshan Jewellers, Oppo) on 5 to 6 steps; its front is not parallel to the north row.
+
 ### up68 (compounds)
 - Priti Apartment's rear building (4 levels, brown bands, cream piers, sheet eaves) from a photo on NoBroker's page for the society; looked at only. `wall(kind,h,line)` builds a compound wall with plinth, coping, posts and collision and leaves gaps at roads and buildings; `gate`, `cabin`, `pump`, `bench`, `bin`. Lines marked (s) are seen in the overhead, (e) are estimated plot edges. Cabins, pump rooms, benches: places estimated.
 - USER 2026-12-26: search building names online for pictures; build internal compounds and walls wherever they can be worked out.
