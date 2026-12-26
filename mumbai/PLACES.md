@@ -4,123 +4,132 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 
 ## The 115 places, in order of work
 
-| # | Place | Status |
+**5 photo-matched, 11 rough models, 99 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
+
+| # | Place | Status | Live |
+|---|---|---|---|
+| 1 | Gateway of India | **photo-matched**; plaza, sea wall and launches first version | yes |
+| 2 | Taj Mahal Palace | **photo-matched**; sea front done; back and 1973 tower rough | yes |
+| 3 | Chhatrapati Shivaji Maharaj Terminus | **photo-matched**; outer long sides and back estimated | not yet |
+| 4 | BMC Headquarters | **photo-matched**; north end mirrored, courtyard side plain | not yet |
+| 5 | Flora Fountain | rough model; very simple | yes |
+| 6 | Bombay High Court | rough model | yes |
+| 7 | Rajabai Clock Tower | rough model | yes |
+| 8 | University of Mumbai Fort | rough model | yes |
+| 9 | Churchgate station | rough model; office block over the station | yes |
+| 10 | Western Railway Headquarters | basic | yes |
+| 11 | Eros Cinema | basic | yes |
+| 12 | Oval Maidan | basic | yes |
+| 13 | Azad Maidan | basic | yes |
+| 14 | Prince of Wales Museum (CSMVS) | rough model | yes |
+| 15 | Jehangir Art Gallery | basic | yes |
+| 16 | Regal Cinema | **photo-matched**; back plain | yes |
+| 17 | National Gallery of Modern Art | basic | yes |
+| 18 | Asiatic Library Town Hall | rough model | yes |
+| 19 | Horniman Circle | basic | yes |
+| 20 | Reserve Bank of India | basic | yes |
+| 21 | Bombay Stock Exchange | basic | yes |
+| 22 | St Thomas Cathedral | basic | yes |
+| 23 | Old Customs House | basic | yes |
+| 24 | Mumbai Mint | basic | yes |
+| 25 | General Post Office | basic | yes |
+| 26 | Ballard Estate Port Trust | basic | yes |
+| 27 | Elphinstone College | basic | yes |
+| 28 | David Sassoon Library | basic | yes |
+| 29 | Army Navy Building | basic | yes |
+| 30 | Esplanade Mansion | basic | yes |
+| 31 | Kala Ghoda | basic | yes |
+| 32 | Leopold Cafe | basic | yes |
+| 33 | Colaba Causeway Cusrow Baug | basic | yes |
+| 34 | Afghan Church | basic | yes |
+| 35 | Sassoon Dock | basic | yes |
+| 36 | Radio Club | basic | yes |
+| 37 | Mantralaya | basic | yes |
+| 38 | Vidhan Bhavan | basic | yes |
+| 39 | Air India Building | basic | yes |
+| 40 | Trident Oberoi Nariman Point | basic | yes |
+| 41 | Express Towers | basic | yes |
+| 42 | NCPA | basic | yes |
+| 43 | World Trade Centre Cuffe Parade | basic | yes |
+| 44 | Wankhede Stadium | basic | yes |
+| 45 | Brabourne Stadium | basic | yes |
+| 46 | Marine Drive | basic | yes |
+| 47 | Taraporewala Aquarium | basic | yes |
+| 48 | Girgaon Chowpatty | basic | yes |
+| 49 | Metro INOX Cinema | basic | yes |
+| 50 | Crawford Market | rough model | yes |
+| 51 | Mumbai Police Headquarters | basic | yes |
+| 52 | JJ School of Art | basic | yes |
+| 53 | Times of India Building | basic | yes |
+| 54 | Cama Hospital | basic | yes |
+| 55 | St Xavier's College | basic | yes |
+| 56 | Jama Masjid | basic | yes |
+| 57 | Zaveri Bazaar Mumbadevi Temple | basic | yes |
+| 58 | Mangaldas Market | basic | yes |
+| 59 | Minara Masjid | basic | yes |
+| 60 | Royal Opera House | basic | yes |
+| 61 | Mani Bhavan | basic | yes |
+| 62 | Babulnath Temple | basic | yes |
+| 63 | Walkeshwar Banganga | basic | yes |
+| 64 | Hanging Gardens | basic | yes |
+| 65 | Kamala Nehru Park | basic | yes |
+| 66 | Raj Bhavan | basic | yes |
+| 67 | Antilia | basic | yes |
+| 68 | Mahalaxmi Temple | basic | yes |
+| 69 | Haji Ali Dargah | rough model; plan from the map, published heights; smaller parts from general knowledge | yes |
+| 70 | Mahalaxmi Racecourse | basic | yes |
+| 71 | Mahalaxmi Dhobi Ghat | basic | yes |
+| 72 | Mumbai Central Station | basic | yes |
+| 73 | Gloria Church Byculla | basic | yes |
+| 74 | Bhau Daji Lad Museum | basic | yes |
+| 75 | Byculla Zoo Rani Baug | basic | yes |
+| 76 | Magen David Synagogue | basic | yes |
+| 77 | JJ Hospital | basic | yes |
+| 78 | Nehru Centre Planetarium | basic | yes |
+| 79 | Nehru Science Centre | basic | yes |
+| 80 | Atria Mall Worli | basic | yes |
+| 81 | World One Lodha | basic | yes |
+| 82 | Worli Sea Face | basic | yes |
+| 83 | Bandra-Worli Sea Link | rough model; published dimensions, drivable; Worli tower positions not surveyed | yes |
+| 84 | Worli Fort | basic | yes |
+| 85 | Phoenix Palladium | basic | yes |
+| 86 | Siddhivinayak Temple | basic | yes |
+| 87 | Shivaji Park | basic | yes |
+| 88 | Shivaji Mandir Dadar | basic | yes |
+| 89 | Chaityabhoomi | basic | yes |
+| 90 | Dadar station | basic | yes |
+| 91 | Dadar Flower Market | basic | yes |
+| 92 | Dadar TT Circle | basic | yes |
+| 93 | Mahim Dargah | basic | yes |
+| 94 | Mahim Church St Michael's | basic | yes |
+| 95 | Mahim Fort | basic | yes |
+| 96 | KEM Hospital | basic | yes |
+| 97 | Tata Memorial Hospital | basic | yes |
+| 98 | Five Gardens | basic | yes |
+| 99 | Bandra station | rough model | yes |
+| 100 | Mount Mary Church | basic | yes |
+| 101 | Bandra Fort | basic | yes |
+| 102 | Taj Lands End | basic | yes |
+| 103 | Mannat Bandstand | basic | yes |
+| 104 | Jio World Drive BKC | basic | yes |
+| 105 | Bharat Diamond Bourse | basic | yes |
+| 106 | National Stock Exchange | basic | yes |
+| 107 | Mumbai Airport T2 | basic | yes |
+| 108 | Juhu Beach | basic | yes |
+| 109 | ISKCON Juhu | basic | yes |
+| 110 | Prithvi Theatre | basic | yes |
+| 111 | IIT Bombay Main Building | basic | yes |
+| 112 | Powai Lake | basic | yes |
+| 113 | Film City | basic | yes |
+| 114 | Kanheri Caves | basic | yes |
+| 115 | Global Vipassana Pagoda | basic | yes |
+
+Built as well, not among the 115:
+
+| Place | Status | Live |
 |---|---|---|
-| 1 | Gateway of India | **photo-matched**; plaza, sea wall and launches first version |
-| 2 | Taj Mahal Palace | **photo-matched** sea front, promenade; back and 1973 tower rough |
-| 3 | Chhatrapati Shivaji Maharaj Terminus | **photo-matched** front, court, dome, forecourt, junction; outer long sides and back estimated |
-| 4 | BMC Headquarters | **photo-matched** apex and west end; north end mirrored, courtyard side plain |
-| 5 | Flora Fountain | rough model |
-| 6 | Bombay High Court | rough model |
-| 7 | Rajabai Clock Tower | rough model |
-| 8 | University of Mumbai Fort | rough model |
-| 9 | Churchgate station | rough model |
-| 10 | Western Railway Headquarters | rough model |
-| 11 | Eros Cinema | basic |
-| 12 | Oval Maidan | basic |
-| 13 | Azad Maidan | basic |
-| 14 | Prince of Wales Museum (CSMVS) | rough model |
-| 15 | Jehangir Art Gallery | basic |
-| 16 | Regal Cinema | **photo-matched** front and side; back plain |
-| 17 | National Gallery of Modern Art | basic |
-| 18 | Asiatic Library Town Hall | rough model |
-| 19 | Horniman Circle | basic |
-| 20 | Reserve Bank of India | basic |
-| 21 | Bombay Stock Exchange | basic |
-| 22 | St Thomas Cathedral | basic |
-| 23 | Old Customs House | basic |
-| 24 | Mumbai Mint | basic |
-| 25 | General Post Office | basic |
-| 26 | Ballard Estate Port Trust | basic |
-| 27 | Elphinstone College | basic |
-| 28 | David Sassoon Library | basic |
-| 29 | Army Navy Building | basic |
-| 30 | Esplanade Mansion | basic |
-| 31 | Kala Ghoda | basic |
-| 32 | Leopold Cafe | basic |
-| 33 | Colaba Causeway Cusrow Baug | basic |
-| 34 | Afghan Church | basic |
-| 35 | Sassoon Dock | basic |
-| 36 | Radio Club | basic |
-| 37 | Mantralaya | basic |
-| 38 | Vidhan Bhavan | basic |
-| 39 | Air India Building | basic |
-| 40 | Trident Oberoi Nariman Point | basic |
-| 41 | Express Towers | basic |
-| 42 | NCPA | basic |
-| 43 | World Trade Centre Cuffe Parade | basic |
-| 44 | Wankhede Stadium | basic |
-| 45 | Brabourne Stadium | basic |
-| 46 | Marine Drive | basic |
-| 47 | Taraporewala Aquarium | basic |
-| 48 | Girgaon Chowpatty | basic |
-| 49 | Metro INOX Cinema | basic |
-| 50 | Crawford Market | rough model |
-| 51 | Mumbai Police Headquarters | basic |
-| 52 | JJ School of Art | basic |
-| 53 | Times of India Building | basic |
-| 54 | Cama Hospital | basic |
-| 55 | St Xavier's College | basic |
-| 56 | Jama Masjid | basic |
-| 57 | Zaveri Bazaar Mumbadevi Temple | basic |
-| 58 | Mangaldas Market | basic |
-| 59 | Minara Masjid | basic |
-| 60 | Royal Opera House | basic |
-| 61 | Mani Bhavan | basic |
-| 62 | Babulnath Temple | basic |
-| 63 | Walkeshwar Banganga | basic |
-| 64 | Hanging Gardens | basic |
-| 65 | Kamala Nehru Park | basic |
-| 66 | Raj Bhavan | basic |
-| 67 | Antilia | basic |
-| 68 | Mahalaxmi Temple | basic |
-| 69 | Haji Ali Dargah | basic |
-| 70 | Mahalaxmi Racecourse | basic |
-| 71 | Mahalaxmi Dhobi Ghat | basic |
-| 72 | Mumbai Central Station | basic |
-| 73 | Gloria Church Byculla | basic |
-| 74 | Bhau Daji Lad Museum | basic |
-| 75 | Byculla Zoo Rani Baug | basic |
-| 76 | Magen David Synagogue | basic |
-| 77 | JJ Hospital | basic |
-| 78 | Nehru Centre Planetarium | basic |
-| 79 | Nehru Science Centre | basic |
-| 80 | Atria Mall Worli | basic |
-| 81 | World One Lodha | basic |
-| 82 | Worli Sea Face | basic |
-| 83 | Bandra-Worli Sea Link | basic |
-| 84 | Worli Fort | basic |
-| 85 | Phoenix Palladium | basic |
-| 86 | Siddhivinayak Temple | basic |
-| 87 | Shivaji Park | basic |
-| 88 | Shivaji Mandir Dadar | basic |
-| 89 | Chaityabhoomi | basic |
-| 90 | Dadar station | basic |
-| 91 | Dadar Flower Market | basic |
-| 92 | Dadar TT Circle | basic |
-| 93 | Mahim Dargah | basic |
-| 94 | Mahim Church St Michael's | basic |
-| 95 | Mahim Fort | basic |
-| 96 | KEM Hospital | basic |
-| 97 | Tata Memorial Hospital | basic |
-| 98 | Five Gardens | basic |
-| 99 | Bandra station | rough model |
-| 100 | Mount Mary Church | basic |
-| 101 | Bandra Fort | basic |
-| 102 | Taj Lands End | basic |
-| 103 | Mannat Bandstand | basic |
-| 104 | Jio World Drive BKC | basic |
-| 105 | Bharat Diamond Bourse | basic |
-| 106 | National Stock Exchange | basic |
-| 107 | Mumbai Airport T2 | basic |
-| 108 | Juhu Beach | basic |
-| 109 | ISKCON Juhu | basic |
-| 110 | Prithvi Theatre | basic |
-| 111 | IIT Bombay Main Building | basic |
-| 112 | Powai Lake | basic |
-| 113 | Film City | basic |
-| 114 | Kanheri Caves | basic |
-| 115 | Global Vipassana Pagoda | basic |
+| Royal Bombay Yacht Club | **photo-matched**; corner tower position to be confirmed | yes |
+| Dhanraj Mahal | **photo-matched**; back plain | yes |
 
 ## Roads that join them, busiest with landmarks first
 
