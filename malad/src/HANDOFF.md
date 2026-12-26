@@ -107,3 +107,11 @@ All knobs in LT (also window.__city.LT): sun nearly overhead and a little north 
 - Compare with view angle 51.8 (vertical), which is the street camera's; 80 is far too wide.
 - Next: north side from x 1270 (new grey glass building behind black granite posts, building 21080, its drive and steps), then the south side x 1222-1270 at Shivaji Chowk, then on to x 1610; west of x 1126 after that.
 - Checks on up74: same as up73 except traffic overlaps 3 (was 0): brief brushes at the junctions near (1412,-213), (1418,-240) and (1188,-266), away from this stretch; the test is seeded, and the new rows shift the random traffic. To fix: vehicles giving way where lanes cross. Frame time unchanged (42/45/48 ms).
+
+## up75: street lighting
+- User's note: Mumbai roads are very well lit at night, mostly whitish light. All lamps are now white LED.
+- `LAMPS` rows `[x, footY, z, poleX, poleZ, strength, raised]`; two 3093x1645 maps (2.5 m a pixel: strength, foot height, mean direction) are read by every lit material through THREE.ShaderChunk (`lampAt`), so ground, walls, trees, people and vehicles are all lit. `LT.lamp` is the overall strength. No light is blocked by buildings (estimate).
+- After the old lamp loop a second pass walks every road and lane and adds a lamp wherever the nearest one of enough strength is more than 17-18 m away. Lamp positions are estimated, not seen in pictures. Inside finished strips (DONE, Khandwala Lane) only light is added, no pole: model the real poles by hand.
+- Dark asphalt gets a small sheen under lamps. Stars almost off, dim grey city glow.
+- `__city.LAMPS` for tests; `lampq.js` lists lamps near a spot.
+- Poles stand only more than 6 m from a road's ends and beside lanes wider than 2.8 m (otherwise light only): the jam test stays at 1/3/5.

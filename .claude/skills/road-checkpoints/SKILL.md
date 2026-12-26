@@ -64,3 +64,8 @@ description: Checkpoints every road in the Malad 3D page must pass, from first p
 - Goods must read as packets, bottles, jars, clothes or sweets from 5 m, never as plain blocks. Glass in front of goods is `clear`, not `gl`.
 - Compare at the street camera's angle (51.8 degrees vertical) from the same spot; a wider view hides mistakes in size.
 - Make sure the pictures are new: delete the old renders first and stop if the build failed.
+
+## Street light at night
+- Mumbai roads are very well lit, mostly by whitish LED light. Render every finished road at 21:00 from the driver's height as well as at 13:00.
+- The whole road surface must be readable between two lamps, never black; faces of buildings, people, trees and vehicles must be lit too, and pale concrete must not burn out to flat white.
+- Every pole seen in a picture is modelled; its light goes into `LAMPS`. Lanes and gallis are lit as well.
