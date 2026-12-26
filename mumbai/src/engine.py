@@ -34,8 +34,35 @@ q("x>680&&x<790","abs(x)<58");q("const N0=PL(-20).length;let NB=0;","const N0=PL
 S,k=re.subn(r"\b(q[TSCFYRN])\.mesh\(",r"turn(\1).mesh(",S);assert k==7,k
 q("G.fillText('मालाड',w/2,h/2+3)","G.fillText(NM[1]||NM[0],w/2,h/2+3,w-50)");q("G.fillText('मालाड',w/2,42)","NM[1]&&G.fillText(NM[1],w/2,42,126)");q("G.fillText('MALAD',w/2,h-40)","G.fillText(NM[0].toUpperCase(),w/2,h-40,w-50)");q("G.fillRect(w/2-80,h-64,160,46)","{const W=min(w-40,NM[0].length*32+20);G.fillRect(w/2-W/2,h-64,W,46)}")
 q("rk","rk",0) if 0 else None
+# per platform, from its mapped outline: the same parts, following the real edges
+q("function stn(NM,X0,ZC,ang){","function stn(NM,X0,ZC,ang,OUT){")
+q("PL=z=>{const x=xs(z),o=[];","OL=OUT?.map(([x,z])=>[(x-X0)*ca-(z-ZC)*sa,(x-X0)*sa+(z-ZC)*ca]),PL=z=>{if(OL){const o=[];for(let i=0,j=OL.length-1;i<OL.length;j=i++){const a=OL[j],b=OL[i];if((a[1]>z)!=(b[1]>z))o.push(a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]))}if(o.length<2)return[];o.sort((a,b)=>a-b);return o.at(-1)-o[0]>1.2?[[o[0],o.at(-1)]]:[]}const x=xs(z),o=[];")
+q("const Z0=-150,Z1=120,ST=5,","let Z0=-150,Z1=120;if(OUT){Z0=1e9;Z1=-1e9;for(const[x,z]of OUT){const l=(x-X0)*sa+(z-ZC)*ca;Z0=min(Z0,l);Z1=max(Z1,l)}Z0+=.3;Z1-=5.2}const ST=5,RF=OUT?[lerp(Z0,Z1,.1),lerp(Z0,Z1,.9)]:[-115,95],")
+q("const N0=PL(0).length;if(!N0)return;","const N0=OUT?1:PL(0).length;if(!N0)return;")
+q("if(z>=-115&&z<95){","if(z>=RF[0]&&z<RF[1]){")
+q("if(k==0&&!ok(a+1)&&!ok(b-1))continue;","if(!OUT&&k==0&&!ok(a+1)&&!ok(b-1))continue;")
+q("if(k||f<0)qY.add","if(OUT?onRail(...wo(x-3*f,z),3.4):k||f<0)qY.add")
+q("for(const[z,W]of[[82,10],[-16,5],[-104,5]]){","if(!OUT)for(const[z,W]of[[82,10],[-16,5],[-104,5]]){")
+S=S.replace("const terW=ter,","""const rG=new Map;for(const T of tracks)if(!T.met)for(let i=1;i<T.q.length;i++){const[a,b]=T.q[i-1],[c,d]=T.q[i],n=Math.ceil(hypot(c-a,d-b)/3)||1;for(let k=0;k<=n;k++){const x=lerp(a,c,k/n),z=lerp(b,d,k/n),q=floor(x/6)+','+floor(z/6);(rG.get(q)??rG.set(q,[]).get(q)).push(x,z)}}const onRail=(x,z,r=4)=>{for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const q=rG.get((floor(x/6)+u)+','+(floor(z/6)+v));if(q)for(let k=0;k<q.length;k+=2)if(hypot(q[k]-x,q[k+1]-z)<r)return 1}return 0};
+const terW=ter,""",1)
 S+="""
-for(const[n,m,x,z]of base.rst??[]){let b=null,d=70;for(const T of tracks)if(!T.met)for(let i=1;i<T.q.length;i++){const e=hypot(T.q[i][0]-x,T.q[i][1]-z);if(e<d){d=e;b=[T,i]}}if(!b||abs(x)>HX-190||abs(z)>HZ-190)continue;const[T,i]=b,A=T.q[max(0,i-3)],B=T.q[min(T.q.length-1,i+3)];let h=Math.atan2(B[0]-A[0],B[1]-A[1]);if(cos(h)<0)h+=PI;stn([n,m],T.q[i][0],T.q[i][1],h)}"""
+{const hasP=new Set((base.plat??[]).map(q=>q[0]));for(const[k,c]of base.plat??[]){const o=[];for(let i=0;i<c.length;i+=2)o.push([c[i]/10,c[i+1]/10]);let mx=0,mz=0;for(const[x,z]of o){mx+=x/o.length;mz+=z/o.length}let a=0,b=0,d=0;for(const[x,z]of o){a+=(x-mx)**2;b+=(z-mz)**2;d+=(x-mx)*(z-mz)}let h=PI/2-.5*Math.atan2(2*d,a-b);if(cos(h)<0)h+=PI;stn(base.rst[k],mx,mz,h,o)}
+ (base.rst??[]).forEach(([n,m,x,z],k)=>{if(hasP.has(k))return;let b=null,d=70;for(const T of tracks)if(!T.met)for(let i=1;i<T.q.length;i++){const e=hypot(T.q[i][0]-x,T.q[i][1]-z);if(e<d){d=e;b=[T,i]}}if(!b||abs(x)>HX-190||abs(z)>HZ-190)return;const[T,i]=b,A=T.q[max(0,i-3)],B=T.q[min(T.q.length-1,i+3)];let h=Math.atan2(B[0]-A[0],B[1]-A[1]);if(cos(h)<0)h+=PI;stn([n,m],T.q[i][0],T.q[i][1],h)})}
+/* foot bridges and their stairs where the map has them: over tracks and over roads */
+{const F=(base.fob??[]).map(([c,r])=>{const p=[];for(let i=0;i<c.length;i+=2)p.push([c[i]/10,c[i+1]/10]);return{p,r,y:max(...p.map(q=>ter(q[0],q[1])))+(r?6.6:5.9)}}),qT=new Quads,qC=new Quads,qR=new Quads,qF=new Quads,B=(x,y,z,a,b,c,k,ry=0)=>{mat(x,y,z,a,b,c,ry);kit.put(k)};
+ for(let k=0,go=1;go&&k<12;k++){go=0;for(const a of F)for(const b of F)if(a!==b&&abs(a.y-b.y)>.01&&[a.p[0],a.p.at(-1)].some(u=>b.p.some(v=>hypot(u[0]-v[0],u[1]-v[1])<1.6))){a.y=b.y=max(a.y,b.y);go=1}}
+ const strip=(p,w,f)=>{let s=0;for(let i=0;i<p.length-1;i++){const[a,b]=[p[i],p[i+1]],l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.3)continue;const ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l;f(a,b,ux,uz,l,s,i);s+=l}};
+ for(const o of F){const w=o.r?2.1:1.5,y=o.y;strip(o.p,w,(a,b,ux,uz,l,s)=>{const nx=-uz,nz=ux,e=.6,A=[a[0]-ux*e,a[1]-uz*e],C=[b[0]+ux*e,b[1]+uz*e],P=(q,o,h)=>[q[0]+nx*o,y+h,q[1]+nz*o],ry=Math.atan2(ux,uz);
+   qT.add(P(A,w,0),P(C,w,0),P(C,-w,0),P(A,-w,0),0,l/2,w);B((A[0]+C[0])/2,y-.62,(A[1]+C[1])/2,w*2,.6,l+e*2,'#8d9296',ry);for(const f of[-1,1]){qR.add(P(A,w*f,0),P(C,w*f,0),P(C,w*f,1.3),P(A,w*f,1.3),0,1,l/1.4);qF.add(P(A,(w+.45)*f,2.75),P(C,(w+.45)*f,2.75),P(C,(w+.45)*f,3),P(A,(w+.45)*f,3),0,1,l)}
+   qC.add(P(A,-w-.45,2.85),P(C,-w-.45,2.85),P(C,0,3.5),P(A,0,3.5),0,w/3,l/6);qC.add(P(A,0,3.5),P(C,0,3.5),P(C,w+.45,2.85),P(A,w+.45,2.85),0,w/3,l/6);
+   for(let d=1;d<l;d+=4)for(const f of[-1,1]){const x=a[0]+ux*d+nx*w*f,z=a[1]+uz*d+nz*w*f;B(x,y,z,.09,2.85,.09,'#4f93b8',ry)}
+   for(let d=min(2,l/2);d<l;d+=13){const x=a[0]+ux*d,z=a[1]+uz*d,g=ter(x,z);if(onRail(x,z,2.6)||(nearSeg(x,z,r=>r[2]<7)?.d??9)<.6)continue;for(const f of[-1,1])B(x+nx*(w-.3)*f,g-.6,z+nz*(w-.3)*f,.38,y-g,.38,'#4f93b8',ry)}})}
+ const top=(x,z)=>{let b=null,m=12;for(const o of F)strip(o.p,0,(a,c,ux,uz,l)=>{const t=clamp((x-a[0])*ux+(z-a[1])*uz,0,l),d=hypot(a[0]+ux*t-x,a[1]+uz*t-z);if(d<m){m=d;b=o.y}});return b},pl=(x,z)=>{for(const[,c]of base.plat??[]){let q=false;for(let i=0,j=c.length-2;i<c.length;j=i,i+=2)if(c[i+1]>z*10!=c[j+1]>z*10&&x*10<(c[j]-c[i])*(z*10-c[i+1])/(c[j+1]-c[i+1])+c[i])q=!q;if(q)return 1.25}return.1};
+ for(const c of base.stp??[]){const p=[];for(let i=0;i<c.length;i+=2)p.push([c[i]/10,c[i+1]/10]);const y0=top(...p[0]);if(y0==null)continue;const e=p.at(-1),y1=ter(e[0],e[1])+pl(e[0],e[1]);let L=0;for(let i=1;i<p.length;i++)L+=hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);const w=1.25;if(L<(y0-y1)*.9){const q=p.at(-2),l=hypot(e[0]-q[0],e[1]-q[1])||1,k=(y0-y1)*1.6-L;p.push([e[0]+(e[0]-q[0])/l*k,e[1]+(e[1]-q[1])/l*k]);L+=k}
+  strip(p,w,(a,b,ux,uz,l,s)=>{const nx=-uz,nz=ux,ry=Math.atan2(ux,uz),H=d=>lerp(y0,y1,d/L),n=Math.ceil(l/.5);for(let k=0;k<n;k++){const d=(k+.5)*l/n;B(a[0]+ux*d,H(s+d)-.42,a[1]+uz*d,w*2,.36,l/n*1.04,'#8f8a80',ry)}for(const f of[-1,1]){const P=(q,d,h)=>[q[0]+nx*w*f,H(d)+h,q[1]+nz*w*f];qR.add(P(a,s,0),P(b,s+l,0),P(b,s+l,1.1),P(a,s,1.1),0,1,l/1.4)}
+   const P=(q,d,o,h)=>[q[0]+nx*o,H(d)+h,q[1]+nz*o];qC.add(P(a,s,-w-.3,2.9),P(b,s+l,-w-.3,2.9),P(b,s+l,w+.3,2.9),P(a,s,w+.3,2.9),0,w/3,l/6);for(let d=1;d<l;d+=4)for(const f of[-1,1])B(a[0]+ux*d+nx*w*f,H(s+d)-.1,a[1]+uz*d+nz*w*f,.08,3,.08,'#4f93b8',ry)})}
+ const D=THREE.DoubleSide;if(qT.p.length)qT.mesh(std({color:'#8f8d86',side:D}),true);if(qC.p.length)qC.mesh(std({side:D,metalness:.2,map:tex(128,128,(G,w,h)=>{speck(G,w,h,'#7d9fb4',['#7296ab','#8aaabd','#6b8ea3'],500,3);for(let x=0;x<w;x+=8){G.fillStyle='rgba(0,0,0,.16)';G.fillRect(x,0,3,h)}})}),true);if(qF.p.length)qF.mesh(std({color:'#3f7ea3',side:D}));
+ if(qR.p.length)qR.mesh(std({side:D,alphaTest:.4,map:tex(128,128,(G,w,h)=>{G.clearRect(0,0,w,h);G.strokeStyle=G.fillStyle='#4a87ad';G.fillRect(0,0,w,9);G.fillRect(0,h-9,w,9);G.lineWidth=6;for(let x=0;x<w;x+=16)G.fillRect(x,0,5,h)})}))}"""
 cut(a,b,S)
 i=ln("IDX.unshift(['Malad railway station'");L[i]=L[i].replace(";IDX.unshift(['Malad railway station','Station',700,-16])",";for(const[n,,x,z]of base.rst??[])IDX.unshift([n+' railway station','Station',x,z])").replace("n+' metro station'","n+' metro'")
 i=ln('const SUBC=(x,z)=>');L[i]=re.sub(r'const SUBC=\(x,z\)=>\{.*?\};','const SUBC=()=>1e9;',L[i],count=1) if L[i].count('};')else 'const SUBC=()=>1e9;'
@@ -58,7 +85,7 @@ t=re.sub(r"r\.ix([!=]=)\d{4}",r"r.ix\1-1",t);t=re.sub(r"/\^Shivaji road/i\.test\
 def g(a,b,n=1):
     global t
     assert t.count(a)==n,(t.count(a),a[:90]);t=t.replace(a,b)
-g("{const h=PK.filter(p=>!(","{const rG=new Map;for(const T of tracks)if(!T.met)for(let i=1;i<T.q.length;i++){const[a,b]=T.q[i-1],[c,d]=T.q[i],n=Math.ceil(hypot(c-a,d-b)/3)||1;for(let k=0;k<=n;k++){const x=lerp(a,c,k/n),z=lerp(b,d,k/n),q=floor(x/6)+','+floor(z/6);(rG.get(q)??rG.set(q,[]).get(q)).push(x,z)}}const onRail=(x,z)=>{for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const q=rG.get((floor(x/6)+u)+','+(floor(z/6)+v));if(q)for(let k=0;k<q.length;k+=2)if(hypot(q[k]-x,q[k+1]-z)<4)return 1}return 0};const h=PK.filter(p=>!onRail(p.x,p.z)&&!(")
+g("{const h=PK.filter(p=>!(","{const h=PK.filter(p=>!onRail(p.x,p.z)&&!(")
 # 6. data of the square asked for in the address; shared pictures and models beside the page
 g("SQP='';","SQP='s/'+SQ.join('_')+'/';");g("async function load(f){const r=await fetch(f)","const OWN=new Set(['base.json','buildings.json','roads.json','trees.json','places.json','site.json','land.json','extra.json','match.json','ground.jpg','land.png']);async function load(f){const r=await fetch((OWN.has(f)?SQP:'')+f)")
 g("i.src=f})","i.src=(OWN.has(f)?SQP:'')+f})");g("load('ground.jpg')","load(SQP+'ground.jpg')");g("fetch('boards.json')","fetch(SQP+'boards.json')")

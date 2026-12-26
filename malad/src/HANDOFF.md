@@ -160,3 +160,13 @@ up84 (written, not yet in chk.sh): K.shops / K.floors build shop fronts and uppe
 - `engine.py` turns malad/work/app.html (after bld.sh) into city.html: drops the Malad block, switches off every test for a place in Malad, makes metro and railway stations from the map, reads its data from s/c_r/. Run it after every change of the Malad page.
 - up89 (both pages): driving off an edge opens the next square with the same car, speed and hour; other areas are in the search box. Needs squares.json (publish.py writes it).
 - Look and check: shot.cjs out.png c_r[@hour] m0 m5 top x,z,heading ; cross.cjs c_r n|s|e|w drives over an edge.
+
+### Where Mumbai stands (26 Dec, 13:25) and next steps
+- NOT published: city pages, up89 (edge crossing), Malad matched roads (match.json). The live page is still 1798268445-2c21. Malad's full checks have not run on the current build.
+- all.sh batch 2 was still building; read work/log/*.log ("done in" = finished). 0,-5 and 0,-6 failed in batch 1 only because square.py was edited mid-run; batch 2 redoes them from `yard`. Don't edit square.py while all.sh runs.
+- Then: publish.py (links, squares.json), cross.cjs 0_0 n (the first try reached city.html; it then failed because that square was being rebuilt, so the crossing is unproven), look at each square by day and @21.
+- Underground lines (level < 0, Metro 3) are drawn as surface track: drop them from rails and rails2.
+- Stations: square.py finish writes rst, plat, fob, stp, sbl from the map; engine.py draws platforms, bridges and stairs from them (seen at Borivali only). To add, from pictures: ochre end boards with black Marathi/Hindi/English on two posts; white diamond with red ring and dark blue bar on pillars; gabled sheet roofs, some blue and white striped; steel lattice portals over all tracks. Trains and masts already exist.
+- Landmark stations not started. CSMT (square 0,-7): the map name sits on the office block; the heritage building is the unnamed footprints near x -1077..-986, z -1553..-1435 (north pavilion, centre, south pavilion), front facing west to the road, brown-yellow stone, pointed arches, gables, central dome, corner spires. Churchgate: 8-floor office block near x -1890..-1837, z -867..-762, slatted sun screens, mural on one corner, long sheds to the north. Bandra (0,-4 near -374,-1895): long low building, red tile roofs, central arch and small tower with pyramid roof. Find buildings by place, not index: indexes change on rebuild.
+- South Mumbai has black and yellow taxis; the street views there showed no autorickshaws.
+- view.py c_r top|look name,x,z[,metres]: a few reference views, same queue and STOP rule as see.py.

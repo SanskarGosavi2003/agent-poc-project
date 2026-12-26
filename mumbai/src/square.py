@@ -1,5 +1,6 @@
 """Builds the first version of one square from open map data: python3 square.py c,r [first step]
 Runs the Malad preparation scripts unchanged except for paths, place and the few Malad-only rules listed in FIX. Output: work/sq/<c>_<r>/"""
+import warnings;warnings.filterwarnings('ignore')
 import sys,os,re,json,time,shutil,subprocess,numpy as np
 from grid import *
 H=os.path.dirname(os.path.abspath(__file__));M=H+'/../../malad/src/';RAW=H+'/../work/raw/'
@@ -59,7 +60,10 @@ def main(c,r,first):
         b=json.load(open(D+'base.json'));f=PH+'buildings_clip.json';B=json.load(open(f));pt=lambda c:[(c[i]/10,c[i+1]/10) for i in range(0,len(c)-1,2)]
         R=[LineString(pt(q[2])) for q in b['rails'] if q[0] not in('subway','monorail','tram') and len(q[2])>3 and not q[3]>0]
         if not R:return
-        Z=unary_union(R).buffer(10).buffer(-7.2);shapely.prepare(Z);K=[];n=0
+        import pyarrow.parquet as pq;from shapely import wkb;from shapely.ops import transform
+        loc=lambda g:transform(lambda x,y,z=None:(lambda q:(np.asarray(q[0])-X,Y-np.asarray(q[1])))(P(x,y)),wkb.loads(g))
+        U=unary_union(R);PF=[z.buffer(1) for q in pq.read_table(Q+'infrastructure.parquet',columns=['class','geometry']).to_pylist() if q['class']=='platform' for z in [loc(q['geometry'])] if z.geom_type!='Point' and z.distance(U)<7]
+        Z=unary_union([U.buffer(10).buffer(-7.2)]+PF);shapely.prepare(Z);K=[];n=0
         for x in B:
             g=Polygon(pt(x[5])).buffer(0) if len(x[5])>5 else None
             if g is not None and Z.intersects(g) and Z.intersection(g).area>.3*g.area:n+=1
@@ -69,13 +73,52 @@ def main(c,r,first):
         run('prep_v2.py')
         for f in('buildings.json','trees.json'):shutil.copy(D+f,PH+f)
     def finish():
-        import pyarrow.parquet as pq;from shapely import wkb
-        b=json.load(open(D+'base.json'));S=[]
-        for q in pq.read_table(Q+'infrastructure.parquet',columns=['class','names','geometry']).to_pylist():
+        # railway stations as mapped: platforms, foot bridges (all over the square), stairs, station buildings
+        import pyarrow.parquet as pq,shapely,math;from shapely import wkb,STRtree;from shapely.ops import transform
+        from shapely.geometry import LineString,Point,box
+        loc=lambda g:transform(lambda x,y,z=None:(lambda q:(np.asarray(q[0])-X,Y-np.asarray(q[1])))(P(x,y)),wkb.loads(g));BB=box(-HX,-HZ,HX,HZ);co=lambda c:[round(float(v)*10) for p in c for v in p[:2]]
+        b=json.load(open(D+'base.json'));S=[];ln=lambda c:LineString([(c[i]/10,c[i+1]/10) for i in range(0,len(c)-1,2)])
+        heavy=[ln(q[2]) for q in b['rails'] if q[0] not in('subway','monorail','tram','light_rail') and len(q[2])>3];RT=STRtree(heavy) if heavy else None
+        rail=lambda g,d:RT is not None and len(RT.query(g,'dwithin',d))>0
+        I=pq.read_table(Q+'infrastructure.parquet',columns=['class','names','geometry']).to_pylist();PF=[]
+        for q in I:
             if q['class'] in('railway_station','railway_halt') and q['names'] and q['names'].get('primary'):
-                g=wkb.loads(q['geometry']).centroid;x,y=P(g.x,g.y);x-=X;z=Y-y;cm=dict(q['names'].get('common') or []);n=re.sub(r' (railway station|station)$','',cm.get('en') or q['names']['primary'],flags=re.I)
-                if abs(x)<HX and abs(z)<HZ and not any((x-s[2])**2+(z-s[3])**2<200**2 for s in S):S.append([n,cm.get('mr') or cm.get('hi') or '',round(x),round(z)])
-        b['rst']=S;json.dump(b,open(D+'base.json','w'),ensure_ascii=False,separators=(',',':'));print('stations',S)
+                ce=loc(q['geometry']).centroid;cm=dict(q['names'].get('common') or []);n=re.sub(r'( railway station| station)?( \((western|central|harbour) line\))?$','',cm.get('en') or q['names']['primary'],flags=re.I)
+                if BB.contains(ce) and rail(ce,60) and not any(math.dist((ce.x,ce.y),s[2:4])<250 for s in S):S.append([n,cm.get('mr') or cm.get('hi') or '',round(ce.x),round(ce.y)])
+            if q['class']=='platform':
+                g=loc(q['geometry'])
+                for z in getattr(g,'geoms',[g]):
+                    if z.geom_type=='LineString':z=z.buffer(2.6,cap_style=2)
+                    if z.geom_type=='Polygon' and z.area>250 and BB.contains(z.centroid) and rail(z,7):PF.append(z.buffer(0).simplify(.4))
+        PO=[]
+        for z in PF:
+            if z.geom_type!='Polygon':continue
+            k=min(range(len(S)),key=lambda i:math.dist((z.centroid.x,z.centroid.y),S[i][2:4])) if S else -1
+            if k>=0 and z.distance(Point(S[k][2:4]))<330:PO.append([k,co(list(z.exterior.segmentize(9).coords)[:-1])])
+        sg=[q for q in pq.read_table(Q+'segment.parquet',columns=['subtype','class','level_rules','geometry']).to_pylist() if q['subtype']=='road' and q['class'] in('footway','steps','path','pedestrian')]
+        up=[];st=[]
+        for q in sg:
+            g=loc(q['geometry'])
+            if g.geom_type!='LineString' or g.length<2 or not BB.contains(g.centroid):continue
+            if q['class']=='steps':st.append(g)
+            elif max([l['value'] or 0 for l in q['level_rules'] or []] or [0])>0:up.append(g)
+        U=STRtree(up) if up else None;SP=[]
+        for g in st:
+            if U is None:continue
+            e=[Point(g.coords[0]),Point(g.coords[-1])];d=[min([up[i].distance(p) for i in U.query(p.buffer(9))] or [99]) for p in e]
+            if min(d)>8 or g.length>45:continue
+            SP.append(co(g.coords if d[0]<=d[1] else list(g.coords)[::-1]))            # top first
+        b['rst']=S;b['plat']=PO;b['fob']=[[co(g.simplify(.3).coords),int(rail(g,3))] for g in up];b['stp']=SP
+        BL=pq.read_table(Q+'building.parquet',columns=['class','geometry']).to_pylist();b['sbl']=[[round(e.x),round(e.y)] for q in BL if q['class']=='train_station' for e in [loc(q['geometry']).centroid] if BB.contains(e)]
+        json.dump(b,open(D+'base.json','w'),ensure_ascii=False,separators=(',',':'))
+        R=json.load(open(D+'roads.json'));K=[];n=0
+        for w in R:
+            if w[2]==7 and U is not None and len(w[5])>3:
+                m=ln(w[5]).interpolate(.5,normalized=True)
+                if len(U.query(m,'dwithin',.8)):n+=1;continue
+            K.append(w)
+        open(D+'roads.json','w').write('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in K)+'\n]')
+        print('stations',[s[0] for s in S],'platforms',len(PO),'foot bridges',len(up),'stairs',len(SP),'paths lifted off the ground',n)
         json.dump({"b":{},"s":[],"x":[]},open(D+'match.json','w'),separators=(',',':'));open(D+'boards.json','w').write('{"p":0,"b":[]}');open(D+'survey.json','w').write('{}')
         json.dump({'c':c,'r':r,'x':c*2*HX,'z':-r*2*HZ},open(D+'square.json','w'))
         print({f:os.path.getsize(D+f)//1024 for f in sorted(os.listdir(D)) if os.path.isfile(D+f)})
