@@ -4,7 +4,7 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 
 ## The 115 places, in order of work
 
-**9 photo-matched, 7 rough models, 99 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
+**10 photo-matched, 6 rough models, 99 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
 
 | # | Place | Status | Live |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 11 | Eros Cinema | basic | yes |
 | 12 | Oval Maidan | basic | yes |
 | 13 | Azad Maidan | basic | yes |
-| 14 | Prince of Wales Museum (CSMVS) | rough model | yes |
+| 14 | Prince of Wales Museum (CSMVS) | **photo-matched**; great dome height and the back estimated | not yet |
 | 15 | Jehangir Art Gallery | basic | yes |
 | 16 | Regal Cinema | **photo-matched**; back plain | yes |
 | 17 | National Gallery of Modern Art | basic | yes |

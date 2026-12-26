@@ -170,3 +170,7 @@ PM_1: https://www.mapillary.com/app/?pKey=950008860299390
 PM_1: https://www.mapillary.com/app/?pKey=1318534232775886
 PM_1: https://www.mapillary.com/app/?pKey=1351026452882994
 PM_1: https://www.mapillary.com/app/?pKey=1590159221606647
+
+CSMVS museum: street photos on Mapillary, CC BY-SA 4.0; outline and garden paths from OpenStreetMap contributors, ODbL
+ruslan_fat: https://www.mapillary.com/app/?pKey=1676666047290897
+ruslan_fat: https://www.mapillary.com/app/?pKey=2388270171923006

@@ -13,7 +13,7 @@ M={
 'Rajabai Clock Tower':('Rajabai Clock Tower and University Library','P','tower above 24 m; foot and library estimated'),
 'University of Mumbai Fort':('University Convocation Hall','R',''),
 'Churchgate station':('landmarks.js:CHURCHGATE','R','office block over the station'),
-'Prince of Wales Museum (CSMVS)':('Chhatrapati Shivaji Maharaj Museum (CSMVS)','R',''),
+'Prince of Wales Museum (CSMVS)':('Chhatrapati Shivaji Maharaj Museum (CSMVS)','P','great dome height and the back estimated'),
 'Asiatic Library Town Hall':('Asiatic Library (Town Hall)','P','sides and back estimated'),
 'Crawford Market':('Crawford Market','R',''),
 'Haji Ali Dargah':('Haji Ali Dargah','R','plan from the map, published heights; smaller parts from general knowledge'),
