@@ -30,7 +30,7 @@ jobs:
         run: bash ci/build.sh site-data
       - name: Browser for the checks
         run: |
-          npm i --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright@1.56.1
+          npm i --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright@1.63.0
           cd "$RUNNER_TEMP/tools" && npx playwright install --with-deps chromium
       - name: Check every area
         env: { TRAFFIC: '1', SITE: malad/site }
