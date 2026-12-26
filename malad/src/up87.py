@@ -8,7 +8,7 @@ r("const ONR={n:0};RD.forEach(","""for(const q of MT.n??[])BL.push(q);for(const 
 {const S=MT.b,cut=MT.x.filter(q=>q[0]=='clear');if(cut.length){const K=TR.filter(q=>!cut.some(c=>(q[0]/10-c[1])**2+(q[1]/10-c[2])**2<c[3]*c[3]));TR.length=0;for(const q of K)TR.push(q)}for(const q of MT.x)if(q[0]=='tree')TR.push([Math.round(q[1]*10),Math.round(q[2]*10),q[3]])
  for(const s of MT.s){const c=BL[s[0]][5],n=c.length/2,i=s[1],j=(i+1)%n,x=c[2*i]/10,z=c[2*i+1]/10,dx=c[2*j]/10-x,dz=c[2*j+1]/10-z,l=Math.hypot(dx,dz)||1,u=(s[2]+s[3])/2;s.p=[x+dx/l*u,z+dz/l*u,Math.atan2(-dz/l,dx/l),s[3]-s[2]];(BL[s[0]].mb??=[]).push([i,s[2],s[3],s[4],s[5]])}for(const q of MT.x)if(q[0]=='awn')(BL[q[1]].mb??=[]).push([q[2],q[3],q[4],q[5]-.3,q[5]+.1])
  const hit=(x,z,w)=>MT.s.some(s=>Math.hypot(s.p[0]-x,s.p[1]-z)<(s.p[3]+w)*.5);XTR.names=XTR.names.filter(q=>!hit(q[1]/10,q[2]/10,q[4]/10));for(const p of PLC)if(p[4]&&hit(p[4][0]/10,p[4][1]/10,p[4][3]/10))p[4]=0;
- const own=new Set(MT.x.filter(q=>q[0]=='nowall').map(q=>q[1]));if(own.size)XTR.walls=XTR.walls.filter(([,c])=>!MT.x.some(q=>q[0]=='nowall'&&Math.hypot((c[0]+c[2])/20-q[1],(c[1]+c[3])/20-q[2])<q[3]))}
+ const own=new Set(MT.x.filter(q=>q[0]=='nowall').map(q=>q[1]));if(own.size)XTR.walls=XTR.walls.filter(([,c])=>!MT.x.some(q=>q[0]=='nowall'&&Math.hypot((c[0]+c[2])/20-q[1],(c[1]+c[3])/20-q[2])<q[3]));XTR.gates=XTR.gates.filter(c=>!MT.x.some(q=>q[0]=='nowall'&&Math.hypot(c[0]/10-q[1],c[1]/10-q[2])<q[3]))}
 const ONR={n:0};RD.forEach(""")
 # boards
 r("/* shop boards drawn from the listed name:","for(const s of MT.s){const b=BL[s[0]],[x,z,a,w]=s.p;SGN.push({n:'',x,z,a,w,y:b[2]/10-.1,up:0,k:6,ly:s[4],hh:s[5]-s[4],of:(s[8]??.62)+.02,m:s,h:1,s:-1})}\n/* shop boards drawn from the listed name:")
@@ -16,7 +16,7 @@ r("of=s.ly!=null?.6:s.up?.62:.7,","of=s.of??(s.ly!=null?.6:s.up?.62:.7),")
 r("function signBoard(g,X,Y,W,H,s){{","""function matchBoard(g,X,Y,W,H,s){const[, , , , , ,bg,L]=s.m,w=s.w,h=s.hh;g.save();g.beginPath();g.rect(X,Y,W,H);g.clip();g.translate(X,Y);g.scale(W/w,H/h);if(Array.isArray(bg)){const G=g.createLinearGradient(0,0,0,h);G.addColorStop(0,bg[0]);G.addColorStop(1,bg[1]);g.fillStyle=G}else g.fillStyle=bg;g.fillRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';
  for(const q of L){if(q[0]=='#'){g.fillStyle=q[5];g.fillRect(q[1]*w,q[2]*h,(q[3]-q[1])*w,(q[4]-q[2])*h);continue}if(q[0]=='o'){g.fillStyle=q[4];g.beginPath();g.arc(q[1]*w,q[2]*h,q[3]*h,0,7);g.fill();continue}
   const[tx,cx,cy,z,c,F='',mw=.94]=q,ff=F.includes('s')?'Georgia,"Noto Serif Devanagari","Mukta",serif':F.includes('a')?'Arial,"Mukta",sans-serif':F.includes('i')?'"Snell Roundhand","Brush Script MT",cursive':F.includes('d')?'"Mukta","Noto Sans Devanagari",sans-serif':'"Hanken Grotesk","Mukta",Arial,sans-serif',rot=F.includes('r'),S=rot?z*w:z*h;g.save();g.translate(cx*w,cy*h);if(rot)g.rotate(-Math.PI/2);g.scale(S/60,S/60);g.font=(F.includes('l')?'500 ':'800 ')+(F.includes('t')?'italic ':'')+'60px '+ff;const m=g.measureText(tx).width*S/60,lim=(rot?h:w)*mw;if(m>lim)g.scale(lim/m,1);g.fillStyle=c;g.fillText(tx,0,0);g.restore()}
- g.restore();g.strokeStyle='rgba(40,34,28,.5)';g.lineWidth=2;g.strokeRect(X+1,Y+1,W-2,H-2)}
+ g.fillStyle='rgba(120,114,104,.17)';g.fillRect(0,0,w,h);g.restore();g.strokeStyle='rgba(40,34,28,.5)';g.lineWidth=2;g.strokeRect(X+1,Y+1,W-2,H-2)}
 function signBoard(g,X,Y,W,H,s){if(s.m)return matchBoard(g,X,Y,W,H,s);{""")
 # fascia behind each board, extra objects
 r(" for(const q of XTR.names)if(q[7]!='shop'){const a=q[3]/100,",""" const ceil_=Math.ceil;for(const s of MT.s){const[x,z,a,w]=s.p,o=s[8]??.62,y=BL[s[0]][2]/10-.1+s[4],h=s[5]-s[4];inP(wallP,x+sin(a)*o/2,z+cos(a)*o/2,'#77726a',y-.03,w+.06,h+.06,o,a);BL[s[0]].nm=1}
@@ -37,4 +37,6 @@ r("bal=col>.62&&s==1&&!low;","bal=col>.62&&s==1&&!low&&!mk;")
 r("if(kn<7&&h2>.6&&road>1.6)q('awn'","if(kn<7&&h2>.6&&road>1.6&&!mk)q('awn'");r("if(free&&b.un.has(i*200+a))q('board'","if(free&&!mk&&b.un.has(i*200+a))q('board'")
 r("if(h>.7&&!low)q('ac')","if(h>.7&&!low&&!mk)q('ac')");r("if(h>.42&&h<.47&&!b.nm)q('wtarp'","if(h>.42&&h<.47&&!b.nm&&!mk)q('wtarp'")
 r("if(low)continue;if(c<1)q('tbal'","if(low||mk)continue;if(c<1)q('tbal'")
+r("if(!k||X>1131&&X<1204&&Z>-410&&Z<-300||isDone(X,Z))continue;","if(!k||X>1131&&X<1204&&Z>-410&&Z<-300||isDone(X,Z)||CLR.some(c=>hypot(c[1]-X,c[2]-Z)<c[3]))continue;")
+r("const ONR={n:0};","const CLR=MT.x.filter(q=>q[0]=='clear'||q[0]=='nowall');const ONR={n:0};")
 open(f,'w').write(t)

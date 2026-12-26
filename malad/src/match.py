@@ -11,7 +11,7 @@ s  [building, edge, left m, right m, bottom m, top m, background "#rrggbb" or ["
    line: [words, centre x 0..1, centre y 0..1 from the top, letter height as part of board height, "#colour", font letters, widest part 0..1]
    font letters: "" plain bold, "a" Arial, "s" serif, "i" script, "d" Marathi/Hindi, add "l" light, "t" slanted, "r" turned upright (letter height is then part of board WIDTH)
    ["#",x0,y0,x1,y1,"#colour"] a filled band; ["o",x,y,radius as part of height,"#colour"] a dot
-x  ["tree",x,z,kind 0..5 (1 palm)] ["clear",x,z,radius] removes trees  ["wall",x,z,X,Z,"#c"] 1.9 m  ["low",x,z,X,Z,"#c"] 1.1 m  ["nowall",x,z,radius] removes estimated walls
+x  ["tree",x,z,kind 0..5 (1 palm)] ["clear",x,z,radius] removes trees and wild grass  ["wall",x,z,X,Z,"#c"] 1.9 m  ["low",x,z,X,Z,"#c"] 1.1 m  ["nowall",x,z,radius] removes estimated walls, gates and wild grass
    ["awn",building,edge,left m,right m,height where it meets the wall,out m,"#colour","tin"|"cloth"|"flat"]  awning over a shop front (flat = concrete ledge)
    ["gate",x,z,angle,clear width,pillar height,"#pillar","#iron" or null]  ["box",x,z,y,w,h,d,angle,"#c"] y = bottom above ground; "solid" = same but cannot be driven through
    ["spire",x,z,y,width,height,"#c",angle] temple tower with flag  ["dome",x,z,y,width,height,"#c"]

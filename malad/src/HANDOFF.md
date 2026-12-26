@@ -144,3 +144,19 @@ up83: Daftary Road south side x 1376-1402 (Parwati Niwas to the corner of Poddar
 jschk.sh upNN.py: syntax check of a patch's drawing code before a build. loads.js page.html: does the page start, and where is it busy if not. views_pn.txt: cameras for up83.
 The Mac sleeps with the lid closed (caffeinate does not stop that): every render then times out. Check `ioreg -r -k AppleClamshellState -d 1` before blaming the page.
 up84 (written, not yet in chk.sh): K.shops / K.floors build shop fronts and upper floors from short lists. Use it for every new stretch, about 100 m per publish.
+
+## up84 to up88 and road matching
+- up84, up85: exact rows on Daftary Road and their fixes. up86: whole-map fronts, `extra.json` (made by names.py: listed names, estimated walls and gates).
+- up87: reads `match.json` (made by match.py from match/*.json, one file per road): heights, colours, shops, real boards, awnings, missing buildings, trees, walls, gates. Format in the head of match.py, method in match/README.md. The page does not start without match.json: publish it with index.html.
+- up88: hand-made vehicles (rickshaw, taxi colours, jeep, vans, pickups, cargo three-wheeler, tempo, tanker, mixer, buses, Bullet, delivery scooters). To add one: `add(name, behaviour class, length, width, height, wheels, parts)` and a share in VK.
+- see.py: lists a road's buildings, lays a metre ruler over street views, renders our page beside them. Run from work/ref. bld.sh copies src over work, so edit scripts in src.
+- vlook.js: close-ups of vehicles in traffic, `node vlook.js out.png auto:.6 best:.4:6` (kind:angle:distance).
+
+
+## All of Mumbai (started 26 Dec 2026) -> ../../mumbai
+- The city is 27 squares the size of the Malad page (7732 x 4112 m). Malad is square 0,0; the first number counts east, the second north. Names: mumbai/src/names.json.
+- Data once for the city: get_map.py (Overture), get_ground.py, get_sat.py, get_heights.py c,r (about 2 min a square). `plan.py` lists the squares with buildings, land and stations.
+- `square.py c,r [first step]` runs the Malad preparation scripts for that square (paths, centre and Malad-only rules swapped, see FIX) -> mumbai/work/sq/c_r. About 2-3 min. `all.sh 2 c,r ...` runs several.
+- `engine.py` turns malad/work/app.html (after bld.sh) into city.html: drops the Malad block, switches off every test for a place in Malad, makes metro and railway stations from the map, reads its data from s/c_r/. Run it after every change of the Malad page.
+- up89 (both pages): driving off an edge opens the next square with the same car, speed and hour; other areas are in the search box. Needs squares.json (publish.py writes it).
+- Look and check: shot.cjs out.png c_r[@hour] m0 m5 top x,z,heading ; cross.cjs c_r n|s|e|w drives over an edge.
