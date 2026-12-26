@@ -23,7 +23,12 @@ function photoSky(h){mood(h);""")
     r("ao:[.4,.43,.5]","ao:[.2,.235,.31]")
     # ---- night: the sea goes dark, and so do the buildings beyond the edge, leaving their windows
     r("water.rotation.x=-PI/2;","{const M=water.material;M.uniforms.nk={value:1};M.fragmentShader=M.fragmentShader.replace('void main() {','uniform float nk;\\nvoid main() {').replace('vec3( 0.1 ) + reflectionSample','vec3( 0.1 )*nk + reflectionSample')}water.rotation.x=-PI/2;")
-    r("wu.time.value=T*.3;","wu.time.value=T*.3;wu.nk.value=lerp(1,.03,env.night);if(globalThis.FARS)FARS.color.copy(pU.hz.value).multiplyScalar(.55);if(globalThis.FARM)FARM.color.setScalar(lerp(1,.16,env.dark));")
+    # ---- the sea off Mumbai is silty and choppy: buildings smear into long soft streaks, never a mirror image, and the water shows its own grey-green
+    r("water.rotation.x=-PI/2;water.position.y","""{const M=water.material,f=(a,b)=>{const n=M.fragmentShader.replace(a,()=>b);if(n==M.fragmentShader)console.warn('water: '+a.slice(0,40));M.fragmentShader=n};M.uniforms.hz=pU.hz;f('uniform float nk;','uniform float nk;uniform vec3 hz;');
+f('vec3 reflectionSample = vec3( texture2D( mirrorSampler, mirrorCoord.xy / mirrorCoord.w + distortion ) );','vec2 mc=mirrorCoord.xy/mirrorCoord.w+distortion*1.4;float jt=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))));vec3 reflectionSample=vec3(0.);for(int i=0;i<12;i++){float k=(float(i)+jt)/12.-.5;reflectionSample+=min(texture2D(mirrorSampler,mc+vec2(k*(fract(float(i)*.618)-.5)*.05,k*.24)).rgb,vec3(1.6));}reflectionSample/=12.;');
+f('float rf0 = 0.3;','float rf0 = 0.03;');f('float reflectance = rf0 + ( 1.0 - rf0 ) * pow( ( 1.0 - theta ), 5.0 );','float reflectance = rf0 + .47 * pow( 1.0 - theta, 4.0 );');
+f('( sunColor * diffuseLight * 0.3 + scatter ) * getShadowMask()','vec3(.30,.33,.27)*(hz*.85+sunColor*diffuseLight*.12)*(.75+.5*surfaceNormal.x+.25*surfaceNormal.y)*mix(.25,1.,nk)');f('vec3( 0.1 )*nk + ','')}water.rotation.x=-PI/2;water.position.y""")
+    r("wu.time.value=T*.3;","wu.time.value=T*.3;wu.nk.value=lerp(1,.03,env.night);if(globalThis.FARS)FARS.color.copy(pU.hz.value).multiplyScalar(.4);if(globalThis.FARM)FARM.color.setScalar(lerp(1,.16,env.dark));")
     r("far(o));PBM.push(m)}},50);","far(o));PBM.push(m);globalThis.FARM=m}},50);")
     # ---- a coloured dusk is metered for the sky, and the sea beyond the edge holds its colour
     r("*lerp(1,LT.exp,dy);pU.hk","*lerp(1,LT.exp,dy)*lerp(1,.66,SKY.a*(1-dy));pU.hk")
