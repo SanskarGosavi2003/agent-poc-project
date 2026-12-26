@@ -402,10 +402,49 @@
  for(const[u,v]of[[-12,6],[12,6],[-12,-32],[12,-32]])f.turret(u,v,1.9,17,7,'onion',3.4,st,tr,'#d9d5c8');for(const s of[-1,1])for(const v of[0,-28])f.turret(s*39,v,2.2,0,20,'onion',3.6,st,tr,'#d9d5c8');
  for(const s of[-1,1])for(let i=0;i<4;i++){const u=s*(16.5+i*5.6);f.put('box',u,6.2,.9,3.2,.35,1.8,tr);f.put('box',u,6.5,1.7,3.2,1,.15,tr);for(const k of[-1,1])f.put('box',u+k*1.45,6.5,1.6,.2,3.4,.2,tr);f.put('hip',u,9.8,.9,3.8,1.1,2.2,tr)}
  f.put('rarch',0,.4,6.2,5,9,1.2,tr);f.put('arch',0,.4,7.3,5,9,1,'#241f19');for(let i=0;i<5;i++)f.put('box',0,-1,7.4+i*.6,9-i*.2,1.9-i*.32,1.2,tr)}
-{name('Asiatic Library (Town Hall)');hide(-992,-645,-936,-550);const f=FR(-981,-600,-1.732),st='#d9d4c6',tr='#efebe0',o={step:4.6,w:1.7,sq:1,wh:.55,g:'#4a5a55'};
- f.block(-42,42,-34,0,0,16,2,st,tr,o);f.put('box',0,-1,4,30,5.6,8.5,st);f.cols(-13.2,13.2,7,4.6,10,.75,8,tr);f.put('box',0,14.6,4,30,1.7,8.4,tr);f.put('gab',0,16.2,4,30.5,4.6,8.6,tr);f.put('gab',0,16.6,8.2,25,3.4,.35,st);
- for(const s of[-1,1]){f.put('box',s*33,-1,2.5,15,5.6,5,st);f.cols(s*33-6,s*33+6,4,4.6,9.4,.62,4,tr);f.put('box',s*33,14,2.6,15,1.6,5.4,tr);f.put('gab',s*33,15.5,2.6,15.4,2.8,5.4,tr);f.put('box',s*21,3.4,.9,8,.3,2,tr)}
- for(let i=0;i<15;i++)f.put('box',0,-1,8.6+i*.42,26,5.4-i*.305,.6,i%2?'#cfc9ba':'#d8d3c6');for(const s of[-1,1])f.put('box',s*13.8,-1,11.6,1.6,4.6,7,tr);f.put('hip',0,16.6,-17,82,3,32,'#8d8a80')}
+/* Asiatic Library: outline from OpenStreetMap; front, steps, palms and railing read off Mapillary photos 950008860299390, 1318534232775886, 1351026452882994 and 1590159221606647 (PM_1), CC BY-SA 4.0; heights from the person on the top step. Sides and back estimated */
+{name('Asiatic Library (Town Hall)');hide(-1000,-645,-936,-550);bare(-1004,-650,-972,-552,2);const X=-983.5,Z=-600,A=-1.747,f=FR(X,Z,A),st='#d8d0bd',tr='#e4ddcc',s2='#c3baa5',s3='#a89f8b',sh='#cdc3ae',gl='#2f322f',lv='#b9ad93',bk='#1b1c1e',rn=Math.round,B=(...a)=>f.put('box',...a),W=(u,v)=>[X+u*cos(A)+v*sin(A),Z-u*sin(A)+v*cos(A)],FL=4.4,TOP=12.7;
+ // body, ground floor in heavy blocks, cornice and parapet
+ B(0,-1,-17.6,85,16.4,34.4,st);for(let i=0;i<6;i++)B(0,-.2+i*.74,-17.6,85.24,.66,34.64,i%2?st:sh);B(0,FL-.12,-17.5,85.7,.3,35.1,tr);
+ for(const[y,h,g]of[[TOP,.75,.3],[TOP+.75,.12,.6],[TOP+.87,.75,.35],[TOP+1.62,.2,.9],[TOP+1.82,.24,1.5],[TOP+2.06,.12,1.7]])B(0,y,-17.6,85+g,h,34.4+g,y>TOP+1.5?tr:st);for(const[u,v,w,d]of[[0,-.55,85,.5],[0,-34.6,85,.5],[-42.2,-17.6,.5,34],[42.2,-17.6,.5,34]])B(u,TOP+2.1,v,w,1,d,st);B(0,TOP+2.1,-17.6,84,.12,33.4,'#8f8b80');f.put('hip',0,TOP+2.2,-18,70,2.2,22,'#86827a');
+ for(let u=-41;u<=41;u+=.95)B(u,TOP+1.44,.02,.42,.2,.4,s2);
+ // fluted Doric column: base, shaft in two drums, capital and square slab
+ const col=(u,v,R,y0,y1,n=14)=>{const H=y1-y0;f.put('cyl',u,y0,v,R*1.03,H*.5,R*1.03,s2);f.put('cyl',u,y0+H*.5,v,R*.94,H*.5,R*.94,s2);for(let k=0;k<n;k++){const a=k*2*PI/n;B(u+sin(a)*R*.97,y0,v+cos(a)*R*.97,R*.27,H*.52,R*.2,tr,a);B(u+sin(a)*R*.89,y0+H*.5,v+cos(a)*R*.89,R*.25,H*.46,R*.2,tr,a)}f.put('cyl',u,y1-.5,v,R*1.1,.1,R*1.1,tr);f.put('cyl',u,y1-.36,v,R*1.2,.16,R*1.2,tr);f.put('cyl',u,y1-.22,v,R*1.36,.12,R*1.36,tr);B(u,y1-.1,v,R*2.85,.3,R*2.85,tr)};
+ // tall window: architrave, louvred shutters or open dark leaf, sloping shade on brackets
+ const win=(u,v,o=0,w=1.7,fan=0)=>{const y=FL+.35,h=3.5;B(u,y-.1,v+.06,w+.6,h+.35,.2,tr);B(u,y,v+.13,w,h,.12,o?'#1d1a16':lv);if(!o)for(let k=0;k<11;k++)B(u,y+.15+k*.2,v+.2,w*.9,.06,.05,s3);B(u,y,v+.21,.09,h,.06,tr);B(u,y+2.5,v+.21,w,.09,.06,tr);for(const e of[-1,1])B(u+e*w*.5,y,v+.2,.08,h,.08,tr);if(o)for(const e of[-1,1])B(u+e*w*.36,y,v+.3,w*.24,2.5,.06,lv,e*.7);
+  B(u,y+h+.95,v+.15,w+.8,.16,.45,tr);B(u,y+h+.75,v+.1,w+.5,.2,.3,st);for(let k=0;k<8;k++)B(u,y+h+.62-k*.2,v+.2+k*.15,w+.55,.22,.17,k%2?sh:s2);if(fan)for(const e of[-1,1])for(let k=0;k<4;k++)f.rod([u+e*(w/2+.25),y+h-.75,v+.2],[u+e*(w/2+.25),y+h+.55-k*.42,v+.25+k*.35],.025,bk)};
+ // round arches in the ground floor with ringed stones and iron gates
+ const arc=(u,v,w=2.6)=>{f.put('arch',u,-.1,v+.12,w,3.1,1,'#231f1a');for(let k=0;k<9;k++){const a=(k-4)*.36,R=w/2+.28;B(u+sin(a)*R,3.1-w/2+cos(a)*R-.24,v+.12,.4,.5,.2,k%2?tr:st)}for(let k=0;k<7;k++)B(u+(k-3)*w/7.5,0,v+.2,.05,2.1,.05,bk);B(u,2.05,v+.2,w*.9,.06,.06,bk)};
+ // iron railing between two points, top at y+h; straight or down a stair
+ const rl=(a,b,h=1)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),n=rn(L/.24);for(const y of[.12,h-.18,h])f.rod([a[0],a[1]+y,a[2]],[b[0],b[1]+y,b[2]],.026,bk);for(let i=0;i<=n;i++){const t=i/n,q=j=>a[j]+(b[j]-a[j])*t;B(q(0),q(1),q(2),i%8?.03:.07,h+(i%8?0:.12),i%8?.03:.07,bk)}};
+ // portico
+ const PV=5;B(0,-1,PV/2,28.6,FL+1,PV+.9,st);B(0,FL-.12,PV/2,28.9,.14,PV+1.1,tr);for(let i=0;i<8;i++)col(-13+i*26/7,PV-.45,.6,FL,TOP);for(const s of[-1,1]){B(s*13,FL,.35,1.25,TOP-FL,.7,tr);B(s*13,FL,2.2,1.05,TOP-FL,.3,tr)}
+ for(let i=0;i<7;i++){const u=-13+(i+.5)*26/7;win(u,-.05,i==4||i==1,1.6,1);B(u,FL+5.4,.05,2.2,1.6,.1,tr);B(u,FL+5.55,.1,1.9,1.3,.06,s2)}B(0,TOP-.12,PV/2,27,.14,PV,sh);
+ B(0,TOP+.18,PV/2,27.7,.85,PV+.4,st);B(0,TOP+1.03,PV/2,27.9,.1,PV+.6,tr);B(0,TOP+1.13,PV/2,27.7,.66,PV+.4,st);B(0,TOP+1.79,PV/2+.1,28.7,.2,PV+1.3,tr);B(0,TOP+1.99,PV/2+.1,29.2,.16,PV+1.8,tr);for(let u=-13.6;u<=13.61;u+=.8)B(u,TOP+1.6,PV+.35,.36,.2,.4,s2);
+ {const y=TOP+2.15,H=3.5,V=PV+.25;f.put('gab',0,y,V-9,28.6,H,18.4,st);for(const e of[-1,1]){f.rod([e*14.7,y+.08,V+.45],[0,y+H+.22,V+.45],.2,tr);f.rod([e*14.5,y-.02,V+.3],[0,y+H,V+.3],.16,s2);f.rod([e*14.7,y+.2,V+.15],[0,y+H+.32,V+.15],.2,tr)}
+  sign(X,Z,A,0,y+1.62,V+.24,9.4,.62,st,'#6b5a3e',['THE ASIATIC SOCIETY, MUMBAI   1804']);sign(X,Z,A,0,y+1.02,V+.24,6.6,.5,st,'#6b5a3e',['STATE CENTRAL LIBRARY']);sign(X,Z,A,0,y+.54,V+.24,4,.42,st,'#6b5a3e',['TOWN HALL'])}
+ for(const s of[-1,1]){
+  // two bays, a pavilion of four columns, two end bays
+  for(const u of[16.4,19.6])win(s*u,0,u<17==s>0);for(const u of[35.6,39.6]){win(s*u,0,u>37,1.9);arc(s*u,0)}arc(s*18,0,2.2);
+  B(s*27.4,-1,.75,12.6,FL+1,1.6,sh);for(let i=0;i<5;i++)B(s*27.4,-.1+i*.86,.78,12.7,.76,1.66,i%2?st:sh);B(s*27.4,FL-.12,.8,13,.16,1.9,tr);for(let i=0;i<4;i++)col(s*(27.4+(i-1.5)*3.75),.85,.55,FL,TOP);
+  for(let i=0;i<3;i++){win(s*(27.4+(i-1)*3.75),0,i==1==s>0||i==2,1.6);B(s*(27.4+(i-1)*3.75),FL+5.2,.05,2.3,1.9,.12,tr);B(s*(27.4+(i-1)*3.75),FL+5.35,.1,2,1.6,.08,s2)}arc(s*27.4,1.5,2.7);for(const e of[-1,1])arc(s*27.4+e*3.9,1.5,2.1);
+  B(s*27.4,TOP+.18,.5,12.7,.75,1.9,st);B(s*27.4,TOP+.93,.5,12.9,.1,2.1,tr);B(s*27.4,TOP+1.03,.5,12.7,.7,1.9,st);B(s*27.4,TOP+1.73,.5,13.7,.2,2.9,tr);B(s*27.4,TOP+1.93,.5,14.1,.18,3.3,tr);B(s*27.4,TOP+2.1,-1.3,12.4,2,4.6,st);B(s*27.4,TOP+4,-1.3,12.8,.2,5,tr);
+  // iron balcony the length of the bays
+  B(s*24.2,FL-.2,1.9,19.6,.2,1.7,tr);for(let u=15.2;u<34;u+=2.35)B(s*u,FL-.75,1.7,.25,.56,1.1,s2);rl([s*14.6,FL,2.65],[s*34,FL,2.65]);rl([s*34,FL,2.65],[s*34,FL,.1]);rl([s*14.45,FL,2.65],[s*14.45,FL,PV+.3]);
+  // sloped railing and a line of red pots beside the steps
+  const e0=[s*14.2,FL,PV+.6],e1=[s*16.7,.1,PV+9.9];rl(e0,e1,.95);for(let k=0;k<9;k++){const t=(k+.5)/9,q=j=>e0[j]+(e1[j]-e0[j])*t;const u=q(0)-s*.55,y=q(1)+.12,v=q(2);f.put('cyl',u,y,v,.2,.34,.2,'#a8492f');f.put('hemi',u,y+.3,v,.36,.5+.2*(k%3),.36,k%2?'#4d6b35':'#5c7a3a')}
+ }
+ // thirty steps, wider toward the street
+ for(let i=0;i<30;i++){const y=FL-(i+1)*FL/30;B(0,-1,PV+.62+i*.31,28.2+i*.17,y+1,.33,i%2?'#cfc7b5':'#bfb7a4')}
+ // sides and back
+ for(const s of[-1,1]){f.row(s*42.62,-17.6,s*PI/2,32,FL+.4,1.8,4.2,8,tr);f.row(s*42.7,-17.6,s*PI/2,32,.8,1.5,2.1,8,tr)}f.row(0,-34.9,PI,82,FL+.4,1.8,4.2,18,tr);f.row(0,-34.98,PI,82,.8,1.5,2.1,18,tr);
+ // forecourt: footpath, planted strips behind an iron fence on a low wall, painted kerb, coconut palms
+ flat(0,.03,[W(-44,14.4),W(44,14.4),W(44,17),W(-44,17)]);flat(0,.03,[W(-18,5.5),W(18,5.5),W(18,14.6),W(-18,14.6)]);
+ for(const s of[-1,1]){const P=[W(s*18.2,2),W(s*43,2),W(s*43,13.9),W(s*18.2,13.9)];flat(1,.05,s>0?P:P.reverse());
+  B(s*30.6,-.4,14.1,25,1,.4,'#cfc5b0');B(s*30.6,.58,14.1,25.1,.1,.5,tr);rl([s*18.2,.66,14.1],[s*43,.66,14.1],1.15);rl([s*18.2,.1,14.1],[s*18.2,.1,3],1.2);
+  for(let k=0;k<17;k++)f.put('hemi',s*(19.5+k*1.42),0,12.6-(k%3)*.7,.8+.25*(k%2),1+.35*(k%3),.75,['#3f5a2c','#53703a','#47632f'][k%3]);for(let k=0;k<6;k++){const u=s*(20+k*4);f.put('cyl',u,0,8.2+(k%2)*2,.09,1.5,.09,'#6b5a45');f.put('hemi',u,1.2,8.2+(k%2)*2,1.15,1.5,1.05,k%2?'#4a6832':'#5a7740')}
+  for(const[u,v]of s>0?[[20.5,11.5],[24.8,11.8],[30.5,11],[36,11.8],[41,9]]:[[24,11],[33,10.5],[40,11.6]]){const[x,z]=W(s*u,v);palm(x,z);f.put('cyl',s*u,0,v,.3,.75,.3,'#c8452c');f.put('cyl',s*u,.75,v,.29,.75,.29,'#e8e4da')}}
+ for(let i=0;i<92;i++)B(-43.7+i*.95,-.3,17.15,.95,.52,.32,i%2?'#26282a':'#dcd9d0')}
 /* Flora Fountain and Hutatma Chowk: plan of the pool and the garden from OpenStreetMap; shapes and heights read off Mapillary photos 1706899901138607 and 1871970060499306 (ruslan_fat), 1115452146927851 and its neighbours (jayvaidya), CC BY-SA 4.0; scale from the person at the railing. The backs and the garden's far side are estimated */
 {name('Flora Fountain');hide(-1462,-660,-1437,-647);bare(-1470,-745,-1405,-645,2);const S=.88,X=-1452.6,Z=-676.8,f=FR(X,Z,-1.94),st='#a79c85',s2='#8a7f69',tr='#b9ae97',lt='#c3baa6',dk='#3d392f',bk='#17181a',go='#b08f45',rn=Math.round,D=Math.SQRT1_2;
  const p=(n,u,y,v,w,h,d,c,r=0)=>f.put(n,u*S,y*S,v*S,w*S,h*S,d*S,c,r),rod=(a,b,R,c)=>f.rod(a.map(q=>q*S),b.map(q=>q*S),R*S,c),F4=g=>{for(let i=0;i<4;i++){const r=i*PI/2,c=cos(r),s=sin(r);g((a,b)=>[a*c+b*s,-a*s+b*c],r,i)}},C4=g=>{for(let i=0;i<4;i++){const r=PI/4+i*PI/2;g(b=>[b*sin(r),b*cos(r)],r,i)}};

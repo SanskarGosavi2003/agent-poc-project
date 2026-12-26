@@ -11,5 +11,8 @@ for k in json.load(open(H+'/../mumbai/src/names.json')):
     for q,m in L[k].items():
         n=now[k].get(q);room=max(15,m*.35) if q=='stuck' else 0   # traffic shifts a little with any change to the streets
         if n is None or n>m+room:bad.append(f'{k}: {q} {n}, allowed {int(m+room)}')
+TOTAL=1500   # stuck vehicles in the whole city: 1093 on 26 Dec 2026 after the roundabout and full-street rules (2276 before); one area alone swings by a third with the luck of the traffic, the sum does not
+n=sum(a.get('stuck',0) for a in now.values())
+if n>TOTAL:bad.append(f'city: stuck {n}, allowed {TOTAL}')
 print('areas checked',len(A),'; totals',{q:sum(a.get(q,0) for a in now.values()) for q in KEYS})
 print('\n'.join(['NOT OK']+bad) if bad else 'OK to publish');sys.exit(bool(bad))

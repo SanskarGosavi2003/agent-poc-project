@@ -164,3 +164,9 @@ ruslan_fat: https://www.mapillary.com/app/?pKey=1706899901138607
 ruslan_fat: https://www.mapillary.com/app/?pKey=1871970060499306
 jayvaidya: https://www.mapillary.com/app/?pKey=1115452146927851
 jayvaidya: https://www.mapillary.com/app/?pKey=1334740877656073
+
+Asiatic Library: street photos on Mapillary, CC BY-SA 4.0; outline from OpenStreetMap contributors, ODbL
+PM_1: https://www.mapillary.com/app/?pKey=950008860299390
+PM_1: https://www.mapillary.com/app/?pKey=1318534232775886
+PM_1: https://www.mapillary.com/app/?pKey=1351026452882994
+PM_1: https://www.mapillary.com/app/?pKey=1590159221606647

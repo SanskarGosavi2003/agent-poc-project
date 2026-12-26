@@ -14,7 +14,7 @@ M={
 'University of Mumbai Fort':('University Convocation Hall','R',''),
 'Churchgate station':('landmarks.js:CHURCHGATE','R','office block over the station'),
 'Prince of Wales Museum (CSMVS)':('Chhatrapati Shivaji Maharaj Museum (CSMVS)','R',''),
-'Asiatic Library Town Hall':('Asiatic Library (Town Hall)','R',''),
+'Asiatic Library Town Hall':('Asiatic Library (Town Hall)','P','sides and back estimated'),
 'Crawford Market':('Crawford Market','R',''),
 'Haji Ali Dargah':('Haji Ali Dargah','R','plan from the map, published heights; smaller parts from general knowledge'),
 'Bandra-Worli Sea Link':('Bandra-Worli Sea Link','R','published dimensions, drivable; Worli tower positions not surveyed'),
