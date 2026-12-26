@@ -1,11 +1,68 @@
 /* Fort and Colaba. Proportions from general knowledge of the buildings and the map's outlines; not measured from photos unless said */
-{name('Gateway of India');hide(-1170,470,-1118,515);const f=FR(-1144,493,.649),st='#b0935f',tr='#c6ab78',dk='#927647';
- // central hall: the great arch runs through it
- f.put('span',0,0,-7.5,17,21,15,st);for(const s of[-1,1]){f.put('box',s*8.6,0,0,2.2,21.5,16.2,st);f.put('span',s*13.6,0,-6.5,8.4,13.5,13,st);f.put('box',s*18.6,0,0,1.9,14,14.2,st);f.put('box',s*13.7,13.3,0,12,.6,14.8,tr);f.put('box',s*13.7,13.9,0,11.4,1.2,14,st);f.put('box',s*13.7,15,0,12,.35,14.6,tr);
-  for(const w of[-1,1]){f.row(s*8.6,w*8.1,w>0?0:PI,1.4,3,1,3,1,tr);f.row(s*8.6,w*8.1,w>0?0:PI,1.4,9,1,3,1,tr);f.put('box',s*13.6,10.4,w*6.7,6.6,1.6,.3,dk);for(let i=-3;i<=3;i++)f.put('box',s*13.6+i,10.4,w*6.85,.12,1.6,.12,tr)}
-  for(const w of[-1,1]){f.turret(s*8.4,w*7.4,1.35,21.5,4.2,'onion',2.6,st,tr,tr);f.put('oct',s*18.6,w*6.6>0?14:14,w*6.4,.8,2,.8,st);f.put('onion',s*18.6,16,w*6.4,.9,1.5,.9,tr)}}
- f.put('box',0,20.9,0,19.6,.6,17.4,tr);f.put('box',0,21.5,0,18.6,2.4,16,st);f.put('box',0,23.8,0,19.4,.4,17,tr);for(const w of[-1,1]){for(let i=-4;i<=4;i++)f.put('box',i*1.8,21.7,w*8.05,1.2,1.7,.2,dk);for(let i=-8;i<=8;i++)f.put('pyr',i*1.1,24.2,w*8,.7,.9,.7,tr)}
- f.put('box',0,-1,0,46,1.35,24,'#a8987c');f.put('box',0,-1,0,48,1.15,26,'#988a72')}
+{/* Gateway of India: every height and width read off Wikimedia Commons "Mumbai 03-2016 30 Gateway of India.jpg" (front, square on) and "Gateway of India aerial view.jpg"; scale from the published 26 m and the mapped outline. The two long faces are alike */
+ name('Gateway of India');hide(-1172,470,-1116,518);hide(-1112,380,-1098,395);const f=FR(-1144,493,.649),st='#8f7a5c',lt='#9d8767',dk='#66553f',sh='#43372a',ja='#a28c6c',vo='#1d1914';
+ const both=g=>{for(const w of[-1,1])g(w,(p,u,y,v,W,H,D,c)=>f.put(p,u,y,w*v,W,H,D,c,w<0?PI:0))};
+ // stepped plinth
+ f.put('box',0,-1,0,46.5,1.45,22.5,'#746a58');f.put('box',0,-1,0,45,1.75,21,'#83765f');const B=.75;
+ // side halls, solid behind their carved fronts
+ for(const s of[-1,1]){f.put('box',s*14.2,0,0,11.8,16,17,st);
+  // stone courses
+  for(let y=1.9;y<10.4;y+=1.06)f.put('box',s*14.2,y,0,11.86,.07,17.06,dk);
+  f.put('box',s*14.2,B,0,12.2,.8,17.5,lt);f.put('box',s*14.2,B+.8,0,12,.25,17.3,dk)}
+ both((w,q)=>{for(const s of[-1,1]){const c=s*13.4;
+  // the tall sunk panel: raised frame round it, two mouldings
+  for(const e of[-1,1]){q('box',c+e*3.45,B+.8,8.6,.42,9,.5,lt);q('box',c+e*3,B+.8,8.52,.2,8.7,.3,dk)}q('box',c,10.1,8.6,7.3,.42,.5,lt);q('box',c,9.85,8.52,6.2,.2,.3,dk);
+  for(const e of[-1,1]){q('disc',c+e*2.35,9.2,8.6,.3,.3,.2,lt);q('disc',c+e*2.35,9.2,8.7,.15,.15,.2,dk)}
+  // upper pointed arch with its stone lattice
+  q('rpar',c,5.6,8.56,4.1,3.75,.42,lt);q('parch',c,5.6,8.62,4.1,3.75,1,vo);for(let k=-6;k<=6;k++){const x=k*.29,H=3.45*Math.sqrt(Math.max(0,1-(x/2.05)**2))*.96;q('box',c+x,5.6,8.68,.085,Math.max(.3,H),.12,ja)}for(let k=0;k<11;k++){const y=k*.31,W=3.95*Math.min(1,Math.sqrt(Math.max(0,1-((y-1.2)/2.4)**2*(y>1.2?1:0))));q('box',c,5.62+y,8.7,W,.085,.12,ja)}
+  q('box',c,5.25,8.62,5.6,.35,.6,lt);
+  // door: carved square frame, cusped arch, dark inside, strips of pierced stone beside it
+  q('box',c,B,8.55,4,4.35,.5,lt);q('box',c,B,8.62,3.5,4.05,.5,st);q('box',c,B,8.7,2.9,3.75,.5,dk);q('rpar',c,B,8.75,2.05,3.35,.45,lt);q('parch',c,B,9.05,2.05,3.35,1,vo);
+  for(const e of[-1,1]){q('box',c+e*2.5,B+.9,8.6,.62,7.6,.35,sh);for(let y=1.9;y<9;y+=.62){q('pyr',c+e*2.5,y,8.78,.42,.34,.16,ja);q('box',c+e*2.5,y+.44,8.78,.56,.07,.16,ja)}}
+  // heavy cornice on carved brackets
+  for(let k=0;k<9;k++){const u=s*(9.35+k*1.27);q('box',u,10.35,8.95,.34,.45,.9,dk);q('box',u,10.7,9.2,.36,.45,1.4,lt);q('box',u,11.05,9.45,.38,.4,1.9,st);q('hemi',u,10.1,8.95,.2,-.25,.2,dk)}
+  q('box',s*14.6,11.45,9.4,13.4,.28,2.6,lt);q('box',s*14.8,11.73,9.6,13.8,.2,3.1,dk);q('box',s*14.5,11.93,9.1,13,.3,1.9,st);
+  // attic: pierced band, carved frieze, cornice, cresting
+  q('box',s*14.2,12.2,8.6,11.9,.22,.5,lt);for(let k=0;k<17;k++)q('pyr',s*(8.7+k*.69),12.45,8.62,.5,.5,.2,ja);q('box',s*14.2,13,8.6,11.9,.15,.45,lt);
+  q('box',c,13.25,8.56,6.6,1.25,.3,sh);for(let k=0;k<12;k++){const u=c-3.02+k*.55;q('onion',u,13.32,8.74,.2,.62,.1,ja);q('pyr',u,13.95,8.74,.4,.45,.12,ja);q('disc',u+.27,13.6,8.72,.12,.12,.12,ja)}for(const y of[13.18,14.5])q('box',c,y,8.68,6.9,.12,.3,lt);
+  q('box',s*14.3,14.75,8.75,12.4,.25,.9,dk);q('box',s*14.35,15,8.9,12.8,.28,1.3,lt);q('box',s*14.2,15.28,8.45,12,.35,.5,st);for(let k=0;k<20;k++)q('box',s*(8.6+k*.6),15.6,8.45,.42,.62,.34,k%2?dk:st);q('box',s*14.2,16.2,8.45,12,.12,.5,dk)}});
+ for(const s of[-1,1]){// short ends: three arches, the same bands carried round
+  const e=(p,y,v,o,W,H,D,c)=>f.put(p,s*(20.1+o),y,v,W,H,D,c,s*PI/2);
+  for(const v of[-5.4,0,5.4]){e('rpar',B,v,.1,3,7.4,.4,lt);e('parch',B,v,.36,3,7.4,1,vo);e('box',4.4,v,.4,2.9,.3,.3,lt);for(let k=-4;k<=4;k++)e('box',4.7,v+k*.31,.42,.08,k%4==0&&k?1.7:3,.1,ja);for(let k=0;k<8;k++)e('box',4.8+k*.33,v,.44,2.7-k*k*.03,.08,.1,ja)}
+  for(let k=0;k<13;k++){const v=-7.8+k*1.3;e('box',10.35,v,.35,.34,.45,.9,dk);e('box',10.7,v,.6,.36,.45,1.4,lt);e('box',11.05,v,.85,.38,.4,1.9,st)}e('box',11.45,0,.8,19.6,.28,2.6,lt);e('box',11.73,0,1,20.6,.2,3.1,dk);e('box',11.93,0,.5,18.8,.3,1.9,st);
+  e('box',14.75,0,.2,17.8,.25,.9,dk);e('box',15,0,.3,18.4,.28,1.3,lt);for(let k=0;k<28;k++)e('box',15.6,-8.2+k*.6,-.1,.42,.62,.34,k%2?dk:st)}
+ // the middle: great arch right through, vaulted passage
+ f.put('span',0,0,-9,11.9,15.1,18,st);for(const s of[-1,1])f.put('box',s*7.2,0,0,2.7,15.1,18,st);
+ both((w,q)=>{q('rpar',0,B,9.02,8.7,11.7,.3,lt);for(const e of[-1,1]){q('disc',e*4.1,11.1,9.05,.42,.42,.25,lt);q('disc',e*4.1,11.1,9.15,.22,.22,.25,dk);q('box',e*4.75,B,9.1,.35,5.2,.35,lt)}q('box',0,12.05,9.05,11,.2,.4,lt);
+  // balcony on tall brackets
+  for(let k=0;k<8;k++){const u=-4.55+k*1.3;q('box',u,12.4,9.2,.42,.7,.7,dk);q('box',u,13.1,9.4,.44,.7,1.1,lt);q('box',u,13.8,9.65,.46,.6,1.6,st);q('box',u,14.4,9.85,.48,.35,2,lt);q('onion',u,11.95,9.3,.24,.5,.24,dk);if(k<7)q('box',u+.65,12.5,9.06,.75,1.9,.2,sh)}
+  q('box',0,14.75,9.8,11.2,.3,2.5,lt);q('box',0,15.05,9.95,11.6,.22,2.9,dk);q('box',0,15.27,9.5,11,.5,1.8,st)});
+ f.put('box',0,15.1,0,14.6,4.2,18,st);
+ both((w,q)=>{for(const y of[15.95,18.95])q('box',0,y,9.05,10.4,.2,.35,lt);for(const e of[-1,1])q('box',e*5.1,15.95,9.05,.3,3.2,.35,lt);q('box',0,16.3,9.02,9.4,2.5,.14,'#a8926f');
+  q('box',0,19.3,9.15,11.4,.25,.9,dk);q('box',0,19.55,9.2,11.6,.25,1.1,lt);for(let k=0;k<17;k++){q('box',-5.1+k*.64,19.8,9,.46,.95,.36,k%2?dk:st);q('pyr',-5.1+k*.64,20.75,9,.44,.32,.36,sh)}});
+ for(const s of[-1,1]){f.put('box',s*7.35,19.3,0,.9,1.35,17,dk);f.put('box',s*7.4,19.1,0,1.2,.25,18.4,lt)}
+ // four octagonal towers from flared feet to ribbed caps
+ for(const s of[-1,1])for(const w of[-1,1]){const u=s*7.55,v=w*8.9,o=(y,R,h,c)=>f.put('oct',u,y,v,R,h,R,c);
+  o(-1,2.75,2.1,lt);o(1.1,2.6,.3,dk);o(1.4,2.45,.6,lt);o(2,2.55,.25,dk);o(2.25,2.3,.7,st);o(2.95,2.4,.25,lt);o(3.2,1.98,8,st);for(let y=4.2;y<11;y+=1.06)o(y,2.01,.07,dk);
+  o(11,2.15,.25,lt);o(11.25,2.4,.25,dk);o(11.5,2.6,.35,lt);o(11.85,2.35,.3,st);o(12.15,1.95,2.3,st);for(let i=0;i<8;i++){const a=i*PI/4+PI/8;f.row(u+sin(a)*1.78,v+cos(a)*1.78,a,.1,12.4,.6,1.5,1,lt,{p:1,g:sh})}
+  o(14.4,2.2,.25,lt);o(14.65,2.45,.25,dk);o(14.9,2.65,.35,lt);o(15.25,2.3,.3,st);o(15.55,1.8,3.5,st);for(const y of[16.4,17.5,18.5])o(y,1.84,.08,dk);o(19,1.95,.2,lt);o(19.2,2.15,.25,dk);o(19.45,1.75,.3,lt);
+  o(19.75,1.3,2.9,st);for(let i=0;i<8;i++){const a=i*PI/4+PI/8;f.row(u+sin(a)*1.19,v+cos(a)*1.19,a,.1,20.15,.5,1.75,1,lt,{p:1,g:vo});f.put('cyl',u+sin(a-PI/8)*1.3,19.75,v+cos(a-PI/8)*1.3,.1,2.9,.1,lt)}
+  o(22.6,1.55,.2,lt);o(22.8,1.75,.2,dk);const D=[[1.42,.42],[1.36,.4],[1.22,.4],[1.02,.38],[.78,.34],[.52,.3]];let y=23;for(const[R,h]of D){o(y,R,h,dk);o(y+h-.08,R+.08,.1,lt);y+=h}for(let i=0;i<8;i++){const a=i*PI/4;f.put('box',u+sin(a)*1.05,23,v+cos(a)*1.05,.14,1.3,.5,lt,a)}
+  f.put('onion',u,y,v,.34,.5,.34,dk);f.put('cyl',u,y+.45,v,.1,.3,.1,lt);f.put('onion',u,y+.7,v,.2,.45,.2,dk)}
+ f.put('dome',0,19.3,0,5.6,1.5,5.6,'#857660');f.put('cyl',0,20.5,0,.09,8.4,.09,'#d9d9d6');
+ sign(-1144,493,.649+PI,0,17.55,9.12,9,2.3,'#a8926f','#4f3f2a',['ERECTED TO COMMEMORATE THE LANDING','IN INDIA OF THEIR IMPERIAL MAJESTIES','KING GEORGE V AND QUEEN MARY','ON THE SECOND OF DECEMBER MCMXI']);
+ // ---- the ground round it: dark stone setts, four lawns with light paths, low sea wall, lamp posts, launches
+ const at=(u,v)=>[-1144+u*cos(.649)+v*sin(.649),493-u*sin(.649)+v*cos(.649)],sq=(u0,v0,u1,v1)=>[at(u0,v0),at(u1,v0),at(u1,v1),at(u0,v1)];
+ const shore=[[-1244.3,511.8],[-1238.9,506.2],[-1229.7,501.4],[-1190.3,494.8],[-1190.7,498.4],[-1180.8,497.7],[-1156.2,527.8],[-1151.1,529],[-1148.2,526.4],[-1148.3,522.2],[-1137,513.7],[-1133.6,518.3],[-1122,509.6],[-1125.5,505],[-1115.4,497.5],[-1110.4,497.8],[-1107.4,495.1],[-1107.5,489.3],[-1132.3,456.9],[-1104.2,393]];
+ flat(0,0,[...shore,[-1150,392],[-1176,398],[-1224,446],[-1236,476]]);flat(2,.05,sq(-27,-88,27,-31));
+ for(const[a,b]of[[-25,-3.4],[3.4,25]])for(const[c,d]of[[-55,-33],[-85,-61]]){flat(1,.12,sq(a,c,b,d));const e=(u,v,w,D)=>{f.put('box',u,0,v,w,.62,D,'#8b7f6a');f.put('box',u,.62,v,w+.12,.1,D+.12,'#b5a88e')};for(const v of[c,d])e((a+b)/2,v,b-a,.35);for(const u of[a,b])e(u,(c+d)/2,.35,d-c);f.put('hemi',(a+b)/2,.1,(c+d)/2,2.6,.9,2.6,'#46632f');f.put('cyl',(a+b)/2,.1,(c+d)/2,3.1,.35,3.1,'#8c5a3c')
+  for(const v of[c+3,d-3])palm(...at(a<0?a+1.6:b-1.6,v))}
+ const L=FR(-1144,493,0);for(let i=0;i+1<shore.length;i++){const[a,b]=shore[i],[c,d]=shore[i+1],l=Math.hypot(c-a,d-b),r=-Math.atan2(d-b,c-a),x=(a+c)/2+1144,z=(b+d)/2-493;L.put('box',x,-2.5,z,l+.5,3.55,.75,'#6d675c',r);L.put('box',x,1.05,z,l+.7,.16,.95,'#99917f',r);for(let k=2;k<l-1;k+=3){const t=k/l;L.put('box',a+(c-a)*t+1144,1.2,b+(d-b)*t-493,.42,.35,.42,'#7d766a',r)}}
+ for(const[u,v]of[[-32,-20],[32,-20],[-32,-45],[32,-45],[-32,-70],[32,-70],[-14,-26],[14,-26],[-58,-15],[-70,-38]]){f.put('cyl',u,0,v,.2,.9,.2,'#2c3330');f.put('cyl',u,.9,v,.08,4.2,.08,'#2c3330');f.put('box',u,4.7,v,1.5,.08,.08,'#2c3330');for(const e of[-.75,.75])f.put('hemi',u+e,4.35,v,.26,.4,.26,'#f3f0e2')}
+ // launches: white hull with a red band, tyres, lower cabin, open upper deck under a canopy
+ const boat=(x,z,a,k)=>{const b=FR(x,z,a),W='#e9e7df',R=['#b5342c','#1f5f8b','#2f7a4f'][k%3];b.put('box',0,.35,0,3.6,1.15,11,W);b.put('pyr',0,.35,6.6,3.4,1.15,4.6,W);b.put('box',0,1.35,0,3.72,.22,11.1,R);b.put('box',0,.3,0,3.5,.3,10.6,R);b.put('box',0,1.5,-.6,2.9,1.75,7.4,W);for(let i=-3;i<=3;i++)for(const s of[-1,1]){b.put('box',s*1.47,2.1,-.6+i*1.02,.06,.75,.75,'#27323a');b.put('disc',s*1.88,1,i*1.45,.34,.34,.16,'#1b1b1c',PI/2)}b.put('box',0,3.25,-.5,3.5,.14,8.6,W);for(const s of[-1,1]){b.put('box',s*1.7,4,-.5,.05,.06,8.4,R);b.put('box',s*1.7,3.65,-.5,.04,.05,8.4,R);for(let i=0;i<6;i++)b.put('cyl',s*1.65,3.35,-4.5+i*1.6,.045,2,.045,W)}b.put('box',0,5.3,-.5,3.6,.1,8.8,k%2?'#d9d4c4':R);b.put('box',0,3.4,2.6,1.7,1.5,1.3,W);b.put('cyl',0,5.3,1.5,.04,2.4,.04,W);b.put('box',.32,7.1,1.5,.6,.38,.03,['#e88b2c','#c8322b','#2d66a8'][k%3])};
+ [[-28,24,.4],[-23,26,.4],[-17,27,.45],[27,22,-.3],[33,20,-.3],[39,19,-.25],[34,33,.1],[-36,30,.3],[-34,46,1],[-10,42,1.4],[12,48,1.2],[50,30,.6],[-62,52,1.3],[30,70,.9],[-20,78,1.5],[70,58,.4]].forEach(([u,v,a],k)=>{const[x,z]=at(u,v);boat(x,z,.649+a,k)});
+}
 {name('Taj Mahal Palace');hide(-1372,408,-1238,588);const f=FR(-1270,518,1.15),st='#b9ab93',tr='#e6dcc6',rf='#a4523f',o={step:3.4,w:1.7};
  f.block(-68,34,-20,0,0,25,6,st,tr,o);f.block(-68,-48,-62,-20,0,24,6,st,tr,o);f.block(14,34,-62,-20,0,24,6,st,tr,o);
  for(const u of[-68,-40,6,34])f.turret(u,0,3.2,0,30,'dome',5.2,st,tr,rf);for(const u of[-68,34])f.turret(u,-20,2.8,0,29,'dome',4.6,st,tr,rf);

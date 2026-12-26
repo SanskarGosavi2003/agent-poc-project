@@ -9,20 +9,26 @@ const START='s=0_0&d=1&x=1126.6&z=-398&h=-0.087&v=0',OK=/^s=-?\d+_-?\d+(&|$)/;
 const ALT=@@ALT@@,small=matchMedia('(pointer:coarse)').matches||(navigator.deviceMemory??8)<8;let alt=null,ids=0,cur=null,nxt=null,want=null;
 if(ALT)fetch(ALT+'/version.json',{cache:'no-store'}).then(r=>r.ok&&(alt=ALT)).catch(()=>{});
 const sqOf=h=>(/(?:^|&)s=(-?\d+_-?\d+)/.exec(h)||[])[1]??'0_0';
-function open_(h,wait){const id=++ids,f=document.createElement('iframe'),base=cur&&alt&&cur.base!=alt?alt:location.origin,s=sqOf(h);f.allow='autoplay; fullscreen; gamepad';f.name='mb3:'+JSON.stringify({id,h,wait,m:mem()});f.className=wait?'wait':'on';f.title='Mumbai in 3D';f.src=base+(s=='0_0'?'/malad':'/city')+'#'+h;document.body.append(f);return{id,f,base,s,ready:false,t:performance.now()}}
+function open_(h,wait,n){const id=++ids,f=document.createElement('iframe'),base=cur&&alt&&cur.base!=alt?alt:location.origin,s=sqOf(h);f.allow='autoplay; fullscreen; gamepad';f.name='mb3:'+JSON.stringify({id,h,wait,n,m:mem()});f.className=wait?'wait':'on';f.title='Mumbai in 3D';f.src=base+(s=='0_0'?'/malad':'/city')+'#'+h;document.body.append(f);return{id,f,base,s,ready:false,t:performance.now()}}
 const kill=o=>{if(o){o.f.src='about:blank';o.f.remove()}},send=(o,m)=>o?.f.contentWindow?.postMessage({mb3:1,...m},'*');
 let h0=location.hash.slice(1);const was=LS.get('lm3at'),nw=LS.get('lm3st')!='1';LS.set('lm3st','1');if(!OK.test(h0))h0=!nw&&was&&OK.test(was)&&/&d=1&x=/.test(was)?was:START;else history.replaceState(null,'',location.pathname);cur=open_(h0,0);
+/* keys belong to the game: hand it the focus as soon as it is there, and again whenever the outer page has it */
+const keyIn=()=>{try{if(document.activeElement!==cur?.f){cur.f.focus();cur.f.contentWindow.focus()}}catch{}};
+addEventListener('keydown',keyIn,true);addEventListener('focus',()=>setTimeout(keyIn,0));
 function swap(){const o=cur;cur=nxt;nxt=null;want=null;cur.f.className='on';o.f.className='old';try{cur.f.contentWindow.focus()}catch{}setTimeout(()=>kill(o),900)}
 function go(){if(want&&nxt?.ready&&!nxt.gone){nxt.gone=1;send(nxt,{t:'go',st:want.st,m:mem()})}}
 addEventListener('message',e=>{const m=e.data;if(!m?.mb3)return;const o=[cur,nxt].find(q=>q&&q.id===m.id&&q.f.contentWindow===e.source);if(!o)return;
  if(m.t=='mem'){if(o===cur&&KEYS.includes(m.k))LS.set(m.k,m.v);return}
  if(m.t=='reload'){location.reload();return}
+ if(m.t=='first'&&o===cur)keyIn();
  if(m.t=='ready'&&o===nxt){o.ready=true;go();return}
  if(m.t=='shown'&&o===nxt){swap();return}
  if(o!==cur)return;const s=m.s?.join('_');
  if(m.t=='want'){if(small||want||nxt?.s==s)return;if(nxt&&performance.now()-nxt.t<8000)return;kill(nxt);nxt=open_('s='+s+'&'+m.h,1)}
- if(m.t=='cross'||m.t=='jump'){const st=m.st,h='s='+s+'&'+(m.t=='jump'?m.h:`o=${st.hour.toFixed(2)}&car=${st.car}&d=1&x=${st.x.toFixed(1)}&z=${st.z.toFixed(1)}&h=${st.h.toFixed(3)}&v=${Math.max(0,Math.min(14,st.v)).toFixed(1)}`);
+ /* a jump: a loading screen with the place's name, nothing else running meanwhile */
+ if(m.t=='jump'){const q=cur;kill(nxt);nxt=want=null;cur=null;kill(q);cur=open_('s='+s+'&'+m.h,0,String(m.n||'').slice(0,60));return}
+ if(m.t=='cross'){const st=m.st,h='s='+s+'&'+(`o=${st.hour.toFixed(2)}&car=${st.car}&d=1&x=${st.x.toFixed(1)}&z=${st.z.toFixed(1)}&h=${st.h.toFixed(3)}&y=${(+st.y||0).toFixed(1)}&v=${Math.max(0,Math.min(14,st.v)).toFixed(1)}`);
   if(small){const q=cur;cur=null;kill(q);cur=open_(h,0);return}
-  want={s,st};if(m.t=='jump'||nxt?.s!=s){kill(nxt);nxt=open_(h,1)}if(!nxt.ready&&m.t=='cross')send(cur,{t:'say',x:'The next area is almost ready'});go()}});
+  want={s,st};if(nxt?.s!=s){kill(nxt);nxt=open_(h,1)}if(!nxt.ready)send(cur,{t:'say',x:'The next area is almost ready'});go()}});
 setInterval(()=>{/* a hidden area that never finished: open it the plain way */if(want&&nxt&&!nxt.ready&&performance.now()-nxt.t>75000){const h=JSON.parse(nxt.f.name.slice(4)).h,q=cur;kill(nxt);nxt=want=null;cur=null;kill(q);cur=open_(h,0)}},3000);
 </script></body></html>

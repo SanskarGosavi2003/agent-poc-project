@@ -35,6 +35,7 @@ for f in sorted(os.listdir(P+'/s'))+['0_0.json']:
     for q in D['base.json'].get('rails',[]):
         c0=q if q and isinstance(q[0],(int,float)) else next((x for x in q if isinstance(x,list)),None) if isinstance(q,list) else None
         if c0 and len(c0)>3 and all(isinstance(v,(int,float)) for v in c0):o['l'].append(thin(c0,2))
+    D['roads.json']=[q for q in D['roads.json'] if q[2]<9]
     seen=set();best={};ov=OV[k]={'a':[],'b':[],'w':[far(w) for w in D['base.json']['water']],'g':[far(a[2]) for a in D['site.json']['areas'] if a[0]==0 and len(a[2])>5]}
     for q in D['roads.json']:
         if 3<=q[2]<=5:(ov['a'] if q[2]<5 else ov['b']).append(far(q[5]))

@@ -1,29 +1,29 @@
 # Mumbai in 3D: places and roads to build in detail
 
-Status: **modelled** = built by hand as its own model. **basic** = there on the map in the right place, shape and height, with a general front.
+Status: **photo-matched** = monument measured from licensed photos and compared with them; its surroundings and nearby roads are still being done. **rough model** = its own model from simple shapes, not yet accurate. **basic** = there on the map in the right place, shape and height, with a general front.
 
 ## The 115 places, in order of work
 
 | # | Place | Status |
 |---|---|---|
-| 1 | Gateway of India | **modelled** |
-| 2 | Taj Mahal Palace | **modelled** |
-| 3 | Chhatrapati Shivaji Maharaj Terminus | **modelled** |
-| 4 | BMC Headquarters | **modelled** |
-| 5 | Flora Fountain | **modelled** |
-| 6 | Bombay High Court | **modelled** |
-| 7 | Rajabai Clock Tower | **modelled** |
-| 8 | University of Mumbai Fort | **modelled** |
-| 9 | Churchgate station | **modelled** |
-| 10 | Western Railway Headquarters | **modelled** |
+| 1 | Gateway of India | **photo-matched**, plaza first version |
+| 2 | Taj Mahal Palace | rough model |
+| 3 | Chhatrapati Shivaji Maharaj Terminus | rough model |
+| 4 | BMC Headquarters | rough model |
+| 5 | Flora Fountain | rough model |
+| 6 | Bombay High Court | rough model |
+| 7 | Rajabai Clock Tower | rough model |
+| 8 | University of Mumbai Fort | rough model |
+| 9 | Churchgate station | rough model |
+| 10 | Western Railway Headquarters | rough model |
 | 11 | Eros Cinema | basic |
 | 12 | Oval Maidan | basic |
 | 13 | Azad Maidan | basic |
-| 14 | Prince of Wales Museum (CSMVS) | **modelled** |
+| 14 | Prince of Wales Museum (CSMVS) | rough model |
 | 15 | Jehangir Art Gallery | basic |
 | 16 | Regal Cinema | basic |
 | 17 | National Gallery of Modern Art | basic |
-| 18 | Asiatic Library Town Hall | **modelled** |
+| 18 | Asiatic Library Town Hall | rough model |
 | 19 | Horniman Circle | basic |
 | 20 | Reserve Bank of India | basic |
 | 21 | Bombay Stock Exchange | basic |
@@ -55,7 +55,7 @@ Status: **modelled** = built by hand as its own model. **basic** = there on the 
 | 47 | Taraporewala Aquarium | basic |
 | 48 | Girgaon Chowpatty | basic |
 | 49 | Metro INOX Cinema | basic |
-| 50 | Crawford Market | **modelled** |
+| 50 | Crawford Market | rough model |
 | 51 | Mumbai Police Headquarters | basic |
 | 52 | JJ School of Art | basic |
 | 53 | Times of India Building | basic |
@@ -104,7 +104,7 @@ Status: **modelled** = built by hand as its own model. **basic** = there on the 
 | 96 | KEM Hospital | basic |
 | 97 | Tata Memorial Hospital | basic |
 | 98 | Five Gardens | basic |
-| 99 | Bandra station | **modelled** |
+| 99 | Bandra station | rough model |
 | 100 | Mount Mary Church | basic |
 | 101 | Bandra Fort | basic |
 | 102 | Taj Lands End | basic |
