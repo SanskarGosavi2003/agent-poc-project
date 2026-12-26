@@ -114,4 +114,9 @@ All knobs in LT (also window.__city.LT): sun nearly overhead and a little north 
 - After the old lamp loop a second pass walks every road and lane and adds a lamp wherever the nearest one of enough strength is more than 17-18 m away. Lamp positions are estimated, not seen in pictures. Inside finished strips (DONE, Khandwala Lane) only light is added, no pole: model the real poles by hand.
 - Dark asphalt gets a small sheen under lamps. Stars almost off, dim grey city glow.
 - `__city.LAMPS` for tests; `lampq.js` lists lamps near a spot.
-- Poles stand only more than 6 m from a road's ends and beside lanes wider than 2.8 m (otherwise light only): the jam test stays at 1/3/5.
+- Poles stand only more than 6 m from a road's ends and beside lanes wider than 3.6 m, 8 m clear of junctions and sharp bends and 1.3 m clear of any other lane (otherwise light only): the jam test stays at 1/3/5.
+
+## up76: Shivaji Chowk, south side of Daftary Road x 1225-1286
+- Kalpana Hospital building (21086) with Roopali Jewellers, Arihant Hardware, Neelkamal Aluminium, Rajguru Telecom, Lovely Kids Wear, Lucky Medical, Krishna Super Sale; upper floors, sides, back (back, east side and floors above the first are estimated). Kerb row: banyan, leaning tree, bus stop. Chowk row: memorial, flags, planter with gilded figures, trees, tin kiosk. Map building 47768 removed: street view shows the planter there, no house.
+- A painted piece on a side wall: `lay(...,-60)` then move `T[T.length-1][0]` (see `side` in up76). Two things painted at the same u and height must be in separate rows (one canvas per row).
+- Still to do here: gate and lane east of Roopali with Fone Shop (x 1288-1300), shed beside Roopali, Centre Plaza's curved east end, auto stand and shops on the east side of Shivaji Road (Eagle), black glass building on the north (21080), pedestrians crossing the plinth.
