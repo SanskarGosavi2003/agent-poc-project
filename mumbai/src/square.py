@@ -84,7 +84,7 @@ def main(c,r,first):
         for q in I:
             if q['class'] in('railway_station','railway_halt') and q['names'] and q['names'].get('primary'):
                 ce=loc(q['geometry']).centroid;cm=dict(q['names'].get('common') or []);n=re.sub(r'( railway station| station)?( \((western|central|harbour) line\))?$','',cm.get('en') or q['names']['primary'],flags=re.I)
-                if BB.contains(ce) and rail(ce,60) and not any(math.dist((ce.x,ce.y),s[2:4])<250 for s in S):S.append([n,cm.get('mr') or cm.get('hi') or '',round(ce.x),round(ce.y)])
+                if BB.contains(ce) and rail(ce,60) and not any(math.dist((ce.x,ce.y),s[2:4])<250 for s in S):S.append([n,cm.get('mr') or cm.get('hi') or '',round(ce.x),round(ce.y),cm.get('hi') or ''])
             if q['class']=='platform':
                 g=loc(q['geometry'])
                 for z in getattr(g,'geoms',[g]):
@@ -108,6 +108,13 @@ def main(c,r,first):
             e=[Point(g.coords[0]),Point(g.coords[-1])];d=[min([up[i].distance(p) for i in U.query(p.buffer(9))] or [99]) for p in e]
             if min(d)>8 or g.length>45:continue
             SP.append(co(g.coords if d[0]<=d[1] else list(g.coords)[::-1]))            # top first
+        neg={tuple(q[2][:4]) for q in b['rails'] if q[3]<0};b['rails2']=[q for q in b['rails2'] if tuple(q[2][:4]) not in neg];b['rails']=[q for q in b['rails'] if not q[3]<0]   # tunnels
+        b['lab']=[]
+        for q in pq.read_table(os.path.dirname(os.path.abspath(__file__))+'/../work/raw/division_area.parquet',columns=['subtype','names','geometry']).to_pylist():
+            n=(q['names'] or {}).get('primary') or '';n=dict((q['names'] or {}).get('common') or []).get('en') or n
+            if q['subtype'] in('neighborhood','microhood','locality') and n and n.isascii() and not re.search(r'Ward|Zone|Sector|Navi Mumbai|^Mumbai$',n):
+                e=loc(q['geometry']).representative_point()
+                if BB.contains(e):b['lab'].append([n,round(e.x),round(e.y)])
         b['rst']=S;b['plat']=PO;b['fob']=[[co(g.simplify(.3).coords),int(rail(g,3))] for g in up];b['stp']=SP
         BL=pq.read_table(Q+'building.parquet',columns=['class','geometry']).to_pylist();b['sbl']=[[round(e.x),round(e.y)] for q in BL if q['class']=='train_station' for e in [loc(q['geometry']).centroid] if BB.contains(e)]
         json.dump(b,open(D+'base.json','w'),ensure_ascii=False,separators=(',',':'))

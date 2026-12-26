@@ -6,9 +6,9 @@ await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({path
 const t0=Date.now();await p.goto('http://127.0.0.1:'+srv.address().port+'/city.html#s='+s);await p.waitForFunction(()=>window.__city,null,{timeout:50000});console.log('loaded',((Date.now()-t0)/1000).toFixed(1),'s');await p.addStyleTag({content:'body>*:not(canvas):not(#app){visibility:hidden!important}'});
 console.log(JSON.stringify(await p.evaluate(h=>{const c=__city;c.hold=true;c.set({run:false,hour:h});document.getElementById('load').remove();for(let i=0;i<20;i++)c.step(.1);c.setMode('tour');const R=c.RD.filter(r=>r[2]<4&&r[2]>0&&!r[6]&&r.L>90&&r[4]).sort((a,b)=>Math.hypot(a.p[0],a.p[2])-Math.hypot(b.p[0],b.p[2]));window.MR=R;return{buildings:c.BL.length,roads:c.RD.length,cars:c.cars.length,main:R.length,boards:c.SG?.length}},+(hr||15))));
 let i=0;for(const a of A){const w=await p.evaluate(a=>{const c=__city;let e;if(a[0]=='m'){const r=MR[Math.min(MR.length-1,Math.floor(+a.slice(1)/10*(MR.length-1)))],q=r.p,k=(q.length/6|0)*3,l=Math.hypot(q[k+3]-q[k],q[k+5]-q[k+2]),dx=(q[k+3]-q[k])/l,dz=(q[k+5]-q[k+2])/l;e=[q[k],q[k+1]+2.2,q[k+2],q[k]+dx*20,q[k+1]+2.6,q[k+2]+dz*20];window.lb=r[4]}else if(a=='top'){e=[0,2300,2600,0,0,300];window.lb='top'}else{const[x,z,h=0,y=2.2,dn=0]=a.split(',').map(Number),g=c.ter(x,z),t=h/57.2958;e=[x,g+y,z,x+Math.sin(t)*30,g+y+.6-dn,z+Math.cos(t)*30];window.lb=a}
- c.free=e;for(let j=0;j<30;j++)c.tick(.03);c.composer.render(.016);return[window.lb,e.map(Math.round)]},a);console.log(i,JSON.stringify(w));await p.screenshot({path:M+'cs'+(i++)+'.png'})}
+ c.free=e;for(let j=0;j<30;j++)c.tick(.03);c.nr?.();c.composer.render(.016);return[window.lb,e.map(Math.round)]},a);console.log(i,JSON.stringify(w));await p.screenshot({path:M+'cs'+process.pid+'_'+(i++)+'.png'})}
 await b.close();srv.close();if(A.length)require('child_process').execFileSync('python3',['-c',`
 from PIL import Image
 n=${A.length};im=Image.new('RGB',(1920 if n>1 else 960,560*((n+1)//2)))
-for i in range(n): im.paste(Image.open('cs%d.png'%i).convert('RGB'),(i%2*960,i//2*560))
+for i in range(n): im.paste(Image.open('cs${process.pid}_%d.png'%i).convert('RGB'),(i%2*960,i//2*560))
 im.save('${out}')`],{cwd:M,env:{...process.env,PATH:M+'venv/bin:'+process.env.PATH}})})().catch(e=>{console.log(e.message.slice(0,500));process.exit(1)})

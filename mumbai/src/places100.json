@@ -1,0 +1,1211 @@
+[
+[
+1,
+"Gateway of India",
+"0_-7",
+-1144,
+493,
+[
+5065
+],
+"building"
+],
+[
+2,
+"Taj Mahal Palace",
+"0_-7",
+-1286,
+479,
+[
+5063
+],
+"building"
+],
+[
+3,
+"Chhatrapati Shivaji Maharaj Terminus",
+"0_-7",
+-913,
+-1476,
+[
+5460,
+5461,
+5462,
+8194,
+8195,
+8196
+],
+"building"
+],
+[
+4,
+"BMC Headquarters",
+"0_-7",
+-1145,
+-1564,
+[],
+"listing: Brihanmumbai Municipal Corporation"
+],
+[
+5,
+"Flora Fountain",
+"0_-7",
+-1448,
+-675,
+[],
+"listing: Flora Fountain"
+],
+[
+6,
+"Bombay High Court",
+"0_-7",
+-1570,
+-528,
+[],
+"listing: Bombay High Court"
+],
+[
+7,
+"Rajabai Clock Tower",
+"0_-7",
+-1601,
+-363,
+[],
+"listing: Rajabai Clock Tower"
+],
+[
+8,
+"University of Mumbai Fort",
+"0_-7",
+-1512,
+-338,
+[],
+"listing: University of Mumbai"
+],
+[
+9,
+"Churchgate station",
+"0_-7",
+-1910,
+-988,
+[],
+"listing: Churchgate"
+],
+[
+10,
+"Western Railway Headquarters",
+"0_-7",
+-1775,
+-802,
+[
+3367
+],
+"building"
+],
+[
+11,
+"Eros Cinema",
+"0_-7",
+-1833,
+-658,
+[],
+"listing: Eros Cinema"
+],
+[
+12,
+"Oval Maidan",
+"0_-7",
+-1739,
+-362,
+[],
+"listing: Oval Maidan"
+],
+[
+13,
+"Azad Maidan",
+"0_-7",
+-1448,
+-1533,
+[],
+"listing: Azad Maidan"
+],
+[
+14,
+"Prince of Wales Museum (CSMVS)",
+"0_-7",
+-1338,
+-53,
+[
+3881,
+5803,
+8200,
+8201
+],
+"building"
+],
+[
+15,
+"Jehangir Art Gallery",
+"0_-7",
+-1438,
+-110,
+[
+3887
+],
+"building"
+],
+[
+16,
+"Regal Cinema",
+"0_-7",
+-1360,
+191,
+[
+5864
+],
+"building"
+],
+[
+17,
+"National Gallery of Modern Art",
+"0_-7",
+-1466,
+58,
+[],
+"listing: National Gallery of Modern Art"
+],
+[
+18,
+"Asiatic Library Town Hall",
+"0_-7",
+-950,
+-595,
+[
+5417,
+5421
+],
+"building"
+],
+[
+19,
+"Horniman Circle",
+"0_-7",
+-1079,
+-605,
+[],
+"listing: Horniman Circle Park"
+],
+[
+20,
+"Reserve Bank of India",
+"0_-7",
+-874,
+-710,
+[
+6327,
+6328
+],
+"building"
+],
+[
+21,
+"Bombay Stock Exchange",
+"0_-7",
+-1281,
+-377,
+[
+5611,
+5612
+],
+"building"
+],
+[
+22,
+"St Thomas Cathedral",
+"0_-7",
+-1240,
+-608,
+[
+5585,
+5586
+],
+"building"
+],
+[
+23,
+"Old Customs House",
+"0_-7",
+-966,
+-422,
+[
+5336,
+5337,
+6281
+],
+"building"
+],
+[
+24,
+"Mumbai Mint",
+"0_-7",
+-368,
+-732,
+[],
+"known spot"
+],
+[
+25,
+"General Post Office",
+"0_-7",
+-848,
+-1377,
+[
+6335,
+6336,
+6337
+],
+"building"
+],
+[
+26,
+"Ballard Estate Port Trust",
+"0_-7",
+-372,
+-989,
+[],
+"listing: Mumbai Port Trust"
+],
+[
+27,
+"Elphinstone College",
+"0_-7",
+-1517,
+-73,
+[
+3908,
+3909
+],
+"building"
+],
+[
+28,
+"David Sassoon Library",
+"0_-7",
+-1494,
+-150,
+[],
+"listing: David Sassoon Library and Reading Room"
+],
+[
+29,
+"Army Navy Building",
+"0_-7",
+-1523,
+-182,
+[
+3906
+],
+"building"
+],
+[
+30,
+"Esplanade Mansion",
+"0_-7",
+-1500,
+-213,
+[],
+"listing: Watson's Hotel"
+],
+[
+31,
+"Kala Ghoda",
+"0_-7",
+-1424,
+-164,
+[],
+"listing: Kala Ghoda"
+],
+[
+32,
+"Leopold Cafe",
+"0_-7",
+-1438,
+407,
+[
+4461
+],
+"building"
+],
+[
+33,
+"Colaba Causeway Cusrow Baug",
+"0_-7",
+-1687,
+747,
+[
+3258,
+3259,
+4024,
+8192
+],
+"building"
+],
+[
+34,
+"Afghan Church",
+"0_-8",
+-3097,
+-1927,
+[
+396
+],
+"building"
+],
+[
+35,
+"Sassoon Dock",
+"0_-7",
+-1663,
+1592,
+[],
+"known spot"
+],
+[
+36,
+"Radio Club",
+"0_-7",
+-1466,
+994,
+[
+4439
+],
+"building"
+],
+[
+37,
+"Mantralaya",
+"0_-7",
+-1935,
+-170,
+[
+2583
+],
+"building"
+],
+[
+38,
+"Vidhan Bhavan",
+"0_-7",
+-2231,
+53,
+[
+1529,
+1530,
+1531
+],
+"building"
+],
+[
+39,
+"Air India Building",
+"0_-7",
+-2448,
+-299,
+[],
+"listing: Air India"
+],
+[
+40,
+"Trident Oberoi Nariman Point",
+"0_-7",
+-2622,
+-75,
+[
+1274,
+1295,
+8184
+],
+"building"
+],
+[
+41,
+"Express Towers",
+"0_-7",
+-2437,
+-215,
+[
+1596,
+1597
+],
+"building"
+],
+[
+42,
+"NCPA",
+"0_-7",
+-2698,
+2,
+[
+1311,
+1315,
+1316,
+8185
+],
+"building"
+],
+[
+43,
+"World Trade Centre Cuffe Parade",
+"0_-7",
+-2968,
+1304,
+[
+908,
+1090
+],
+"building"
+],
+[
+44,
+"Wankhede Stadium",
+"0_-7",
+-2047,
+-1380,
+[],
+"listing: Wankhede Stadium"
+],
+[
+45,
+"Brabourne Stadium",
+"0_-7",
+-2151,
+-653,
+[],
+"listing: Brabourne Stadium"
+],
+[
+46,
+"Marine Drive",
+"0_-7",
+-2203,
+-967,
+[
+1503
+],
+"building"
+],
+[
+47,
+"Taraporewala Aquarium",
+"0_-6",
+-2632,
+1561,
+[],
+"listing: Taraporewala Aquarium"
+],
+[
+48,
+"Girgaon Chowpatty",
+"0_-6",
+-3487,
+928,
+[],
+"listing: Chowpatty Beach"
+],
+[
+49,
+"Metro INOX Cinema",
+"0_-7",
+-1721,
+-1883,
+[],
+"listing: Metro Cinema, Marine Lines, Mumbai"
+],
+[
+50,
+"Crawford Market",
+"0_-7",
+-1117,
+-1943,
+[
+5132
+],
+"building"
+],
+[
+51,
+"Mumbai Police Headquarters",
+"0_-6",
+-1229,
+1894,
+[],
+"listing: Office of The Commissioner of Police"
+],
+[
+52,
+"JJ School of Art",
+"0_-7",
+-1083,
+-1546,
+[],
+"listing: Sir J.J. School of Art"
+],
+[
+53,
+"Times of India Building",
+"0_-7",
+-1150,
+-1681,
+[
+5481
+],
+"building"
+],
+[
+54,
+"Cama Hospital",
+"0_-7",
+-1361,
+-1742,
+[],
+"listing: Cama Hospital"
+],
+[
+55,
+"St Xavier's College",
+"0_-7",
+-1433,
+-1844,
+[
+3760
+],
+"building"
+],
+[
+56,
+"Jama Masjid",
+"0_-6",
+-1351,
+1603,
+[
+16354
+],
+"building"
+],
+[
+57,
+"Zaveri Bazaar Mumbadevi Temple",
+"0_-6",
+-1503,
+1279,
+[],
+"listing: Shri Mumba Devi"
+],
+[
+58,
+"Mangaldas Market",
+"0_-6",
+-1330,
+1695,
+[
+16274
+],
+"building"
+],
+[
+59,
+"Minara Masjid",
+"0_-6",
+-1245,
+999,
+[
+16096
+],
+"building"
+],
+[
+60,
+"Royal Opera House",
+"0_-6",
+-3145,
+780,
+[
+1256
+],
+"building"
+],
+[
+61,
+"Mani Bhavan",
+"0_-6",
+-3522,
+377,
+[
+877
+],
+"building"
+],
+[
+62,
+"Babulnath Temple",
+"0_-6",
+-3691,
+-338,
+[],
+"listing: Babulnath"
+],
+[
+63,
+"Walkeshwar Banganga",
+"-1_-6",
+2321,
+1918,
+[],
+"listing: Banganga Lake"
+],
+[
+64,
+"Hanging Gardens",
+"0_-6",
+-3570,
+-649,
+[],
+"listing: Hanging Gardens (Malabar Hill)"
+],
+[
+65,
+"Kamala Nehru Park",
+"-1_-6",
+3513,
+903,
+[],
+"listing: Kamala Nehru Park"
+],
+[
+66,
+"Raj Bhavan",
+"-1_-7",
+2280,
+-1579,
+[],
+"listing: Raj Bhavan (Mumbai)"
+],
+[
+67,
+"Antilia",
+"0_-6",
+-3719,
+-532,
+[
+337
+],
+"building"
+],
+[
+68,
+"Mahalaxmi Temple",
+"-1_-6",
+3659,
+-1565,
+[
+1983
+],
+"building"
+],
+[
+69,
+"Haji Ali Dargah",
+"0_-5",
+-3771,
+1948,
+[
+137,
+138,
+139
+],
+"building"
+],
+[
+70,
+"Mahalaxmi Racecourse",
+"0_-6",
+-2607,
+-1887,
+[],
+"listing: Mahalakshmi Race Course"
+],
+[
+71,
+"Mahalaxmi Dhobi Ghat",
+"0_-5",
+-2024,
+1996,
+[],
+"listing: Dhobi Ghat"
+],
+[
+72,
+"Mumbai Central Station",
+"0_-6",
+-2220,
+-961,
+[],
+"listing: YMCA Mumbai Central"
+],
+[
+73,
+"Gloria Church Byculla",
+"0_-6",
+-1091,
+-1280,
+[
+15390
+],
+"building"
+],
+[
+74,
+"Bhau Daji Lad Museum",
+"0_-6",
+-1040,
+-1728,
+[
+15432
+],
+"building"
+],
+[
+75,
+"Byculla Zoo Rani Baug",
+"0_-6",
+-841,
+-1635,
+[],
+"listing: Jijamata Udyaan"
+],
+[
+76,
+"Magen David Synagogue",
+"0_-6",
+-1344,
+-378,
+[
+16409
+],
+"building"
+],
+[
+77,
+"JJ Hospital",
+"0_-6",
+-1175,
+66,
+[
+15670,
+15671,
+15672
+],
+"building"
+],
+[
+78,
+"Nehru Centre Planetarium",
+"0_-5",
+-3070,
+1337,
+[
+3270,
+3271
+],
+"building"
+],
+[
+79,
+"Nehru Science Centre",
+"0_-5",
+-2838,
+1127,
+[
+1678
+],
+"building"
+],
+[
+80,
+"Atria Mall Worli",
+"0_-5",
+-3165,
+1029,
+[],
+"listing: Atria Mall"
+],
+[
+81,
+"World One Lodha",
+"0_-5",
+-1891,
+-193,
+[
+7791
+],
+"building"
+],
+[
+82,
+"Worli Sea Face",
+"0_-5",
+-2893,
+-1315,
+[],
+"listing: Worli Seaface"
+],
+[
+83,
+"Bandra-Worli Sea Link",
+"0_-5",
+-2901,
+-1271,
+[],
+"listing: Sea link bridge. Mumbai"
+],
+[
+84,
+"Worli Fort",
+"0_-4",
+-2870,
+1544,
+[
+380
+],
+"building"
+],
+[
+85,
+"Phoenix Palladium",
+"0_-5",
+-2222,
+592,
+[
+8627,
+8659,
+8720
+],
+"building"
+],
+[
+86,
+"Siddhivinayak Temple",
+"0_-5",
+-1454,
+-1794,
+[
+5995
+],
+"building"
+],
+[
+87,
+"Shivaji Park",
+"0_-4",
+-355,
+1021,
+[
+5395,
+5396
+],
+"building"
+],
+[
+88,
+"Shivaji Mandir Dadar",
+"0_-4",
+-207,
+1708,
+[],
+"listing: Shivaji Mandir"
+],
+[
+89,
+"Chaityabhoomi",
+"0_-5",
+-22,
+-1871,
+[],
+"listing: Dr. Babasaheb Ambedkar Chaityabhoomi Terminus"
+],
+[
+90,
+"Dadar station",
+"0_-5",
+-418,
+-2020,
+[],
+"listing: Dadar"
+],
+[
+91,
+"Dadar Flower Market",
+"0_-5",
+-287,
+-1898,
+[],
+"listing: Dadar Flower Market"
+],
+[
+92,
+"Dadar TT Circle",
+"0_-5",
+791,
+-1828,
+[],
+"listing: Dadar TT"
+],
+[
+93,
+"Mahim Dargah",
+"0_-4",
+-532,
+-241,
+[
+6043
+],
+"building"
+],
+[
+94,
+"Mahim Church St Michael's",
+"0_-4",
+-351,
+-537,
+[],
+"listing: St. Michael's Church"
+],
+[
+95,
+"Mahim Fort",
+"0_-4",
+-597,
+-454,
+[],
+"listing: Mahim Fort"
+],
+[
+96,
+"KEM Hospital",
+"0_-5",
+-314,
+-57,
+[
+12731,
+12732,
+12733,
+12734,
+12735,
+12736,
+12737,
+12738,
+12739,
+12740,
+12741,
+12742,
+12743,
+28998,
+28999
+],
+"building"
+],
+[
+97,
+"Tata Memorial Hospital",
+"1_-4",
+-769,
+228,
+[
+12305,
+12306
+],
+"building"
+],
+[
+98,
+"Five Gardens",
+"0_-4",
+1024,
+1995,
+[],
+"listing: Five Gardens"
+],
+[
+99,
+"Bandra station",
+"0_-4",
+-314,
+-1862,
+[],
+"listing: Bandra"
+],
+[
+100,
+"Mount Mary Church",
+"0_-4",
+-2059,
+-1158,
+[
+1745,
+1746
+],
+"building"
+],
+[
+101,
+"Bandra Fort",
+"0_-4",
+-2680,
+-467,
+[
+640
+],
+"building"
+],
+[
+102,
+"Taj Lands End",
+"0_-4",
+-2529,
+-678,
+[
+635,
+42430,
+42431,
+42432
+],
+"building"
+],
+[
+103,
+"Mannat Bandstand",
+"0_-4",
+-2494,
+-1077,
+[
+563
+],
+"building"
+],
+[
+104,
+"Jio World Drive BKC",
+"0_-4",
+692,
+-1684,
+[
+12255
+],
+"building"
+],
+[
+105,
+"Bharat Diamond Bourse",
+"0_-3",
+2225,
+1115,
+[],
+"listing: Bharat Diamond Bourse"
+],
+[
+106,
+"National Stock Exchange",
+"0_-3",
+1711,
+1657,
+[
+26007
+],
+"building"
+],
+[
+107,
+"Mumbai Airport T2",
+"0_-2",
+3346,
+1507,
+[],
+"listing: Terminal 2"
+],
+[
+108,
+"Juhu Beach",
+"0_-2",
+-1563,
+1901,
+[],
+"listing: Juhu Beach"
+],
+[
+109,
+"ISKCON Juhu",
+"0_-2",
+-1699,
+-111,
+[
+640
+],
+"building"
+],
+[
+110,
+"Prithvi Theatre",
+"0_-2",
+-1830,
+647,
+[
+466
+],
+"building"
+],
+[
+111,
+"IIT Bombay Main Building",
+"1_-1",
+-7,
+1764,
+[],
+"known spot"
+],
+[
+112,
+"Powai Lake",
+"1_-2",
+-654,
+-1882,
+[],
+"listing: Powai Lake"
+],
+[
+113,
+"Film City",
+"0_-1",
+-1403,
+552,
+[],
+"listing: Film City Mumbai"
+],
+[
+114,
+"Kanheri Caves",
+"1_1",
+-3709,
+51,
+[],
+"listing: Kanheri caves"
+],
+[
+115,
+"Global Vipassana Pagoda",
+"0_1",
+-3725,
+-547,
+[],
+"listing: Global Vipassana Pagoda"
+]
+]

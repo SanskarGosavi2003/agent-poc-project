@@ -44,7 +44,7 @@ for f in ([H+'/match/'+os.path.basename(sys.argv[2])] if len(sys.argv)>2 else so
                     for k in range(5):
                         px,pz=x+(X-x)*k/4,z+(Z-z)*k/4;w=max(0,min(1,((px-A)*U+(pz-B)*V)/(U*U+V*V or 1)))
                         if hypot(A+U*w-px,B+V*w-pz)<2.6:raise ValueError(f'front is on the road "{r[4]}"')
-        except Exception as e:bad('new building',q,repr(e));BL.append(BL[0])
+        except Exception as e:sys.exit(f'{n}: new building {q} {e!r}: move it or take it out (numbers after it would slip)')
     num=lambda i:base+int(i[1:]) if isinstance(i,str) and i[0]=='n' else int(i)
     def bld(i):
         i=num(i)
