@@ -1,0 +1,68 @@
+# Builds, checks and publishes the site. Nothing is uploaded unless every check passes.
+#   push to main            -> mumbai3d.pages.dev
+#   push to the work branch -> test.mumbai3d.pages.dev
+# Needs one repository secret: CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit). Only the last job sees it.
+name: Publish
+on:
+  push:
+    branches: [main, claude/dazzling-goldberg-nsgcjz]
+    paths: ['malad/**', 'mumbai/**', 'ci/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with: { ref: site-data, path: site-data }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - name: Build
+        env:
+          # the live site opens the next area on its twin address; a test address has no twin
+          ALT: ${{ github.ref == 'refs/heads/main' && 'https://b.mumbai3d.pages.dev' || '' }}
+        run: bash ci/build.sh site-data
+      - name: Browser for the checks
+        run: |
+          npm i --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright@1.56.1
+          cd "$RUNNER_TEMP/tools" && npx playwright install --with-deps chromium
+      - name: Check every area
+        env: { TRAFFIC: '1', SITE: malad/site }
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules" OUT="$RUNNER_TEMP/areas"
+          node mumbai/src/ramp.cjs malad/site/city.html $(python3 -c "import json;print(*json.load(open('mumbai/src/names.json')))")
+          python3 ci/gate.py "$OUT.audit.json"
+      - uses: actions/upload-artifact@v6
+        with: { name: site, path: malad/site, retention-days: 3, include-hidden-files: true }
+  publish:
+    needs: build
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ github.ref == 'refs/heads/main' && 'live' || 'test' }}
+    env:
+      CLOUDFLARE_ACCOUNT_ID: d5b57ac227d3516d340b56c4a6bda995
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { name: site, path: site }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - name: Upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PLACES: ${{ github.ref == 'refs/heads/main' && 'b main' || 'test' }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Add the repository secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          for b in $PLACES; do npx --yes wrangler@4.177.0 pages deploy site --project-name mumbai3d --branch "$b" --commit-hash "$GITHUB_SHA" --commit-message "$GITHUB_REF_NAME ${GITHUB_SHA::7}" --commit-dirty=true; done
+      - name: Is it really there?
+        run: |
+          U=${{ github.ref == 'refs/heads/main' && 'https://mumbai3d.pages.dev' || 'https://test.mumbai3d.pages.dev' }}
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -sf "$U/version.json" | cmp -s - site/version.json && { echo "live: $U"; exit 0; }; sleep 10; done
+          echo "::error::$U does not serve this version"; exit 1

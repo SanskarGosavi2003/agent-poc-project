@@ -184,3 +184,9 @@ up84 (written, not yet in chk.sh): K.shops / K.floors build shop fronts and uppe
 - tracks.py ended three through roads at the railway (Milan Subway, N S Mankikar Marg, Lokmanya Tilak Terminus Road). Roads of class 4 and up are no longer cut: they cross on the level as before. Open: Milan Subway should dip under the line.
 - places100.py has FRONT: where a visitor arrives when a building's middle faces the wrong street. After changing it run maps.py, which writes the search list.
 - The sea change (look.py) is live too: 48 to 50 fps by the Gateway, same as before.
+
+## Publishing from GitHub (`.github/workflows/publish.yml`)
+- Push to `main` publishes to mumbai3d.pages.dev; push to `claude/dazzling-goldberg-nsgcjz` publishes to test.mumbai3d.pages.dev. No computer of ours has to be on.
+- `ci/build.sh site-data` builds everything on plain Linux. The packed areas (`mumbai/work/page/s`) come from the branch `site-data`: after `publish.py` changes an area, commit its file there, or the change is not published.
+- `ramp.cjs` with TRAFFIC=1 checks all 27 areas, `ci/gate.py` compares with `ci/limits.json`. Not checked there: frame rate (no graphics card).
+- `malad/index.html` must equal what its sources build, otherwise the run stops.

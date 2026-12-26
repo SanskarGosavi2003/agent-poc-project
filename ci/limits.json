@@ -1,0 +1,213 @@
+{
+"-1_-1": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 214,
+"wall": 0
+},
+"-1_-6": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 119,
+"wall": 0
+},
+"-1_-7": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 180,
+"wall": 0
+},
+"-1_-8": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 330,
+"wall": 0
+},
+"-1_0": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 136,
+"wall": 0
+},
+"-1_1": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 294,
+"wall": 0
+},
+"-1_2": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 113,
+"wall": 0
+},
+"0_-1": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 1,
+"wall": 0
+},
+"0_-2": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 11,
+"wall": 0
+},
+"0_-3": {
+"metro": 0,
+"pole": 0,
+"rail": 54,
+"solid": 0,
+"stuck": 0,
+"wall": 0
+},
+"0_-4": {
+"metro": 0,
+"pole": 0,
+"rail": 178,
+"solid": 0,
+"stuck": 25,
+"wall": 0
+},
+"0_-5": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 3,
+"wall": 0
+},
+"0_-6": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 13,
+"wall": 0
+},
+"0_-7": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 95,
+"wall": 0
+},
+"0_-8": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 295,
+"wall": 0
+},
+"0_0": {
+"stuck": 3
+},
+"0_1": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 23,
+"wall": 0
+},
+"0_2": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 10,
+"wall": 0
+},
+"1_-1": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 18,
+"wall": 0
+},
+"1_-2": {
+"metro": 0,
+"pole": 0,
+"rail": 1,
+"solid": 0,
+"stuck": 27,
+"wall": 0
+},
+"1_-3": {
+"metro": 0,
+"pole": 0,
+"rail": 20,
+"solid": 0,
+"stuck": 16,
+"wall": 0
+},
+"1_-4": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 39,
+"wall": 0
+},
+"1_-5": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 41,
+"wall": 0
+},
+"1_0": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 39,
+"wall": 0
+},
+"1_1": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 52,
+"wall": 0
+},
+"2_-1": {
+"metro": 0,
+"pole": 0,
+"rail": 0,
+"solid": 0,
+"stuck": 108,
+"wall": 0
+},
+"2_0": {
+"metro": 0,
+"pole": 0,
+"rail": 4,
+"solid": 0,
+"stuck": 61,
+"wall": 0
+}
+}
