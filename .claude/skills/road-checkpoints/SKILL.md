@@ -69,3 +69,7 @@ description: Checkpoints every road in the Malad 3D page must pass, from first p
 - Mumbai roads are very well lit, mostly by whitish LED light. Render every finished road at 21:00 from the driver's height as well as at 13:00.
 - The whole road surface must be readable between two lamps, never black; faces of buildings, people, trees and vehicles must be lit too, and pale concrete must not burn out to flat white.
 - Every pole seen in a picture is modelled; its light goes into `LAMPS`. Lanes and gallis are lit as well.
+
+- Look for black blocks from several spots: a hole in a shape must never touch its outline (zero-size triangles give invalid shading, and the glow filter spreads it over the screen). Draw such shapes as one outline.
+
+- Daylight must never look washed out: no gain after the film curve, warm sun against cooler sky shade, no surface brighter than real paint. Compare the brightness levels with the street pictures (lightcmp.py) at 13:00, 15:30 and 16:30, and the night average with the live version.

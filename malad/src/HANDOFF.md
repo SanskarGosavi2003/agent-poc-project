@@ -126,3 +126,10 @@ All knobs in LT (also window.__city.LT): sun nearly overhead and a little north 
 - Estimated: height (about 22 m, from the roof's shift overhead), windows above the second row, back, side street's low wall and the exact places of its trees.
 - `K.tree` branches are lists of points `[[x,y,w],...]`, not single points. Painting outside u 0..4096/K is lost: paint on a free part and move `T[T.length-1][0]`.
 - `isDone(x,z,3)` clears generated poles only within (width - 3) m of a DONE line, so give widths over 6.
+
+- **up78** (Daftary Road south side x 1286-1318): gate and lane beside Roopali Jewellers (moved 7 m east of the map line, as in the pictures), lean-to shed, Fone Shop corner and its shop row to the passage of Shalini Electric. Map block 20410 cut back to x 1319+. Seen: fronts, boards, first floor, gate, lane to the garden, shed, kerb. Estimated: floors above the second, back, lane beyond the garden. Red board: only PLYWOOD is readable.
+  A black rectangle on screen means invalid shading (zero-size triangle, e.g. a shape hole touching the outline) spread by the glow filter: redraw the shape as one outline.
+
+- **Reported by the user, to do with the Western Express Highway:** poles stand in the middle of the road; check every pole and pillar there against the street pictures.
+
+- **up79 (daylight)**: the user found days washed out. Causes measured: colourless day light, gains of 1.07-1.15 after the film curve that clipped to white, too bright surface colours, sun overhead at opening time. Now: sun warm / sky cooler, less haze, colours eased to at most ~65% reflectance (one shader chunk), contrast and saturation graded after the curve, opens at 15:48. Knobs in LT; compare with lc2.js (PG=/path/page.html picks another build) + lightcmp.py. Nights unchanged within 4%.
