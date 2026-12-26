@@ -228,6 +228,118 @@
  // paving round the building
  flat(0,.05,[[-1150,-1528],[-1134,-1526],[-1112,-1536],[-1104,-1550],[-1111,-1627],[-1123,-1627],[-1116.5,-1555],[-1135,-1545]]);flat(0,.05,[[-1150,-1528],[-1135,-1545],[-1148,-1537],[-1199.5,-1574.5],[-1177,-1606],[-1180,-1609.5],[-1206,-1574]]);
 }
+{/* Chhatrapati Shivaji Maharaj Terminus: plan from OpenStreetMap way 107441516 (C-shaped, 103.8 x 73.8 m); heights and widths read off Mapillary street photos (CC BY-SA 4.0) 950444049049796, 462604358289886, 4022237087994910, forecourt off 2165263840312482 and 5559257354163377. The outer long sides repeat the court side's bays and the back is plain: no photo of either yet */
+ name('Chhatrapati Shivaji Maharaj Terminus');hide(-1079,-1549,-985,-1430);bare(-1086,-1552,-1034,-1424,1);bare(-1142,-1547,-1079,-1424,3);bare(-1090,-1440,-1040,-1424,3);const A=-1.484,X=-1067.8,Z=-1484,f=FR(X,Z,A),{round:rn,min,max}=Math,at=(u,v)=>[X+u*cos(A)+v*sin(A),Z-u*sin(A)+v*cos(A)];
+ const st='#947549',s2='#775d3a',tr='#978d78',gy='#645e50',rd='#7c4c39',rf='#79604f',dm='#69655a',lt='#a59d8a',gl='#2f363c',dk='#17130f',ir='#1b1c1e',go='#c39a3a';
+ // a face: a runs along it, b out of it
+ const F=(U,V,r=0)=>{const c=cos(r),s=sin(r),P=(p,a,y,b,w,h,d,k,t=0)=>f.put(p,U+a*c+b*s,y,V-a*s+b*c,w,h,d,k,r+t);const q={P,
+  // one pointed light
+  li:(a,y,w,h,g=gl,k=tr)=>{P('rpar',a,y,.02,w,h,.24,k);P('parch',a,y,.12,w,h,1,g)},
+  // two lights and a roundel under one banded arch
+  tw:(a,y,w,h,k=tr)=>{P('rarch',a,y,.02,w+.35,h+.3,.26,rd);P('rarch',a,y,.04,w,h,.3,k);P('arch',a,y,.1,w,h,1,s2);for(const e of[-1,1]){P('parch',a+e*w*.24,y,.2,w*.36,h*.68,1,gl);P('box',a+e*w*.24,y+h*.3,.2,w*.36,.07,.06,lt)}P('disc',a,y+h*.8,.14,w*.17,w*.17,.14,k);P('disc',a,y+h*.8,.2,w*.12,w*.12,.14,gl);P('cyl',a,y,.2,.09,h*.58,.09,k);P('box',a,y-.22,.16,w+.7,.22,.5,k)},
+  // an open gallery: dark arches with banded heads on short columns, a pierced breast wall below
+  ga:(a,y,L,h,n,o={})=>{const w=L/n;for(let i=0;i<n;i++){const t=a+((i+.5)/n-.5)*L;P(o.r?'rarch':'rpar',t,y,.02,w*.8,h,.26,o.k??rd);P(o.r?'arch':'parch',t,y,.1,w*.8,h,1,dk);P('box',t,y,.2,w*.8,h*.24,.12,tr);for(const e of[-.25,0,.25])P('box',t+e*w*.8,y+h*.05,.25,w*.09,h*.13,.08,s2)}for(let i=0;i<=n;i++){const t=a+(i/n-.5)*L;P('cyl',t,y,.26,.13,h*.62,.13,o.c??s2);P('box',t,y+h*.6,.26,.42,.2,.42,tr);P('box',t,y,.26,.4,h*.26,.36,tr)}},
+  // string course with a row of small blocks under it
+  sc:(a,y,L,k=1)=>{P('box',a,y,.1,L,.26,.42*k,tr);const n=rn(L/.62);for(let i=0;i<n;i++)P('box',a+((i+.5)/n-.5)*L,y-.24,.1,.26,.22,.3*k,tr)},
+  // pierced parapet
+  pa:(a,y,L,h=.95)=>{P('box',a,y,.05,L,.2,.34,gy);P('box',a,y+h-.16,.05,L,.17,.38,gy);const n=rn(L/.5);for(let i=0;i<n;i++)P('box',a+((i+.5)/n-.5)*L,y+.18,.05,.2,h-.32,.22,gy)},
+  // steep gable with crockets up both slopes
+  gb:(a,y,w,h,d,k=st,m=0)=>{P('gab',a,y,-d/2+.1,w,h,d,k);const l=Math.hypot(w/2,h);for(const e of[-1,1]){f.rod([U+(a+e*w/2)*c+.12*s,y,V-(a+e*w/2)*s+.12*c],[U+a*c+.12*s,y+h,V-a*s+.12*c],m?.24:.12,gy);for(let i=1;i<m;i++){const t=i/m;P('box',a+e*w/2*(1-t),y+h*t+.12,.1,.16,.55,.2,gy);P('box',a+e*(w/2*(1-t)+.12),y+h*t+.5,.1,.36,.24,.24,gy)}}},
+  // sloping foot buttress
+  bu:(a,y,w)=>{for(let i=0;i<5;i++)P('box',a,-1,.25+.18*(4-i),w,y+1-(4-i)*.75,.4,i%2?lt:tr)}};return q};
+ const pin=(u,y,v,R,h,k=gy)=>{f.put('oct',u,y,v,R,h*.4,R,k);f.put('oct',u,y+h*.4,v,R*1.3,h*.05,R*1.3,k);f.put('spire',u,y+h*.45,v,R*1.05,h*.45,R*1.05,k);f.put('box',u,y+h*.86,v,R*.24,h*.18,R*.24,k);f.put('box',u,y+h*.94,v,R*.9,h*.03,R*.24,k)};
+ // round corner turret on a corbel
+ const tur=(u,v,R,y0,y1,cone,k=st)=>{for(let i=0;i<4;i++)f.put('cyl',u,y0-1.1+i*.3,v,R*(.45+i*.18),.32,R*(.45+i*.18),i%2?tr:rd);f.put('oct',u,y0,v,R,y1-y0,R,k);for(const y of[y0,y0+(y1-y0)*.46,y1-1.2])f.put('oct',u,y,v,R*1.12,.2,R*1.12,tr);for(let i=0;i<8;i++){const a=i*PI/4;f.put('box',u+sin(a)*R*.93,y0+.5,v+cos(a)*R*.93,.11,(y1-y0)-2,.1,tr,a);f.put('box',u+sin(a+PI/8)*R*1.14,y1+.15,v+cos(a+PI/8)*R*1.14,.24,.5,.2,gy,a+PI/8)}f.put('oct',u,y1-.15,v,R*1.25,.35,R*1.25,gy);f.put('spire',u,y1+.15,v,R*.92,cone,R*.92,gy);f.put('box',u,y1+cone,v,.1,1,.1,gy);f.put('box',u,y1+cone+.45,v,.42,.12,.12,gy)};
+ /* ---- the two wings ---- */
+ for(const s of[-1,1]){const uc=s*38.9,iu=s*25.9,ou=s*51.9,fr=F(uc,0),T=5.8;
+  f.put('box',uc,-1,-37.2,26,17.5,73.2,st);f.put('box',uc,-1,-37,26.7,2.1,74.4,s2);f.put('gab',uc,16.6,-39.5,24.8,7.4,68,rf,0);f.put('box',uc,23.8,-39.5,.35,.35,68,gy);
+  // middle of the front, up into the big gable
+  f.put('box',uc,16,-1.9,14.6,3.3,3,st);fr.gb(0,19.2,14.6,5.1,3.2,st,8);for(const[R,d,k]of[[2.15,.1,rd],[1.72,.18,tr],[1.45,.24,'#4b4a45'],[.62,.3,tr],[.42,.34,'#4b4a45']])fr.P('disc',0,20.4,d,R,R,.12,k);for(let i=0;i<8;i++){const a=i*PI/4;fr.P('disc',sin(a)*1.03,20.4+cos(a)*1.03,.28,.34,.34,.12,tr);fr.P('disc',sin(a)*1.03,20.4+cos(a)*1.03,.32,.22,.22,.12,'#33342f')}
+  for(let i=-2;i<=2;i++)fr.P('parch',i*.42,22.5-Math.abs(i)*.12,.18,.22,.85-Math.abs(i)*.2,1,dk);fr.P('box',0,24,-.4,1.8,1.2,1.6,gy);fr.P('box',0,25.2,-.4,2.1,.22,1.8,gy);
+  // the seated group on the apex
+  fr.P('hemi',0,25.4,-.4,.62,1.5,.5,gy);fr.P('cyl',0,26.2,-.4,.32,1.1,.28,gy);fr.P('hemi',0,27.2,-.4,.2,.42,.2,gy);for(const e of[-1,1]){fr.P('hemi',e*.8,25.4,-.3,.38,.95,.4,gy);fr.P('hemi',e*.8,26.2,-.3,.16,.32,.16,gy);fr.P('box',e*3.4,17.8,.35,.5,1.3,.5,gy);fr.P('hemi',e*3.4,19.1,.35,.22,.6,.22,gy)}
+  // projecting middle bay with its balcony
+  f.put('box',uc,-1,-1,7.4,18.3,2.9,st);const mb=F(uc,.45);mb.sc(0,17.2,7.5,1.5);mb.pa(0,17.5,7.2,.95);for(const e of[-1,1])mb.P('box',e*3.6,17.4,.05,.6,1.3,.6,tr);mb.ga(0,12.4,6.4,3.5,5,{k:lt});for(let i=0;i<10;i++)mb.P('box',((i+.5)/10-.5)*6.2,16.1,.08,.36,.3,.2,i%2?rd:tr);
+  mb.P('box',0,7.6,.05,5.6,3.6,.2,tr);for(let i=0;i<4;i++){const a=(i-1.5)*1.32;mb.P('parch',a,7.8,.18,.98,2.1,1,gl);mb.P('cyl',a+.66,7.7,.28,.1,1.6,.1,rd);mb.P('disc',a,10.35,.18,.36,.36,.06,dk);if(i<3)mb.P('disc',a+.66,9.95,.18,.24,.24,.06,dk);mb.P('box',a,8.7,.2,.98,.07,.06,lt)}
+  // pairs beside it, and the wide arched windows below them
+  for(const e of[-1,1]){fr.ga(e*5.45,12.4,2.9,3.4,2,{k:rd,c:rd});fr.P('rarch',e*5.45,7.6,.02,2.9,3.1,.26,rd);fr.P('rarch',e*5.45,7.6,.05,2.5,2.8,.28,tr);fr.P('arch',e*5.45,7.6,.12,2.5,2.8,1,gl);for(const q of[-.5,0,.5])fr.P('box',e*5.45+q,7.6,.16,.1,2.5,.08,lt);fr.P('box',e*5.45,9.2,.16,2.4,.1,.08,lt)}
+  for(const y of[11.6,16.5]){fr.sc(0,y,26.2);F(iu,-37,-s*PI/2).sc(0,y,73.6);F(ou,-37,s*PI/2).sc(0,y,73.6)}
+  // corner towers: square, four round turrets, stone spire with gablets
+  for(const e of[-1,1])for(const bk of e==s?[0]:[0]){const u=uc+e*(13-T/2),v=-T/2;f.put('box',u,-1,v,T+.25,23,T+.25,st);for(const y of[5.9,11.6,16.5])f.put('box',u,y,v,T+.75,.26,T+.75,tr);for(const[a,b,r]of[[u,v+T/2+.12,0],[u+T/2+.12,v,PI/2],[u-T/2-.12,v,-PI/2],[u,v-T/2-.12,PI]]){const q=F(a,b,r);q.sc(0,21.9,T+.2,1.3);q.pa(0,22.1,T-.6,.95);q.tw(0,17.6,2.2,3.7);if(r==PI)continue;q.tw(0,12.6,2,3.2);
+     q.P('rarch',0,6.5,.02,3.3,4.6,.26,tr);q.P('arch',0,6.5,.1,3.3,4.6,1,s2);q.P('disc',0,9.75,.13,1.05,1.05,.12,tr);q.P('disc',0,9.75,.19,.6,.6,.12,s2);for(const z of[-1,1]){q.P('box',z*.5,6.6,.2,.72,2.1,.06,gl);q.P('box',z*.5,7.7,.22,.72,.07,.08,lt)}q.P('box',0,8.75,.15,2.9,.2,.3,tr);
+     q.P('rarch',0,.7,.02,3,4.1,.26,rd);q.P('arch',0,.7,.1,3,4.1,1,s2);q.P('disc',0,3.5,.14,.85,.85,.12,tr);q.P('disc',0,3.5,.2,.42,.42,.12,dk);for(const z of[-1,1])q.P('box',z*.55,.8,.2,.75,1.7,.06,gl);for(const z of[-1,1])q.bu(z*(T/2-.3),4.6,.9)}
+    for(const a of[-1,1])for(const b of[-1,1])tur(u+a*(T/2+.05),v+b*(T/2+.05),.72,16.9,24,2.7);
+    f.put('box',u,21.8,v,T,.4,T,gy);f.put('oct',u,22.1,v,1.95,1.9,1.95,s2);f.put('spire',u,23.9,v,2,6,2,s==1?'#9b927f':'#857b6a');f.put('oct',u,26.2,v,1.35,.16,1.35,gy);for(let i=0;i<4;i++){const a=i*PI/2;f.put('box',u+sin(a)*1.7,22.1,v+cos(a)*1.7,1,2,.6,gy,a);f.put('gab',u+sin(a)*1.7,24.1,v+cos(a)*1.7,1.15,1.1,.7,gy,a);f.put('parch',u+sin(a)*2.02,22.4,v+cos(a)*2.02,.5,1.5,1,dk,a)}
+    f.put('box',u,29.4,v,.3,.8,.3,gy);f.put('box',u,29.9,v,.95,.16,.2,gy);f.put('cyl',u,30.1,v,.04,1.9,.04,rd)}
+  // porch: five open arches under little gables, balcony on top, pinnacled piers
+  {const D=4.6,p=F(uc,D-.6),W=[3.45,3.45,4,3.45,3.45];let a=-8.9;W.forEach((w,i)=>{a+=w/2;p.P('span',a,-.4,0,w,i==2?5.6:5.1,.8,st);p.P('box',a,i==2?5.1:4.6,.4,w,i==2?.9:1.4,.8,st);p.gb(a,i==2?4.5:4.3,w*.98,i==2?2.7:2.3,.5,s2,0);const o=F(uc+a,D+.12);o.gb(0,i==2?4.4:4.2,w*.96,i==2?2.6:2.2,.25,s2,5);o.P('rpar',0,-.1,.05,w*.74,i==2?4.6:4.2,.2,rd);o.P('disc',0,i==2?5.5:5.15,.2,.42,.42,.12,tr);a+=w/2;for(const x of i<4?[0]:[])for(const z of[-.24,.24]){p.P('cyl',a+z,-.4,.9,.17,2.7,.17,s2);p.P('box',a,2.2,.85,1.1,.3,.55,tr)}});
+   for(const e of[-1,1]){const q=F(uc+e*8.7,D/2,e*PI/2);q.P('span',0,-.4,-.4,D-1,5.1,.7,st);q.P('box',0,4.6,-.05,D-1,1.4,.7,st);q.P('rpar',0,-.1,.32,(D-1)*.74,4.2,.2,rd);q.pa(0,6.7,D-.6,.85);
+    const u=uc+e*9.35,v=D-.2;f.put('box',u,-1,v,1.5,4.4,1.5,lt);f.put('box',u,3.4,v,1.2,3.4,1.2,tr);for(const y of[3.3,5,6.8])f.put('box',u,y,v,1.6,.24,1.6,gy);f.put('oct',u,7,v,.62,1.5,.62,tr);pin(u,8.4,v,.5,3)}
+   f.put('box',uc,5.95,D/2,18.6,.7,D+.3,gy);F(uc,D-.1).pa(0,6.65,17.6,.9);f.put('box',uc,-.4,D/2,18.4,.55,D+.6,'#8c8473');f.put('box',uc,-.4,D+.6,18.4,.3,.7,'#a39a86');fr.P('box',0,-.2,.3,17,5.9,.1,'#3a2d1e');for(let i=-1;i<2;i++){fr.P('rpar',i*5,.1,.36,2.2,4.2,.12,tr);fr.P('parch',i*5,.1,.42,2.2,4.2,1,dk)}}
+  /* long sides: gallery, gabled bay, gallery... d = distance back from the front */
+  const side=(U,r,g,out)=>{const S=F(U,0,r),gal=(d0,d1)=>{const L=d1-d0,c=g*(d0+d1)/2,n=rn(L/1.85),m=rn(L/4.3);S.ga(c,12.4,L-.7,3.5,n,{});for(let i=0;i<rn(L/.45);i++)S.P('box',c+((i+.5)/rn(L/.45)-.5)*L,16,.08,.3,.26,.16,i%2?rd:tr);S.pa(c,16.8,L,.95);for(let i=0;i<m;i++){const a=c+((i+.5)/m-.5)*L;S.P('rpar',a,6.9,.02,2.8,3.9,.26,tr);S.P('parch',a,6.9,.1,2.8,3.9,1,out?s2:dk);for(const z of[-1,1])S.li(a+z*.65,7,.95,2.4,gl);S.P('disc',a,9.75,.2,.42,.42,.1,dk);S.P('box',a,6.9,.24,2.9,.85,.12,tr);S.tw(a,1.1,2.5,3.6)}for(let i=0;i<=m;i++)S.bu(c+(i/m-.5)*L,4.6,.7);
+    for(let i=0;i<m;i++){const a=c+((i+.5)/m-.5)*L;S.P('box',a,17,-1.6,1.3,1.7,1.2,s2);S.P('gab',a,18.7,-1.5,1.6,1.2,1.5,s2);S.P('parch',a,17.3,-.98,.7,1.5,1,gl);for(const z of[-1,1])S.P('cone',a+z*.75,18.5,-.95,.14,1.4,.14,gy)}},
+   bay=(d,w)=>{const c=g*d;S.P('box',c,-1,.2,w,17.8,1.6,st);const B=F(U+sin(r)*1,-g*d*sin(r),r);B.gb(0,16.7,w,5.6,2.4,st,6);B.sc(0,11.6,w+.2,1.2);B.sc(0,16.5,w+.2,1.2);B.ga(0,12.4,w*.62,3.6,3,{});for(const e of[-1,1]){B.li(e*w*.4,12.7,.7,2.7);B.P('box',e*w/2,-1,-.1,.75,20.3,1,st);B.P('box',e*w/2,19.2,-.1,1,.3,1.1,gy);B.P('hemi',e*w/2,19.5,-.1,.38,1.3,.38,gy)}for(const e of[-1,0,1])B.li(e*1.05,17.4,.72,e?2:2.6);B.P('box',0,17.2,.2,3.4,.2,.4,tr);
+     B.P('box',0,7,.05,w*.5,4,.2,tr);for(const e of[-1,1]){B.P('parch',e*w*.12,7.2,.2,w*.17,2.5,1,gl);B.P('disc',e*w*.12,10.3,.2,.4,.4,.08,dk)}B.tw(0,1,2.8,3.9);B.P('box',0,22.2,-.4,.7,.9,.7,gy);B.P('hemi',0,23,-.4,.36,1.2,.36,gy)};return{gal,bay}};
+  {const c=side(iu,-s*PI/2,-s,0);c.gal(6.4,15.2);c.bay(19,7.4);const o=side(ou,s*PI/2,s,1);o.gal(6.4,15.2);o.bay(19,7.4);o.gal(23,36.6);o.bay(40.4,7.4);o.gal(44.4,58);o.bay(61.8,7.4);o.gal(65.7,73.6)}
+  // round stair tower in the corner of the court, under a ribbed white dome
+  {const u=s*23.2,v=-31,R=4.15;f.put('cyl',u,-1,v,R,22.4,R,st);for(const[y,h,e]of[[5.9,.26,.2],[11.6,.26,.25],[12.1,.2,.12],[16.5,.3,.3],[20.8,.3,.25],[21.1,.35,.5]])f.put('cyl',u,y,v,R+e,h,R+e,tr);for(let i=0;i<16;i++){const a=i*PI/8,c=sin(a)*-s+cos(a);const q=F(u+sin(a)*R,v+cos(a)*R,a);if(i%2==0){q.tw(0,17.2,1.15,3);if(c>-.45){q.P('rpar',0,12.4,-.05,1.9,3.5,.3,rd);q.P('parch',0,12.4,.12,1.9,3.5,1,dk);q.P('box',0,12.4,.12,2,.85,.2,tr);q.P('rpar',0,6.9,-.05,2,3.8,.3,rd);q.P('parch',0,6.9,.12,2,3.8,1,dk);q.P('box',0,6.9,.12,2,.85,.2,tr);q.li(0,1.4,1.3,3.2)}}else{q.P('cyl',0,17,.05,.2,3.8,.2,rd);if(c>-.45){q.P('cyl',0,12.3,.1,.18,2.4,.18,s2);q.P('cyl',0,6.8,.1,.18,2.6,.18,s2)}}}
+   for(let i=0;i<26;i++){const a=i*PI/13;f.put('box',u+sin(a)*(R+.3),21.45,v+cos(a)*(R+.3),.62,.95,.22,tr,a);f.put('hemi',u+sin(a)*(R+.3),22.4,v+cos(a)*(R+.3),.3,.3,.12,tr)}f.put('cyl',u,21.4,v,3.75,1,3.75,tr);f.put('dome',u,22.4,v,3.75,4.7,3.75,lt);for(let k=1;k<6;k++)f.put('cyl',u,22.4+k*.62,v,3.8*[1,1.02,1.0,.965,.9,.8][k],.07,3.8*[1,1.02,1.0,.965,.9,.8][k],gy);f.put('cone',u,26.7,v,.75,1,.75,lt);f.put('cyl',u,27.5,v,.12,2.2,.12,lt);for(const[y,w]of[[28,.95],[28.6,.75],[29.2,.5]])f.put('box',u,y,v,w,.18,.25,lt)}}
+ /* ---- range at the back of the court ---- */
+ f.put('box',0,-1,-53.4,52,17.5,40,st);f.put('gab',0,16.6,-42.4,17.6,5.4,52,rf,PI/2);f.put('gab',0,16.6,-62,20,5.6,52,rf,PI/2);
+ {const c=F(0,-33.4);for(const s of[-1,1]){for(const[a,w]of[[9.6,5.9],[16,6.1]]){const u=s*a;c.ga(u,12.4,w-.8,3.4,4,{});for(let i=0;i<13;i++)c.P('box',u+((i+.5)/13-.5)*w,15.9,.08,.3,.28,.16,i%2?rd:tr);c.ga(u,6.9,w-.7,3.8,2,{k:tr});c.P('disc',u,10.8,.12,.42,.42,.1,tr);for(const e of[-1,1]){c.P('rarch',u+e*1.4,.6,.02,2,3.2,.26,rd);c.P('arch',u+e*1.4,.6,.1,2,3.2,1,dk)}c.P('disc',u,4.6,.12,.45,.45,.1,tr);c.sc(u,5.9,w);c.sc(u,11.6,w);c.sc(u,16.5,w,1.3);c.pa(u,16.8,w,.9);
+     c.P('box',u,17,-1.5,1.5,1.7,1.2,s2);c.P('gab',u,18.7,-1.4,1.8,1.3,1.4,s2);c.P('parch',u,17.4,-.88,.75,1.5,1,gl);for(const e of[-1,1])pin(u+e*.95,17,-34.3,.22,3)}
+    for(const a of[12.7,19.2]){c.P('box',s*a,-1,.15,.75,18.4,.6,st);c.P('gab',s*a,15,.5,.8,1.1,.3,tr);pin(s*a,17.3,-33.3,.3,2.6)}}}
+ /* ---- the clock bay ---- */
+ {const v=-24.2,c=F(0,v);f.put('box',0,-1,v-7,12,20.8,14,st);f.put('box',0,-1,v-7,12.8,2,14.8,s2);c.gb(0,19.8,11.6,4.5,9,st,7);f.put('gab',0,19.8,v-9,11.4,4.3,14,rf);for(const y of[5.9,11.4])for(const[a,b,r,L]of[[0,v,0,12.2],[6,v-4.6,PI/2,9.2],[-6,v-4.6,-PI/2,9.2]])F(a,b,r).sc(0,y,L,1.2);
+  for(const[R,d,k]of[[1.72,.1,rd],[1.38,.18,tr],[1.2,.24,'#efece2']])c.P('disc',0,19.1,d,R,R,.12,k);for(let i=0;i<12;i++){const a=i*PI/6;c.P('box',sin(a)*.95,19.1+cos(a)*.95-.12,.32,.09,.24,.04,'#1c1c1c')}f.rod([0,19.1,v+.36],[.55,18.75,v+.36],.05,'#141414');f.rod([0,19.1,v+.36],[-.35,18.3,v+.36],.045,'#141414');c.P('box',0,17.4,.05,11,.16,.2,tr);for(let i=-3;i<4;i++)c.P('parch',i*.4,22-Math.abs(i)*.1,.16,.2,.95-Math.abs(i)*.2,1,dk);c.P('box',0,24.2,-.3,.9,.8,.8,gy);c.P('hemi',0,25,-.3,.5,1.5,.5,gy);
+  for(const s of[-1,1]){c.gb(s*2.9,15.4,3.6,2.4,.5,tr,5);c.P('disc',s*2.9,16.2,.16,.36,.36,.08,s2);for(const e of[-1,1]){c.li(s*2.9+e*.8,12.2,1.05,3,gl,rd);c.P('box',s*2.9+e*.8,13.5,.2,1.05,.08,.06,lt);pin(s*2.9+e*1.75,14.5,v+.1,.18,3.2)}c.P('box',s*2.9,11.7,.15,3.6,.4,.5,tr);c.P('disc',s*1.75,10.4,.14,.52,.52,.12,tr);c.P('hemi',s*1.75,10.2,.2,.24,.4,.2,lt)}
+  c.P('box',0,11.6,.3,1.3,1,1,tr);c.P('cyl',0,12.6,.4,.3,2,.26,lt);c.P('hemi',0,14.5,.4,.2,.4,.2,lt);c.P('spire',0,15.6,.3,.7,1.6,.7,tr);c.P('oct',0,15.3,.3,.75,.3,.75,tr);
+  for(const e of[-1,0,1]){c.P('rarch',e*3.3,6.5,.02,2.9,3.5,.3,rd);c.P('rarch',e*3.3,6.5,.05,2.5,3.2,.3,tr);c.P('arch',e*3.3,6.5,.12,2.5,3.2,1,s2);for(const z of[-1,1])c.P('box',e*3.3+z*.6,6.6,.2,.85,1.7,.06,gl);c.P('disc',e*3.3,8.85,.16,.55,.55,.08,tr);c.P('box',e*3.3,6.2,.2,2.8,.3,.5,tr)}
+  for(const e of[-1,1])c.P('cyl',e*1.65,6.4,.25,.22,2.2,.22,s2);c.P('rarch',0,.1,.02,3.4,4.6,.35,rd);c.P('arch',0,.1,.12,3.4,4.6,1,dk);for(let i=-2;i<3;i++)c.P('box',i*.62,.2,.16,.07,2.6,.06,s2);for(const s of[-1,1]){c.li(s*4,.9,1.3,3);c.P('disc',s*2.9,4.9,.14,.45,.45,.12,tr)}
+  for(const s of[-1,1])for(const r of[0]){const q=F(s*6,v-4.6,s*PI/2);q.tw(0,12.2,2.4,3.6);q.tw(0,6.4,2.4,3.6);q.li(0,1,1.8,3.4)}
+  for(const s of[-1,1]){tur(s*5.9,v-.1,1,13.4,22.3,2.5,st);f.put('oct',s*5.9,22.3,v-.1,.8,1.1,.8,lt);for(let i=0;i<4;i++){const a=i*PI/2+PI/4;f.put('gab',s*5.9+sin(a)*.62,22.9,v-.1+cos(a)*.62,.8,1,.35,lt,a)}for(let i=0;i<8;i++){const a=i*PI/4;f.put('box',s*5.9+sin(a)*.94,17.4,v-.1+cos(a)*.94,.36,2.7,.06,dk,a)}}}
+ /* ---- tower and dome ---- */
+ {const V=-41.6;f.put('box',0,10,V,16.4,14.7,16.4,st);f.put('box',0,24.5,V,16.7,.35,16.7,tr);for(const a of[-1,1])for(const b of[-1,1]){f.put('pyr',a*7,24.8,V+b*7,3.6,3.4,3.6,gy);pin(a*7.7,24.7,V+b*7.7,.35,3.4)}
+  f.put('oct',0,24.6,V,7.9,13.2,7.9,st);for(const y of[24.8,29,36.9])f.put('oct',0,y,V,8.2,.35,8.2,gy);f.put('oct',0,37.5,V,8.35,.45,8.35,gy);
+  for(let i=0;i<8;i++){const a=i*PI/4,q=F(sin(a)*7.3,V+cos(a)*7.3,a);
+   q.P('rarch',0,29.4,.02,4.1,7.3,.45,rd);q.P('rarch',0,29.4,.12,3.6,6.9,.45,tr);q.P('rarch',0,29.4,.2,3,6.4,.4,gy);q.P('arch',0,29.4,.25,3,6.4,1,'#3c3a35');for(const e of[-1,1]){q.P('parch',e*.62,29.6,.34,1,4.4,1,'#3f4d57');q.P('cyl',e*1.75,29.4,.35,.14,4.6,.14,tr);q.P('cyl',e*1.35,29.4,.45,.11,4.4,.11,tr);q.P('box',e*.62,31.6,.36,1,.08,.06,tr)}q.P('cyl',0,29.4,.42,.12,4.2,.12,tr);q.P('disc',0,34.5,.32,.72,.72,.1,tr);q.P('disc',0,34.5,.38,.48,.48,.1,'#333a3e');
+   for(const e of[-1,0,1])q.li(e*1.05,25.5,.7,2.7,dk,gy);q.gb(0,36.6,4.6,3.2,.7,gy,5);q.P('disc',0,37.6,.16,.45,.45,.08,s2);q.P('box',0,39.6,-.1,.12,.9,.12,gy);
+   // buttress, pinnacle and spout at each angle
+   const b=a+PI/8,B=F(sin(b)*7.9,V+cos(b)*7.9,b);B.P('box',0,24.6,0,1.25,4.6,1.7,st);B.P('box',0,29.2,-.1,1.05,8.3,1.4,s2);for(const y of[26.9,29.1,33.2,37.3])B.P('box',0,y,-.05,1.45,.24,1.8,gy);B.P('gab',0,33.4,.55,1.1,1.2,.5,gy);pin(sin(b)*8.1,37.5,V+cos(b)*8.1,.46,5);f.rod([sin(b)*8.3,36.2,V+cos(b)*8.3],[sin(b)*10.7,36.5,V+cos(b)*10.7],.18,gy);f.put('hemi',sin(b)*10.7,36.35,V+cos(b)*10.7,.28,.34,.28,gy);
+   // ribs of the dome with their crockets
+   const pr=[[1,0],[1.02,.14],[1,.34],[.9,.55],[.7,.76],[.4,.92],[.14,1]],R=6.5,H=7.4;for(let k=0;k<6;k++){const p=pr[k],n=pr[k+1],P3=q=>[sin(b)*q[0]*R*1.01,37.9+q[1]*H,V+cos(b)*q[0]*R*1.01];f.rod(P3(p),P3(n),.2,gy);for(const t of[.25,.75]){const m=[p[0]+(n[0]-p[0])*t+.05,p[1]+(n[1]-p[1])*t+.02],c=P3(m);f.put('box',c[0],c[1],c[2],.2,.42,.42,gy,b);f.put('box',c[0]+sin(b)*.16,c[1]+.34,c[2]+cos(b)*.16,.2,.22,.36,gy,b)}}
+   const D=F(sin(a)*6.2,V+cos(a)*6.2,a);D.P('box',0,40,-.2,.75,1.6,.7,gy);D.P('spire',0,41.6,-.2,.5,1.4,.5,gy)}
+  f.put('dome',0,37.9,V,6.5,7.4,6.5,'#7d786a');for(let k=0;k<5;k++)f.put('cyl',0,38.6+k*1.05,V,[6.62,6.62,6.5,6.1,5.5][k],.08,[6.62,6.62,6.5,6.1,5.5][k],dm);
+  for(let i=0;i<8;i++){const a=i*PI/4;f.put('hemi',sin(a)*1.05,44.8,V+cos(a)*1.05,.3,.7,.3,gy)}f.put('oct',0,44.7,V,.95,.9,.95,gy);f.put('cyl',0,45.4,V,.6,.7,.6,lt);f.put('cyl',0,46,V,.8,.2,.8,lt);
+  // Progress, torch raised
+  f.put('cone',0,46.2,V,.78,4.4,.62,lt);f.put('cyl',0,47.9,V,.4,1.5,.32,lt);f.put('hemi',0,49.3,V,.45,.35,.32,lt);f.put('hemi',0,49.75,V,.23,.52,.24,lt);f.rod([-.4,49.3,V],[-.75,50.8,V],.12,lt);f.put('cone',-.76,50.7,V,.12,.9,.12,lt);f.rod([.4,49.2,V],[.72,48,V+.2],.12,lt)}
+ /* ---- plain back to the concourse ---- */
+ f.row(0,-73.9,PI,102,1.2,2.2,3.6,24,tr,{g:gl});f.row(0,-73.9,PI,102,6.9,2,3.6,24,tr,{g:gl});f.row(0,-73.9,PI,102,12.4,1.8,3.2,24,tr,{g:gl});F(0,-73.8,PI).sc(0,11.6,103.8);F(0,-73.8,PI).sc(0,16.5,103.8);
+ /* ---- forecourt: railings, gate with the lion and the tiger, garden ---- */
+ const rail=(a,b,h,k,g,step)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],n=rn(L/step);for(const y of[.35,h-.25])f.put('box',m[0],y+.3,m[1],L,.07,.06,k,r);for(let i=0;i<=n;i++){const t=i/n,u=a[0]+(b[0]-a[0])*t,v=a[1]+(b[1]-a[1])*t,p=i%8==0;f.put('box',u,.1,v,p?.11:.045,h+.2,p?.11:.045,k,r);f.put('cone',u,h+.3,v,p?.1:.06,.24,p?.1:.06,g)}};
+ for(const s of[-1,1]){rail([s*7.6,0],[s*25.6,0],2.3,'#3b2e1f',go,.4);f.put('box',s*16.6,-.5,0,18,1.25,.5,tr);f.put('box',s*16.6,2.1,0,18,.34,.09,'#7a5c28');
+  // gate leaves
+  rail([s*.9,0],[s*5.2,0],2.6,'#3b2e1f',go,.36);f.put('disc',s*3,1.9,.1,.42,.42,.08,go);
+  // pier with the beast lying on it
+  f.put('box',s*6.4,-.5,0,2,3,2,st);f.put('box',s*6.4,-.5,0,2.4,1.1,2.4,tr);f.put('box',s*6.4,2.4,0,2.5,.3,2.5,tr);f.put('box',s*6.4,2.7,0,2,.35,2,gy);f.put('box',s*6.4,3.05,0,2.2,.2,2.2,tr);const b='#a79d88',k=s*6.4;f.put('hemi',k,3.25,-.35,.45,.8,1,b);f.put('hemi',k,3.25,.45,.4,1.15,.42,b);f.put('hemi',k,4.1,.6,s<0?.42:.32,.62,.36,b);f.put('box',k,4.15,.92,.24,.24,.26,b);for(const e of[-1,1]){f.put('box',k+e*.27,3.25,.95,.18,.2,.7,b);f.put('hemi',k+e*.42,3.25,-.75,.24,.55,.42,b)}}
+ f.put('oct',0,-.5,0,.75,3.4,.75,st);f.put('oct',0,2.8,0,.95,.3,.95,tr);f.put('oct',0,3.1,0,.7,.7,.7,lt);f.put('spire',0,3.8,0,.7,1.5,.7,lt);
+ {const q=(u0,v0,u1,v1)=>[at(u0,v0),at(u1,v0),at(u1,v1),at(u0,v1)];flat(0,.02,q(-25.6,-33,25.6,.3));for(const s of[-1,1]){flat(1,.1,q(min(s*10,s*21.5),-25.5,max(s*10,s*21.5),-4));const a=min(s*10,s*21.5),b=max(s*10,s*21.5);for(const[u,v,w,d]of[[(a+b)/2,-4,11.7,.25],[(a+b)/2,-25.5,11.7,.25],[a,-14.75,.25,21.6],[b,-14.75,.25,21.6]])f.put('box',u,.1,v,w,.45,d,tr)}
+  // the setts from the walls to the railing at the road
+  flat(0,0,q(-53,.3,53,11.6))}
+ for(const s of[-1,1]){palm(...at(s*8.6,-20));for(const[u,v,k]of[[13,-21,0],[19,-22,0],[19,-8,0],[12,-9,0]])palm(...at(s*u,v),k);
+  // spear railing at the kerb, with the gap for the drive and the crossings
+  rail([s*9,11.3],[s*30,11.3],1.25,ir,go,.32);rail([s*33.5,11.3],[s*52.5,11.3],1.25,ir,go,.32);
+  // lamp standards with two lanterns
+  for(const u of[20,45]){const U=s*u,V=10.4;f.put('oct',U,0,V,.34,1,.34,ir);f.put('cyl',U,1,V,.11,6.6,.11,ir);f.put('box',U,7.1,V,2.1,.09,.09,ir);for(const e of[-1,1]){f.put('cyl',U+e*.95,6.2,V,.03,.95,.03,ir);f.put('cone',U+e*.95,6.1,V,.34,.35,.34,ir);f.put('hemi',U+e*.95,5.95,V,.24,.2,.24,'#f0e7c8')}f.put('spire',U,7.6,V,.12,.6,.12,go)}}
+ for(const[u,v]of[[-22.5,8.6],[23.5,8.6],[50,9]])palm(...at(u,v),0);
+ /* ---- the junction before the station: asphalt between the lanes, black and white kerbs round the two islands ---- */
+ flat(3,-.06,[[-1080,-1545],[-1080,-1490],[-1077,-1440],[-1079,-1426],[-1100,-1426],[-1112,-1432],[-1120,-1455],[-1140,-1466],[-1150,-1477],[-1130,-1497.5],[-1113.4,-1483.2],[-1109,-1486.9],[-1141,-1516.2],[-1152,-1524.5],[-1150,-1528],[-1135,-1526],[-1112,-1535],[-1104,-1549]]);
+ const kerb=(P,shut)=>{const g=FR(P[0][0],P[0][1],0),X0=P[0][0],Z0=P[0][1];let n=0;for(let i=0;i<P.length-(shut?0:1);i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),m=rn(L/.95);for(let k=0;k<m;k++){const t=(k+.5)/m;g.put('box',a[0]+(b[0]-a[0])*t-X0,.1,a[1]+(b[1]-a[1])*t-Z0,L/m*.98,.95,.42,n++%2?'#1d1d1c':'#b9b5aa',r)}}};
+ // island outlines: what the mapped lanes leave free
+ const I1=[[-1109.6,-1486.9],[-1113.4,-1483.7],[-1130,-1498.1],[-1176,-1541.4],[-1141.1,-1515.7]],I2=[[-1102.1,-1495],[-1102.6,-1508],[-1103,-1516.4],[-1109.8,-1511.1],[-1117.2,-1508.8]],I3=[[-1108.8,-1470.3],[-1101.6,-1436],[-1100.9,-1436],[-1100.9,-1467.8]];
+ for(const P of[I1,I2,I3])kerb(P,1);flat(1,.2,I2);flat(1,.2,[...I3].reverse());flat(0,-.02,[at(52.3,11),at(52.3,-74),at(64,-74),at(63,11)]);
+}
 {name('Bombay High Court');hide(-1604,-608,-1532,-440);const f=FR(-1594,-526,-1.722),st='#5f5a52',tr='#a89c85',rf='#7c4a3c',o={p:1,step:4,w:2.1};
  f.block(-78,78,-26,0,0,24,4,st,tr,o);for(const s of[-1,1]){f.put('gab',s*46,24,-13,27,10,62,rf,PI/2);f.block(s>0?56:-78,s>0?78:-56,-26,3,0,25,4,st,tr,o);f.put('gab',s*67,25,-11.5,23,9,30,rf);f.put('gab',s*67,25,3,22,9,.8,st);f.row(s*67,3.4,0,.1,26.4,2.4,4.6,1,tr,{p:1});f.turret(s*78,3,2,0,29,'spire',9,st,tr,rf,{p:1});f.turret(s*56,3,2,0,29,'spire',9,st,tr,rf,{p:1});
   // the two octagonal towers by the middle

@@ -103,7 +103,7 @@ def g(a,b,n=1):
 g("{const h=PK.filter(p=>!(","{const h=PK.filter(p=>!onRail(p.x,p.z)&&!(")
 LMF=open(os.path.dirname(os.path.abspath(__file__))+'/landmarks.js').read()
 i=t.index("/* foot bridges and their stairs where");t=t[:i]+LMF+t[i:];g("const PBM=[];","const PBM=[...LMG];")
-g("const MALL=new Set,LMK=new Set;","const MALL=new Set,LMK=new Set;{const Q={'0,-7':[[-1079,-1549,-985,-1430],[-1906,-865,-1850,-750]],'0,-4':[[-399,-1908,-364,-1880]]}[SQ.join(',')]??[];BL.forEach((b,i)=>{const c=b[5];let x=0,z=0;for(let k=0;k<c.length;k+=2){x+=c[k];z+=c[k+1]}x/=c.length*5;z/=c.length*5;if(Q.some(q=>x>q[0]&&z>q[1]&&x<q[2]&&z<q[3]))LMK.add(i)})}")
+g("const MALL=new Set,LMK=new Set;","const MALL=new Set,LMK=new Set;{const Q={'0,-7':[[-1906,-865,-1850,-750]],'0,-4':[[-399,-1908,-364,-1880]]}[SQ.join(',')]??[];BL.forEach((b,i)=>{const c=b[5];let x=0,z=0;for(let k=0;k<c.length;k+=2){x+=c[k];z+=c[k+1]}x/=c.length*5;z/=c.length*5;if(Q.some(q=>x>q[0]&&z>q[1]&&x<q[2]&&z<q[3]))LMK.add(i)})}")
 # autorickshaws stop at Mahim and Sion: south of there black and yellow taxis take their place
 g("const vpick=t=>{let x=R();","const SOUTH=SQ[1]<=-5;if(SOUTH){VT[0].sh+=VT[1].sh;VT[1].sh=0;for(const q of VK[0])q[1]=q[0]=='taxi'?.42:q[1]*.62}const vpick=t=>{if(SOUTH&&t==1)return VM.taxi;let x=R();")
 # the sea beyond the edge of the area; floating names of this area instead of Malad's

@@ -19,22 +19,6 @@ if(['0,-7','0,-4'].includes(k0)){
   return{put,row,block,spire}};
  const sign=(X0,Z0,A,u,y,v,w,h,bg,fg,tx)=>{const c=cos(A),s=sin(A),m=std({roughness:.6,map:tex(1024,round_(1024*h/w),(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';tx.forEach((t,i)=>{g.font='800 '+(H/tx.length*.68)+'px "Noto Sans Devanagari","Kohinoor Devanagari",Arial,sans-serif';g.fillText(t,W/2,H*(i+.54)/tx.length,W*.94)})})}),o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.position.set(X0+u*c+v*s,ter(X0,Z0)+y,Z0-u*s+v*c);o.rotation.y=A;scene.add(o)},round_=x=>max(16,Math.round(x));
  if(k0=='0,-7'){
-  {const A=-1.401,X=-1069,Z=-1490,f=FR(X,Z,A),st='#80705a',st2='#786850',tr='#aaa08c',rf='#544842',dm='#857c6b';
-   for(const s of[-1,1]){f.block(min(s*28,s*56),max(s*28,s*56),-29,0,22,3,st,tr,'fblr');const g=s*42;f.put('gab',g,22,-14,14,10,30.4,st2);f.put('gab',g,22,-14,15,10.7,29.4,rf);f.put('disc',g,26.2,.95,2.3,2.3,.3,tr);f.put('disc',g,26.2,1.02,1.8,1.8,.3,'#343a40');f.put('cone',g,32,1,.5,3,.5,tr);
-    f.block(min(s*34,s*50),max(s*34,s*50),-1,1.1,23,3,st2,tr,'flr',3.1);
-    for(const[e,h,c]of[[56,29,13],[28,27,11]])f.spire(s*e,0,2.5,h,c,st,tr,rf);f.spire(s*56,-29,2.3,26,9,st,tr,rf);
-    /* octagonal corner of the court with its small dome */
-    f.put('cyl',s*25,-1,-31,4.4,30,4.4,st);for(let y=7;y<30;y+=7.3)f.put('cyl',s*25,y,-31,4.7,.35,4.7,tr);for(let i=0;i<8;i++){const a=i*PI/4;for(const y of[9,16.4,24])f.row(s*25+sin(a)*4.3,-31+cos(a)*4.3,a,.1,y,1.3,3.4,1,tr)}f.put('dome',s*25,29,-31,4.3,5.4,4.3,dm);f.put('cone',s*25,34.2,-31,.35,3,.35,tr);
-    f.block(min(s*11,s*28),max(s*11,s*28),-46,-28,21,3,st,tr,'fb',2.9);f.put('gab',s*19.5,21,-37,17,6,17,rf,PI/2);
-    f.block(min(s*28,s*56),max(s*28,s*56),-82,-29,19,3,st,tr,'blr',4);f.put('gab',s*42,19,-55,28,7,53,rf)}
-   /* centre: porch, clock, tower and the dome */
-   f.block(-11,11,-50,-24,33,4,st,tr,'fblr',4.4);f.put('gab',0,33,-24.6,17,9.5,2.2,st2);f.row(0,-23.4,0,.1,34.4,2.6,5.6,1,tr);f.put('disc',0,29.4,-23.8,2.35,2.35,.3,tr);f.put('disc',0,29.4,-23.7,1.95,1.95,.3,'#f3efe2');f.put('box',0,29.4,-23.5,.16,1.5,.1,'#1d1d1d');f.put('box',.5,29.32,-23.5,1.1,.16,.1,'#1d1d1d');
-   for(const[u,v]of[[-11,-24],[11,-24],[-11,-50],[11,-50]])f.spire(u,v,2,37,8.5,st,tr,dm);
-   f.put('cyl',0,33,-37,9.6,9,9.6,st);f.put('cyl',0,41.6,-37,10.2,.8,10.2,tr);for(let i=0;i<8;i++){const a=i*PI/4;f.row(sin(a)*9.5,-37+cos(a)*9.5,a,.1,35,3,5.2,1,tr);f.put('cone',sin(a+PI/8)*10,42.2,-37+cos(a+PI/8)*10,.55,4.2,.55,tr)}
-   f.put('dome',0,42.3,-37,9,13,9,dm);for(let i=0;i<8;i++){const a=i*PI/4;for(let k=0;k<7;k++){const t=k/7,R0=9*(1.02-t*t*.98);f.put('box',sin(a)*R0,42.4+13*t,-37+cos(a)*R0,.5,2,.5,tr,a)}}
-   f.put('cyl',0,55,-37,1.5,1.7,1.5,tr);f.put('cyl',0,56.6,-37,.62,2.3,.62,dm);f.put('dome',0,58.8,-37,.42,.7,.42,dm);f.put('box',.75,58.2,-37,1.3,.26,.26,dm);f.put('cone',1.4,58.3,-37,.2,1.1,.2,dm);
-   /* arched porch, railings and garden of the court */
-   f.block(-14,14,-24,-19,8,1,st2,tr,'flr',4);for(let u=-26;u<=26;u+=1)if(abs(u)>3){f.put('box',u,0,2.5,.07,1.75,.07,'#23262a');f.put('cone',u,1.75,2.5,.09,.25,.09,'#c9a13c')}for(const s of[-1,1]){f.put('box',s*14.7,1.45,2.5,23,.08,.08,'#23262a');f.put('box',s*14.7,0,2.5,23.5,.45,.35,'#8b8171');f.put('box',s*3,0,2.5,.9,2.6,.9,tr);f.put('box',s*14,.02,-8,18,.1,16,'#54702f')}}
   {const A=-1.402,X=-1869,Z=-808,f=FR(X,Z,A),L=98,W=27,cc='#98948b',gl='#788b8c';f.put('box',0,-1,0,L,35,W,cc);f.put('box',0,34,0,L+.8,.9,W+.8,'#bdb6a8');
    for(let i=0;i<8;i++){const y=5+i*3.65;for(const r of[0,PI]){const v=r?-W/2:W/2,g=r?-1:1;f.put('box',0,y+.9,v+g*.05,L-1,1.75,.1,gl);f.put('box',0,y+2.75,v+g*.75,L,.13,1.5,'#cfc9bc');for(let u=-L/2+1.2;u<L/2;u+=2.45)f.put('box',u,y+.5,v+g*.55,.09,2.3,.95,'#c4bdaf')}
     for(const r of[-1,1]){const u=r*L/2;f.put('box',u+r*.05,y+.9,0,.1,1.75,W-1,gl);f.put('box',u+r*.75,y+2.75,0,1.5,.13,W,'#cfc9bc');for(let v=-W/2+1.2;v<W/2;v+=2.45)f.put('box',u+r*.55,y+.5,v,.95,2.3,.09,'#c4bdaf')}}

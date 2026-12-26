@@ -8,8 +8,8 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 |---|---|---|
 | 1 | Gateway of India | **photo-matched**; plaza, sea wall and launches first version |
 | 2 | Taj Mahal Palace | **photo-matched** sea front, promenade; back and 1973 tower rough |
-| 3 | Chhatrapati Shivaji Maharaj Terminus | rough model |
-| 4 | BMC Headquarters | rough model |
+| 3 | Chhatrapati Shivaji Maharaj Terminus | **photo-matched** front, court, dome, forecourt, junction; outer long sides and back estimated |
+| 4 | BMC Headquarters | **photo-matched** apex and west end; north end mirrored, courtyard side plain |
 | 5 | Flora Fountain | rough model |
 | 6 | Bombay High Court | rough model |
 | 7 | Rajabai Clock Tower | rough model |

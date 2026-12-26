@@ -170,3 +170,11 @@ up84 (written, not yet in chk.sh): K.shops / K.floors build shop fronts and uppe
 - Landmark stations not started. CSMT (square 0,-7): the map name sits on the office block; the heritage building is the unnamed footprints near x -1077..-986, z -1553..-1435 (north pavilion, centre, south pavilion), front facing west to the road, brown-yellow stone, pointed arches, gables, central dome, corner spires. Churchgate: 8-floor office block near x -1890..-1837, z -867..-762, slatted sun screens, mural on one corner, long sheds to the north. Bandra (0,-4 near -374,-1895): long low building, red tile roofs, central arch and small tower with pyramid roof. Find buildings by place, not index: indexes change on rebuild.
 - South Mumbai has black and yellow taxis; the street views there showed no autorickshaws.
 - view.py c_r top|look name,x,z[,metres]: a few reference views, same queue and STOP rule as see.py.
+
+## CSMT and its junction (lm/0_-7.js, up107)
+- CSMT stood in mumbai/src/landmarks.js (built into the page by engine.py) and is now in lm/0_-7.js only. Churchgate and Bandra are still in landmarks.js: move them out the same way, with their box in engine.py's Q, or there will be two.
+- Seen in photos: both fronts, court, clock bay, tower and dome, gate, forecourt railing, islands. Estimated: outer long sides (repeat the court side's bays), back.
+- up107: bare kind 1 also drops guessed bus shelters, kind 3 also trees; ground kind 3 is asphalt (y -.06). SITE.gates and SITE.stops are in metres, SITE.walls and trees in tenths.
+- A flat with exactly four corners is laid as a rectangle and shows only when its corners run the right way round; if it is missing, reverse them.
+- Island outlines: box minus the lanes (class width/2 + .45 m), not read off a render.
+- Looking without the Mac: the published site holds the packed squares, so city.html, s/<c_r>.json and lm/ from there with three 0.170.0 render in any headless Chromium (--use-angle=swiftshader), about 30 s a run.
