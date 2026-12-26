@@ -1,0 +1,2 @@
+# deploy.sh: puts malad/site on mumbai3d.pages.dev (sign-in kept apart in malad/work/wr/cfg). Only files that changed are uploaded
+cd "$(dirname "$0")/../work/wr" && XDG_CONFIG_HOME=$PWD/cfg WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true npx --no-install wrangler pages deploy ../../site --project-name mumbai3d --branch main --commit-dirty=true --commit-message "update" 2>&1 | grep -v "^$" | tail -5
