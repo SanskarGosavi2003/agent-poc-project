@@ -183,4 +183,4 @@ up84 (written, not yet in chk.sh): K.shops / K.floors build shop fronts and uppe
 - Live: CSMT, BMC, High Court, Rajabai Tower, viaducts, ramps, lamp posts, sky moods. All checks no worse than before; ramp.cjs on all 26 areas: walls across lanes 798 to 0, solid things on decks 2572 to 0, poles in lanes or decks 4142 to 0.
 - tracks.py ended three through roads at the railway (Milan Subway, N S Mankikar Marg, Lokmanya Tilak Terminus Road). Roads of class 4 and up are no longer cut: they cross on the level as before. Open: Milan Subway should dip under the line.
 - places100.py has FRONT: where a visitor arrives when a building's middle faces the wrong street. After changing it run maps.py, which writes the search list.
-- The sea change (look.py) is merged and waits for a frame rate check on the Mac.
+- The sea change (look.py) is live too: 48 to 50 fps by the Gateway, same as before.
