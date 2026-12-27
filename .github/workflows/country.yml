@@ -1,0 +1,43 @@
+# Puts the country check (ci/site) on the live site and nothing else: it takes the very files the live site was made from, and stops if they are not what is live.
+# Every later Publish carries the check by itself (malad/src/host.py), so this is needed only while Publish is paused.
+name: Country check
+on:
+  push: { branches: [main], paths: ['ci/site/**', '.github/workflows/country.yml'] }
+permissions: { contents: read, actions: read }
+concurrency: { group: publish-refs/heads/main }
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: live
+    env:
+      CLOUDFLARE_ACCOUNT_ID: d5b57ac227d3516d340b56c4a6bda995
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v7
+        with: { name: site, path: site, run-id: '52071672754', github-token: '${{ github.token }}' }
+      - name: Test the check, and that these are the live files
+        run: |
+          node ci/site/test.mjs
+          curl -sf https://mumbai3d.pages.dev/version.json -o live.json; cmp live.json site/version.json; test -s site/_headers
+          cp ci/site/_worker.js ci/site/_routes.json site/
+      - name: Prove it on a test address, with this machine's own country shut
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: |
+          C=$(curl -s https://www.cloudflare.com/cdn-cgi/trace | sed -n 's/^loc=//p'); [ -n "$C" ]; echo "this machine is in $C"
+          mkdir proof; cp site/index.html site/404.html site/_headers ci/site/_routes.json proof/; cp site/index.html proof/city.html; echo x > proof/plain.txt
+          sed "s/\['PK', 'CN'\]/['$C']/" ci/site/_worker.js > proof/_worker.js; grep -q "\['$C'\]" proof/_worker.js
+          npx --yes wrangler@4.177.0 pages deploy proof --project-name mumbai3d --branch country --commit-dirty=true
+          for i in $(seq 12); do a=$(curl -s -o /dev/null -w '%{http_code}' https://country.mumbai3d.pages.dev/); b=$(curl -s -o /dev/null -w '%{http_code}' https://country.mumbai3d.pages.dev/city); echo "$a $b"; [ "$a$b" = 451451 ] && exit 0; sleep 10; done; exit 1
+      - name: Put it on
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: |
+          for b in test b main; do npx --yes wrangler@4.177.0 pages deploy site --project-name mumbai3d --branch "$b" --commit-hash "$GITHUB_SHA" --commit-message "country check" --commit-dirty=true; done
+      - name: Is the site still whole?
+        run: |
+          sleep 15
+          for h in mumbai3d b.mumbai3d; do for u in / /city /fly.js /s/0_-7.json /version.json; do c=$(curl -s -o /dev/null -w '%{http_code}' "https://$h.pages.dev$u"); echo "$h $u $c"; [ "$c" = 200 ]; done; done
+          curl -sf https://mumbai3d.pages.dev/version.json | cmp - site/version.json
