@@ -21,3 +21,5 @@ The city in layers, each built by its own generator from the open map (Overture/
 `.github/workflows/grow.yml` does all of it every night and after every change here. Results: branch `site-data`, folder `g`, with `STATUS.md` as the report.
 
 A new layer: a file in `layers/` with `make(area)`, its name in `LAYERS` and `SRC` (run.py), its sizes in `SIZE` (check.py).
+
+Heights: the packs keep the ground in decimetres and the page smooths it before drawing. `core.ground` and `check._smooth` each work that out by themselves; `prove.py` then measures every thing against the ground of the running page (`gnd` in `src/ramp.cjs`), so a mistake shared by both cannot hide.
