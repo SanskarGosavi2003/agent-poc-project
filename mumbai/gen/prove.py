@@ -1,7 +1,7 @@
 """prove.py oldGen: opens every area that changed in a real browser (src/ramp.cjs: errors, streets, railway, 150 s of traffic) and holds it against ci/limits.json. An area that fails goes back to its last good version (oldGen; without one: no generated things). Ends with 1 if it is still at fault after that, for then the fault is not the generators'."""
 import json,os,sys,subprocess,filecmp,shutil
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(H+'/../..');N=R+'/mumbai/work/gen/';O=sys.argv[1]+'/';names=[k for k in json.load(open(R+'/mumbai/src/names.json')) if k!='0_0']
-strip=lambda p:{L:(o['set'],o['items'],o.get('walls')) for L,o in json.load(open(p)).items()} if os.path.exists(p) else {}
+strip=lambda p:{L:(o['set'],o['items'],o.get('walls'),o.get('look')) for L,o in json.load(open(p)).items()} if os.path.exists(p) else {}
 ch=[k for k in names if strip(N+k+'.json')!=strip(O+k+'.json')];print('changed areas',len(ch),*ch,flush=True)
 def site():
     subprocess.run([sys.executable,H+'/apply.py'],check=True,cwd=R)

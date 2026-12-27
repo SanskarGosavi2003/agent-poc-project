@@ -30,6 +30,18 @@ class World:
         f=f'{HAND}{k}.json';h=json.load(open(f)) if os.path.exists(f) else {'g':[],'hide':[]};w.hand=[box(*x[:4]) for x in h['hide']]+[Point(x[0],x[1]).buffer(12) for x in h['g']];w.hn=shapely.STRtree(w.hand);w.yard=shapely.STRtree([LineString(pt(c)) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3]);w.fence=[LineString(pt(c)) for _,_,c,*_ in q['land.json'].get('plots',[]) if len(c)>3]
     def y(w,x,z):
         u=min(max((x+HX)/w.g,0),w.T.shape[1]-1.001);v=min(max((z+HZ)/w.g,0),w.T.shape[0]-1.001);i,j=int(u),int(v);I=np.clip(range(i-1,i+3),0,w.T.shape[1]-1);J=np.clip(range(j-1,j+3),0,w.T.shape[0]-1);return float(_b(v-j)@w.T[np.ix_(J,I)]@_b(u-i))
+def looks(R,B):
+    """recipes for fronts, judged on the building itself: {building number: what is wrong}"""
+    bad={}
+    for i,r in R.items():
+        i=int(i);f,w,b,q,_,n=r
+        if not 0<=i<len(B) or not all(isinstance(v,(int,float)) and math.isfinite(v) for v in(f,w,b,q,n)):bad[i]='floor';continue
+        h=B[i][1]/10;top=h+.2+(0 if B[i][0]==0 else .9);c=B[i][5];L=max(math.dist(c[j:j+2],(c+c[:2])[j+2:j+4]) for j in range(0,len(c)-1,2))/10
+        if n<1 or abs(n*f-top)>.06*n+.02 or n>1 and not 2.3<=h/n<=5.2:bad[i]='floor'          # floors must add up to the building and be floors a person can stand in
+        elif w and (not 1.5<=w<=6.6 or L>=w and abs(L/w-round(L/w))>.03*max(1,L/w)):bad[i]='bay'          # whole bays on its long side
+        elif not 0<=b<=.8:bad[i]='balcony'
+        elif not .12<=q<=.38:bad[i]='window'
+    return bad
 def walled(w,L,W,S,seen):
     """compound walls: [(layer, 'w'+number, what)]"""
     F=[];T=shapely.STRtree(S);ok=[];things=shapely.STRtree([g for g,_ in seen]);tot=0
@@ -124,6 +136,7 @@ def faults(w,out,src):
             if any(g.intersection(G).area>(12 if it['kind']==b=='jetty' else .3) for g,b in seen):f('runs into another generated thing')      # pieces of one jetty may meet
             seen.append((G,it['kind']))
             if T is None or T.geometries[T.nearest(G)].distance(G)>(125 if it['kind']=='boat' else 66 if it['kind'] in('hospital','police','fire','school') else 46):f('nothing of the sort on the map here')
+    for L,o in out.items():F+=[(L,f'l{i}',f'front of building {i}: {t}') for i,t in looks(o.get('look') or {},w.B).items()]
     for L,o in out.items():F+=walled(w,L,o.get('walls') or [],src.get(L) or [],seen)
     if parts>LIM['parts']:F.append(('*',None,f'{parts} parts, at most {LIM["parts"]}'))
     return F
@@ -146,6 +159,11 @@ def selftest(w,out,src):
     ya=next((g for g in w.yard.geometries if g.length>12 and max(abs(g.centroid.x)-HX,abs(g.centroid.y)-HZ)<-40),None)
     if ya is not None:T['through a wall']=lambda o,it:(it.update(gone=[]),mv(*ya.interpolate(.5,normalized=True).coords[0])(o,it))
     miss=[];keep=src[L]
+    if out.get('fronts',{}).get('look'):          # and for the fronts: one spoilt number each
+        j=max(out['fronts']['look'],key=lambda j:(out['fronts']['look'][j][1]>0)*w.B[int(j)][1])
+        for n,p,v in(('floors that do not add up',0,9),('half a bay',1,.7),('too many balconies',2,2),('window wider than its bay',3,.7),('no number',0,float('nan'))):
+            r=list(out['fronts']['look'][j]);r[p]=v
+            if not looks({j:r},w.B):miss.append(n)
     X=next((i for i,q in enumerate(out.get('walls',{}).get('walls',[])) if len(q['runs'][0])>=4),None)          # and for the walls
     if X is not None:
         rd=max((l for l,_ in w.lines if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(l)),key=lambda l:l.length);hb=max((g for g in w.bp if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(g)),key=lambda g:g.area);r0=list(map(float,sum(map(list,rd.coords),[])));k0=hb.representative_point()

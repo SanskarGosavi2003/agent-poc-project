@@ -4,7 +4,7 @@ Every layer is made twice and must come out the same. Items with a fault are lef
 Result: work/gen/<area>.json (layers) and work/gen/ledger.json; STATUS.md is the report. Ends with 1 only if a check itself does not work or everything fails."""
 import json,os,sys,time,hashlib,importlib,traceback,multiprocessing as mp
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[H,H+'/layers'];import core,check
-G=os.environ.get('GEN',H+'/../work/gen/');LAYERS=['use','faith','works','pumps','sites','civic','courts','harbour','shore','walls']   # in this order: a later layer keeps clear of the earlier ones
+G=os.environ.get('GEN',H+'/../work/gen/');LAYERS=['use','faith','works','pumps','sites','civic','courts','harbour','shore','walls','fronts']   # in this order: a later layer keeps clear of the earlier ones
 md=lambda *a:hashlib.md5('|'.join(a).encode()).hexdigest()[:12];rd=lambda p:open(p).read()
 SRC={'shore':lambda r,k:[],'walls':lambda r,k:[q for q in r.cut('land_use',k) if q['class'] in('residential','school','college','hospital')],'harbour':lambda r,k:[q for q in r.cut('infrastructure',k) if q['class'] in('pier','ferry_terminal')],'courts':lambda r,k:[q for q in r.cut('land_use',k) if q['class']=='pitch'],'sites':lambda r,k:[q for q in r.cut('land_use',k) if q['class']=='construction'],'civic':lambda r,k:[q for q in r.cut('place',k) if q['basic_category'] in('hospital','specialty_hospital','high_school','elementary_school','middle_school','college_university','police_station','fire_station')],
      'faith':lambda r,k:[q for q in r.cut('building',k) if q['subtype']=='religious' or q['class'] in('mosque','temple','church','chapel','cathedral','religious','shrine')]+[q for q in r.cut('place',k) if 'place_of_worship' in (q['basic_category'] or '')],
@@ -22,7 +22,7 @@ def one(k):
         new=make();s=lambda o:json.dumps(o,sort_keys=True);same={L:s(o)==s(p) for (L,o),p in zip(new.items(),make().values())}
         new=json.loads(s(new));new={L:new[L] for L in LAYERS};W=check.World(k,core.S,core.HAND);src={L:[q['g'] for q in SRC[L](RAWC,k)] for L in SRC};F=check.faults(W,new,src);notes=[]
         for L in LAYERS:
-            o=new[L];bad={i for l,i,_ in F if l==L and i is not None};whole=[t for l,i,t in F if l in(L,'*') and i is None];n=len(o['items'])+len(o['set'])+len(o.get('walls',[]));why=None;was=old.get(L)
+            o=new[L];bad={i for l,i,_ in F if l==L and i is not None};whole=[t for l,i,t in F if l in(L,'*') and i is None];n=len(o['items'])+len(o['set'])+len(o.get('walls',[]))+len(o.get('look',{}));why=None;was=old.get(L)
             if not same[L]:why='came out differently the second time'
             elif whole:why='; '.join(whole[:3])
             elif len(bad)>max(2,.04*n):why=f'{len(bad)} of {n} items at fault, e.g. '+next(t for l,i,t in F if l==L and i is not None)
@@ -30,10 +30,11 @@ def one(k):
             if why:notes.append((L,why));new[L]=dict(was or {'set':{},'items':[],'skip':{},'src':0},refused=why,key=key[L],code=(was or {}).get('code'));continue
             o['items']=[q for i,q in enumerate(o['items']) if i not in bad];o['set']={i:v for i,v in o['set'].items() if i not in bad}
             if 'walls' in o:o['walls']=[q for i,q in enumerate(o['walls']) if f'w{i}' not in bad]
+            if 'look' in o:o['look']={i:v for i,v in o['look'].items() if f'l{i}' not in bad}
             o['out']=[t for l,i,t in F if l==L and i is not None][:20];o['key']=key[L];o['code']=key['code',L]
         left=check.faults(W,new,src);miss=check.selftest(W,new,src)
         # a refused layer may lean on an old version of another: whatever still clashes goes
-        for l,i in sorted({(l,i) for l,i,_ in left if i is not None},key=lambda a:(isinstance(a[1],str),a[1] if isinstance(a[1],int) else int(a[1].lstrip('w'))),reverse=True):new[l]['walls'].pop(int(i[1:])) if str(i)[0]=='w' else new[l]['set' if isinstance(i,str) else 'items'].pop(i)
+        for l,i in sorted({(l,i) for l,i,_ in left if i is not None},key=lambda a:(isinstance(a[1],str),a[1] if isinstance(a[1],int) else int(a[1].lstrip('wl'))),reverse=True):new[l]['look'].pop(i[1:]) if str(i)[0]=='l' else new[l]['walls'].pop(int(i[1:])) if str(i)[0]=='w' else new[l]['set' if isinstance(i,str) else 'items'].pop(i)
         left=[x for x in left if x[1] is None]
         os.makedirs(G,exist_ok=True);json.dump(new,open(f+'.part','w'),ensure_ascii=False,separators=(',',':'));os.rename(f+'.part',f)
         return k,{'s':round(time.time()-t),'refused':notes,'missed':miss,'left':[x[2] for x in left]}
@@ -46,7 +47,7 @@ def report():
         if not os.path.exists(f):continue
         d=json.load(open(f));row=[k]
         for L in LAYERS:
-            o=d.get(L,{'set':{},'items':[],'src':0,'skip':{}});n=len(o['items'])+len(o['set'])+len(o.get('drop',[]))+len(o.get('walls',[]));T[L]['made']+=n;T[L]['src']+=o['src'];sk[L].update(o['skip']);ks.update(i['kind'] for i in o['items']);row.append(str(n));O+=[f'{k} {t}' for t in o.get('out',[])]
+            o=d.get(L,{'set':{},'items':[],'src':0,'skip':{}});n=len(o['items'])+len(o['set'])+len(o.get('drop',[]))+len(o.get('walls',[]))+len(o.get('look',{}));T[L]['made']+=n;T[L]['src']+=o['src'];sk[L].update(o['skip']);ks.update(i['kind'] for i in o['items']);row.append(str(n));O+=[f'{k} {t}' for t in o.get('out',[])]
             if 'refused' in o:ref.append(f"- {k} {L}: {o['refused']}")
         R.append('| '+' | '.join(row)+' |')
     t='# What the generators have built\n\nWritten by `mumbai/gen/run.py`; do not edit.\n\n| Layer | On the map | Built or changed |\n|---|---|---|\n'+'\n'.join(f"| {L} | {T[L]['src']} | {T[L]['made']} |" for L in LAYERS)

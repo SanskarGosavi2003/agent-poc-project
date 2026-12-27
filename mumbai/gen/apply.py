@@ -24,6 +24,12 @@ for f in sorted(os.listdir(H+'base')):
         for v in q['site.json']['areas']:          # a mapped play area under a court: the court is it, no swings in its middle
             c=v[2];m=len(c)//2
             if v[0]==0 and m and not free(sum(c[0::2])/m/10,sum(c[1::2])/m/10):v[1]='x'
+    if os.path.exists(g):          # the fronts: [floor height, bay, balconies, window] as four small numbers behind the building's other data
+        for o in json.load(open(g)).values():
+            for i,(a,b,c,d,*_) in o.get('look',{}).items():
+                w=q['buildings.json'][int(i)]
+                while len(w)<8:w.append(0)
+                w[8:]=[[min(255,max(1,round((a-2)*40))),min(255,max(1,round((b-1.4)*40))) if b else 0,round(c*200),round(d*500)]]
     if os.path.exists(g):          # new compound walls and their gates
         W=[w for o in json.load(open(g)).values() for w in o.get('walls',())];SG={}
         for w in W:
