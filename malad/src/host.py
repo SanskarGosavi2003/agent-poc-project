@@ -44,7 +44,8 @@ if os.path.isdir(L):shutil.copytree(L,O+'/lm')
 import hashlib,json
 md=lambda p:hashlib.md5(open(p,'rb').read()).hexdigest()[:10]
 open(O+'/404.html','w').write('<!doctype html><meta charset=utf-8><title>Mumbai in 3D</title><p>Nothing here. <a href="/">Open Mumbai in 3D</a></p>')
-al=sorted(os.path.join(d,f) for d,_,F in os.walk(O) for f in F if not (d.endswith('/lm') or '/three' in d or f=='_headers'))
+for f in('_worker.js','_routes.json'):shutil.copy(os.path.dirname(os.path.abspath(__file__))+'/../../ci/site/'+f,O+'/'+f)          # the country check
+al=sorted(os.path.join(d,f) for d,_,F in os.walk(O) for f in F if not (d.endswith('/lm') or '/three' in d or f in('_headers','_worker.js','_routes.json')))
 json.dump({'v':hashlib.md5(''.join(md(f) for f in al).encode()).hexdigest()[:10],'lm':{f[:-5]:md(L+'/'+f) for f in sorted(os.listdir(L))} if os.path.isdir(L) else {}},open(O+'/version.json','w'))
 n=[(os.path.getsize(os.path.join(d,f)),os.path.join(d,f)) for d,_,F in os.walk(O) for f in F]
 print(len(n),'files',round(sum(a for a,_ in n)/1e6,1),'MB, largest',round(max(n)[0]/1e6,1),'MB (Cloudflare Pages allows 25 MB a file)')
