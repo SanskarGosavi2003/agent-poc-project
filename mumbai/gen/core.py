@@ -34,11 +34,11 @@ class Area:
     def __init__(s,k,raw):
         s.k,s.raw=k,raw;q=json.load(open(f'{S}{k}.json'));s.B=q['buildings.json'];b=q['base.json'];s.base=b
         s.bg=np.array([poly(w[5]) for w in s.B],object);s.ba=shapely.area(s.bg);s.bt=shapely.STRtree(s.bg)
-        s.rd=[(shapely.LineString(np.array(r[5],float).reshape(-1,2)/10),(r[7] if len(r)>7 and r[7] else WD[r[2]]*10)/20,r[2]) for r in q['roads.json'] if len(r[5])>3];s.rg=[a.buffer(w,cap_style='flat') for a,w,_ in s.rd];s.rt=shapely.STRtree(s.rg)
+        s.rd=[(shapely.LineString(np.array(r[5],float).reshape(-1,2)/10),(r[7] if len(r)>7 and r[7] else WD[r[2]]*10)/20,r[2]) for r in q['roads.json'] if len(r[5])>3];s.rg=[a.buffer(w) for a,w,_ in s.rd];s.rt=shapely.STRtree(s.rg)
         s.rails=shapely.STRtree([shapely.LineString(np.array(r[2],float).reshape(-1,2)/10).buffer(2.6) for r in b['rails'] if len(r[2])>3 and not r[3]<0])
         s.wt=shapely.STRtree([poly(w) for w in b['water'] if len(w)>5]);s.pl=shapely.STRtree([poly(c) for _,c in b.get('plat',[])])
         _,n,m=b['grid'];s.T=np.array(b['terrain'],float).reshape(m,n);f=f'{HAND}{k}.json';s.hand=json.load(open(f)) if os.path.exists(f) else {'hide':[],'g':[]}
-        s.hb=[shapely.box(*x[:4]) for x in s.hand['hide']]+[shapely.Point(g[0],g[1]).buffer(18) for g in s.hand['g']];s.ht=shapely.STRtree(s.hb);s.taken=[]
+        s.hb=[shapely.box(*x[:4]) for x in s.hand['hide']]+[shapely.Point(g[0],g[1]).buffer(18) for g in s.hand['g']];s.ht=shapely.STRtree(s.hb);s.taken=[];s.wl=shapely.STRtree([shapely.LineString(np.array(c,float).reshape(-1,2)/10) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3])
     def ter(s,x,z):
         g=s.base['grid'][0];u=min(max((x+HX)/g,0),s.T.shape[1]-1.001);v=min(max((z+HZ)/g,0),s.T.shape[0]-1.001);i,j=int(u),int(v);f,h=u-i,v-j;t=s.T
         return (t[j,i]*(1-f)+t[j,i+1]*f)*(1-h)+(t[j+1,i]*(1-f)+t[j+1,i+1]*f)*h
@@ -52,7 +52,8 @@ class Area:
     def why(s,g,gone=(),slope=6):
         """what stands in the way of a thing with outline g; None if it is free"""
         if g.bounds[0]<-HX+4 or g.bounds[2]>HX-4 or g.bounds[1]<-HZ+4 or g.bounds[3]>HZ-4:return 'over the edge of the area'
-        for t,n in((s.rt,'street'),(s.rails,'railway'),(s.pl,'platform'),(s.wt,'water'),(s.ht,'hand-made landmark')):
+        for t,n in((s.rt,'street'),(s.rails,'railway'),(s.pl,'platform'),(s.wt,'water'),(s.ht,'hand-made landmark'),(s.wl if not gone else None,'compound wall')):
+            if t is None:continue
             if len(t.query(g,'intersects')):return n
         for i in s.bt.query(g,'intersects'):
             if i not in gone and shapely.intersection(s.bg[i],g).area>.5:return 'another building'

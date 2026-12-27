@@ -3,7 +3,7 @@ set -euo pipefail; cd "$(dirname "$0")/.."; D=$(realpath "$1")
 mkdir -p malad/work mumbai/work/page/s mumbai/work/base mumbai/work/gen
 python3 -c "import numpy,shapely,PIL" 2>/dev/null || python3 -m pip install -q --break-system-packages numpy shapely pillow   # margin.py
 [ -d malad/work/node_modules/three ] || npm i --prefix malad/work --no-audit --no-fund --ignore-scripts three@0.170.0
-cp "$D"/s/*.json mumbai/work/base/; [ -d "$D/g" ] && cp "$D"/g/*_*.json mumbai/work/gen/
+cp "$D"/s/*.json mumbai/work/base/; find "$D/g" -name "*_*.json" -exec cp {} mumbai/work/gen/ \; 2>/dev/null || true   # none before the first run of the generators
 python3 mumbai/gen/apply.py
 python3 - <<'P'
 import json,os

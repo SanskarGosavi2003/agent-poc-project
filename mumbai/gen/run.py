@@ -4,9 +4,10 @@ Every layer is made twice and must come out the same. Items with a fault are lef
 Result: work/gen/<area>.json (layers) and work/gen/ledger.json; STATUS.md is the report. Ends with 1 only if a check itself does not work or everything fails."""
 import json,os,sys,time,hashlib,importlib,traceback,multiprocessing as mp
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[H,H+'/layers'];import core,check
-G=os.environ.get('GEN',H+'/../work/gen/');LAYERS=['use','faith','works','pumps']   # in this order: a later layer keeps clear of the earlier ones
+G=os.environ.get('GEN',H+'/../work/gen/');LAYERS=['use','faith','works','pumps','sites','civic']   # in this order: a later layer keeps clear of the earlier ones
 md=lambda *a:hashlib.md5('|'.join(a).encode()).hexdigest()[:12];rd=lambda p:open(p).read()
-SRC={'faith':lambda r,k:[q for q in r.cut('building',k) if q['subtype']=='religious' or q['class'] in('mosque','temple','church','chapel','cathedral','religious','shrine')]+[q for q in r.cut('place',k) if 'place_of_worship' in (q['basic_category'] or '')],
+SRC={'sites':lambda r,k:[q for q in r.cut('land_use',k) if q['class']=='construction'],'civic':lambda r,k:[q for q in r.cut('place',k) if q['basic_category'] in('hospital','specialty_hospital','high_school','elementary_school','middle_school','college_university','police_station','fire_station')],
+     'faith':lambda r,k:[q for q in r.cut('building',k) if q['subtype']=='religious' or q['class'] in('mosque','temple','church','chapel','cathedral','religious','shrine')]+[q for q in r.cut('place',k) if 'place_of_worship' in (q['basic_category'] or '')],
      'works':lambda r,k:[q for q in r.cut('infrastructure',k) if q['class'] in('storage_tank','silo','water_tower','communication_tower','helipad','artwork','fountain')],'pumps':lambda r,k:[q for q in r.cut('place',k) if q['basic_category'] in('gas_station','fueling_station')]}
 RAWC=None
 def one(k):
@@ -19,7 +20,7 @@ def one(k):
         def make():
             A=core.Area(k,RAWC);return {L:importlib.import_module(L).make(A) for L in LAYERS}
         new=make();s=lambda o:json.dumps(o,sort_keys=True);same={L:s(o)==s(p) for (L,o),p in zip(new.items(),make().values())}
-        new=json.loads(s(new));new={L:new[L] for L in LAYERS};W=check.World(k,core.S,core.HAND);src={L:[(q['g'].centroid.x,q['g'].centroid.y) for q in SRC[L](RAWC,k)] for L in SRC};F=check.faults(W,new,src);notes=[]
+        new=json.loads(s(new));new={L:new[L] for L in LAYERS};W=check.World(k,core.S,core.HAND);src={L:[q['g'] for q in SRC[L](RAWC,k)] for L in SRC};F=check.faults(W,new,src);notes=[]
         for L in LAYERS:
             o=new[L];bad={i for l,i,_ in F if l==L and i is not None};whole=[t for l,i,t in F if l in(L,'*') and i is None];n=len(o['items'])+len(o['set']);why=None;was=old.get(L)
             if not same[L]:why='came out differently the second time'
