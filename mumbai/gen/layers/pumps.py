@@ -20,7 +20,7 @@ def make(A):
             j=int(j);D=A.bg[j].distance(c)
             if D<26 and 55<=A.ba[j]<=420 and A.B[j][1]<=80 and not A.B[j][4]:
                 F=A.front(A.bg[j]);r=shapely.minimum_rotated_rectangle(A.bg[j])
-                if F and 6<=min(F[2],F[3]) and max(F[2],F[3])<=26 and A.ba[j]/r.area>.7 and A.rg[A.rt.nearest(r)].distance(r)<16 and not A.why(r,(j,),1.05) and (best is None or D<best[0]):best=(D,F,(j,),r)
+                if F and 6<=min(F[2],F[3]) and max(F[2],F[3])<=26 and A.ba[j]/r.area>.7 and A.rg[A.rt.nearest(r)].distance(r)<16 and not A.why(r,(j,),0.9) and (best is None or D<best[0]):best=(D,F,(j,),r)
         if not best:
             for i in A.rt.query(c.buffer(45)):
                 l,hw,k=A.rd[i]
@@ -34,7 +34,7 @@ def make(A):
                             w,d=13,8;x=p.x-uz*g*(hw+o+d/2);z=p.y+ux*g*(hw+o+d/2);D=math.dist((x,z),(c.x,c.y));A_=math.atan2(p.x-x,p.y-z)
                             if D>42 or best and D>=best[0]-1e-6:continue
                             r=shapely.affinity.translate(shapely.affinity.rotate(shapely.box(-w/2,-d/2,w/2,d/2),-math.degrees(A_),origin=(0,0)),x,z)
-                            if not A.why(r,(),1.05):best=(D,(x,z,w,d,A_),(),r)
+                            if not A.why(r,(),0.9):best=(D,(x,z,w,d,A_),(),r)
         if not best:no('no free ground beside a street');continue
         _,(x,z,w,d,t),gone,r=best;f=Fr(x,z,t);pump(f,w,d,a,b);A.seat(f,r,.55);A.taken.append(r);items.append(item('pump','place',f,gone,q['name']))
     return {'set':{},'items':items,'skip':skip,'src':n}

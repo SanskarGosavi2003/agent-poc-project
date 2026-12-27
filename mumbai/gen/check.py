@@ -5,7 +5,7 @@ import json,math,copy,os,numpy as np,shapely
 from shapely.geometry import Polygon,LineString,Point,box
 HX,HZ=3866,2056;FULL={'box','hip','gab','pyr','span'};LIM={'items':900,'parts':60000,'set':14000}
 NAMES=['box','cyl','oct','cone','spire','dome','onion','hip','gab','arch','rarch','parch','rpar','disc','pyr','span','hemi','rod','beam'];RAD={'cyl','oct','cone','spire','dome','onion','hemi'}
-WET={'jetty','boat'};SIZE={'jetty':(4,430,1,5),'boat':(8,22,3,9),'gurdwara':(3,45,7,34),'jain':(3,45,6,30),'buddhist':(3,45,6,28),'agiary':(3,45,6,16),'synagogue':(3,45,7,24),'temple':(3,45,4,30),'mosque':(3,45,8,32),'church':(3,45,8,45),'storage_tank':(2,70,4,20),'silo':(2,40,4,20),'water_tower':(5,22,14,42),'communication_tower':(1.5,8,26,50),'helipad':(8,32,0,1),'artwork':(1,6,3,9),'fountain':(2,18,1.5,6),'pump':(6,28,4.5,8),'site':(12,48,8,85),'court':(8,50,1,5),'school':(1.5,5,8,12),'hospital':(6,12,3,7),'police':(6,12,3,6),'fire':(6,12,3,6)}   # least and most: across, height above ground
+WET={'jetty','boat'};BODY={'storage_tank','silo','water_tower','communication_tower','artwork','fountain'};SIZE={'jetty':(4,430,1,5),'boat':(8,22,3,9),'gurdwara':(3,45,7,34),'jain':(3,45,6,30),'buddhist':(3,45,6,28),'agiary':(3,45,6,16),'synagogue':(3,45,7,24),'temple':(3,45,4,30),'mosque':(3,45,8,32),'church':(3,45,8,45),'storage_tank':(2,70,4,20),'silo':(2,40,4,20),'water_tower':(5,22,14,42),'communication_tower':(1.5,8,26,50),'helipad':(8,32,0,1),'artwork':(1,6,3,9),'fountain':(2,18,1.5,6),'pump':(6,28,4.5,8),'site':(12,48,8,85),'court':(8,50,1,5),'school':(1.5,5,8,12),'hospital':(6,12,3,7),'police':(6,12,3,6),'fire':(6,12,3,6)}   # least and most: across, height above ground
 def outline(it):
     """where an item really stands, from its parts below 4.5 m; plus foot, top and what hangs in the air: [(outline, lower edge)]"""
     c,s=math.cos(it['a']),math.sin(it['a']);P=[];lo,hi=9e9,-9e9;air=[];y0=max([p[2]+p[5] for p in it['parts'] if p[2]<-1],default=0)+4.5
@@ -16,15 +16,20 @@ def outline(it):
         if y<y0:P+=C
         else:air.append((shapely.MultiPoint(C).convex_hull,y))
     return shapely.MultiPoint(P).convex_hull,lo,hi,air
+def _smooth(T):
+    e=lambda a:np.vstack([a[:1],a,a[-1:]])
+    for _ in range(4):T=((lambda p:.25*p[:-2]+.5*p[1:-1]+.25*p[2:])(e(T))).T      # two passes each way; the page smooths its ground so
+    return T
+def _b(t):return np.array([(1-t)**3,3*t**3-6*t*t+4,1+3*t+3*t*t-3*t**3,t**3])/6
 class World:
     def __init__(w,k,PACK,HAND):
         q=json.load(open(f'{PACK}{k}.json'));w.k=k;w.B=q['buildings.json'];b=q['base.json'];pt=lambda c:[(c[i]/10,c[i+1]/10) for i in range(0,len(c)-1,2)]
         WD=[13,10.5,9.5,8,6,3.6,3.6];w.lines=[(LineString(pt(r[5])),(r[7]/20 if len(r)>7 and r[7] else WD[min(r[2],6)]/2)) for r in q['roads.json'] if len(r[5])>3];w.lt=shapely.STRtree([a for a,_ in w.lines])
         w.rail=shapely.STRtree([LineString(pt(r[2])) for r in b['rails'] if len(r[2])>3 and r[3]>=0]);w.water=shapely.STRtree([Polygon(pt(c)).buffer(0) for c in b['water'] if len(c)>5]);w.trees=q['trees.json'];w.wy=b.get('waterY') or [];w.plat=shapely.STRtree([Polygon(pt(c)).buffer(0) for _,c in b.get('plat',[])])
-        w.bp=[Polygon(pt(x[5])).buffer(0) if len(x[5])>5 else Point(9e6,9e6) for x in w.B];w.bt=shapely.STRtree(w.bp);g,n,m=b['grid'];w.g=g;w.T=np.array(b['terrain'],float).reshape(m,n)
+        w.bp=[Polygon(pt(x[5])).buffer(0) if len(x[5])>5 else Point(9e6,9e6) for x in w.B];w.bt=shapely.STRtree(w.bp);g,n,m=b['grid'];w.g=g;w.T=_smooth(np.array(b['terrain'],float).reshape(m,n)*.1)
         f=f'{HAND}{k}.json';h=json.load(open(f)) if os.path.exists(f) else {'g':[],'hide':[]};w.hand=[box(*x[:4]) for x in h['hide']]+[Point(x[0],x[1]).buffer(12) for x in h['g']];w.hn=shapely.STRtree(w.hand);w.yard=shapely.STRtree([LineString(pt(c)) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3])
     def y(w,x,z):
-        n=w.T.shape;i=int(np.clip((x+HX)//w.g,0,n[1]-2));j=int(np.clip((z+HZ)//w.g,0,n[0]-2));f=np.clip((x+HX)/w.g-i,0,1);h=np.clip((z+HZ)/w.g-j,0,1);return float((w.T[j,i]*(1-f)+w.T[j,i+1]*f)*(1-h)+(w.T[j+1,i]*(1-f)+w.T[j+1,i+1]*f)*h)
+        u=min(max((x+HX)/w.g,0),w.T.shape[1]-1.001);v=min(max((z+HZ)/w.g,0),w.T.shape[0]-1.001);i,j=int(u),int(v);I=np.clip(range(i-1,i+3),0,w.T.shape[1]-1);J=np.clip(range(j-1,j+3),0,w.T.shape[0]-1);return float(_b(v-j)@w.T[np.ix_(J,I)]@_b(u-i))
 def faults(w,out,src):
     """src: {layer: [outline or point of every mapped thing the layer may use]} from the open map, gathered by run.py"""
     F=[];n=len(w.B);seen=[];parts=0;taken={}
@@ -71,6 +76,7 @@ def faults(w,out,src):
             if any(w.hand[i].intersects(G) for i in w.hn.query(G)):f('on a hand-made landmark')
             if min(d)<lo+.05:f(f'floats: ground falls {-min(d):.1f} m, foot reaches {-lo:.1f}')
             if max(d)>floor+.4:f(f'sunk {max(d)-floor:.1f} m into a slope')
+            if it['kind'] not in WET|BODY and floor-min(d)>(5 if it['kind']=='site' else 3.4):f(f'stands on a plinth of {floor-min(d):.1f} m')
             if it['kind'] in('pump','helipad') and floor-min(d)>(.8 if it['kind']=='pump' else 3):f(f'floor {floor-min(d):.1f} m above the ground: nothing can drive on')
             for i in it['gone']:
                 if not 0<=i<n:f(f'takes away building {i}, which does not exist')
@@ -89,7 +95,7 @@ def faults(w,out,src):
             if T is None or T.geometries[T.nearest(G)].distance(G)>(125 if it['kind']=='boat' else 66 if it['kind'] in('hospital','police','fire','school') else 46):f('nothing of the sort on the map here')
     if parts>LIM['parts']:F.append(('*',None,f'{parts} parts, at most {LIM["parts"]}'))
     return F
-WHY={'in a street':['in a street'],'over the edge':['over the edge'],'broken number':['broken numbers'],'floating':['floats','no foot'],'too big':['odd size'],'twice':['another generated thing'],'wrong building gone':['not there'],'building that is not there':['does not exist'],'raised':['nothing can drive on'],'no shape':['without shape'],'arm over the edge':['over the edge up'],'invented':['nothing of the sort'],'wild height':['height 330'],'unknown building':['does not exist'],'left on a building':['runs into a building'],'in the water':['in the water'],'tree on land felled':['stand on land'],'boat on land':['aground'],'boat under the sea':['wrong height'],'through a wall':['wall runs through']}
+WHY={'in a street':['in a street'],'over the edge':['over the edge'],'broken number':['broken numbers'],'floating':['floats','no foot'],'too big':['odd size'],'twice':['another generated thing'],'wrong building gone':['not there'],'building that is not there':['does not exist'],'raised':['nothing can drive on'],'on stilts':['on a plinth'],'no shape':['without shape'],'arm over the edge':['over the edge up'],'invented':['nothing of the sort'],'wild height':['height 330'],'unknown building':['does not exist'],'left on a building':['runs into a building'],'in the water':['in the water'],'tree on land felled':['stand on land'],'boat on land':['aground'],'boat under the sea':['wrong height'],'through a wall':['wall runs through']}
 def selftest(w,out,src):
     """returns the sorts of planted faults that were not found"""
     base=faults(w,out,src);L=next((l for l,o in out.items() if len(o['items'])>1),None)
@@ -100,7 +106,7 @@ def selftest(w,out,src):
     wet=out[L]['items'][0]['kind'] in WET;land=lambda o,it:mv(*next((g.centroid.x,g.centroid.y) for g in w.bp if g.area>900))(o,it)
     def mv(x,z):return lambda o,it:it.update(x=x,z=z)
     T={'in a street':mv(p.x,p.y),'over the edge':mv(HX,0),'broken number':lambda o,it:it['parts'][0].__setitem__(2,float('nan')),'floating':lambda o,it:[p.__setitem__(2,p[2]+3) for p in it['parts']],'too big':lambda o,it:[p.__setitem__(5,p[5]*60) for p in it['parts']],
-       'twice':lambda o,it:o[L]['items'].append(copy.deepcopy(it)),'wrong building gone':lambda o,it:it['gone'].append(len(w.B)-1 if w.bp[-1].distance(Point(it['x'],it['z']))>99 else 0),'building that is not there':lambda o,it:it['gone'].append(10**7),'raised':lambda o,it:(it.update(kind='pump'),[p.__setitem__(5,p[5]+2) if p[2]<-1 else p.__setitem__(2,p[2]+2) for p in it['parts']]),'boat on land':lambda o,it:(it.update(kind='boat'),land(o,it) if wet else 0),'boat under the sea':lambda o,it:(it.update(kind='boat'),[p.__setitem__(2,p[2]-90) for p in it['parts']]),'no shape':lambda o,it:it['parts'][0].__setitem__(4,0),
+       'twice':lambda o,it:o[L]['items'].append(copy.deepcopy(it)),'wrong building gone':lambda o,it:it['gone'].append(len(w.B)-1 if w.bp[-1].distance(Point(it['x'],it['z']))>99 else 0),'building that is not there':lambda o,it:it['gone'].append(10**7),'raised':lambda o,it:(it.update(kind='pump'),[p.__setitem__(5,p[5]+2) if p[2]<-1 else p.__setitem__(2,p[2]+2) for p in it['parts']]),'boat on land':lambda o,it:(it.update(kind='boat'),land(o,it) if wet else 0),'boat under the sea':lambda o,it:(it.update(kind='boat'),[p.__setitem__(2,p[2]-90) for p in it['parts']]),'on stilts':lambda o,it:(it.update(kind='temple'),[p.__setitem__(5,p[5]+7) if p[2]<-1 else p.__setitem__(2,p[2]+7) for p in it['parts']]),'no shape':lambda o,it:it['parts'][0].__setitem__(4,0),
        'arm over the edge':lambda o,it:it['parts'].append([0,0,30,0,.5,.5,16000,0,'#ffffff']),'invented':lambda o,it:src.__setitem__(L,[Point(9e5,9e5)]),'wild height':lambda o,it:o[L]['set'].__setitem__('0',[1,3300]),'unknown building':lambda o,it:o[L]['set'].__setitem__(str(10**7),[1,100]),'left on a building':land}
     dry=next((i for i,v in enumerate(w.trees) if not len(w.water.query(Point(v[0]/10,v[1]/10).buffer(3)))),None)
     if dry is not None:T['tree on land felled']=lambda o,it:o['shore'].setdefault('drop',[]).append(dry)

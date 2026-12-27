@@ -42,7 +42,7 @@ def make(A):
         t=math.atan2(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]);c=r.centroid;W,D=w/nx,d/nl
         for x in range(nx):
             for y in range(nl):
-                u=((x+.5)/nx-.5)*w;v=((y+.5)/nl-.5)*d;X=c.x+u*math.cos(t)+v*math.sin(t);Z=c.y-u*math.sin(t)+v*math.cos(t);e=shapely.affinity.translate(shapely.affinity.rotate(shapely.box(-W/2+.15,-D/2+.15,W/2-.15,D/2-.15),-math.degrees(t),origin=(0,0)),X,Z);G=tuple(int(j) for j in A.bt.query(e,'intersects') if A.ba[j]>1 and int(j) not in used and not A.B[j][4] and A.B[j][1]<130 and shapely.intersection(A.bg[j],e).area>.7*A.ba[j]);z=A.why(e,G,3)   # a low nameless building seen from space right on a mapped court is the court
+                u=((x+.5)/nx-.5)*w;v=((y+.5)/nl-.5)*d;X=c.x+u*math.cos(t)+v*math.sin(t);Z=c.y-u*math.sin(t)+v*math.cos(t);e=shapely.affinity.translate(shapely.affinity.rotate(shapely.box(-W/2+.15,-D/2+.15,W/2-.15,D/2-.15),-math.degrees(t),origin=(0,0)),X,Z);G=tuple(int(j) for j in A.bt.query(e,'intersects') if A.ba[j]>1 and int(j) not in used and not A.B[j][4] and A.B[j][1]<130 and shapely.intersection(A.bg[j],e).area>.7*A.ba[j]);z=A.why(e,G,1.1)   # a low nameless building seen from space right on a mapped court is the court
                 if z:no('in the way: '+z);continue
                 f=Fr(X,Z,t);court(f,s,W-.3,D-.3,h01(round(c.x),round(c.y)));A.seat(f,e,-.12);A.taken.append(e);used.update(G);items.append(item('court','land_use',f,G,q['name'] or s))
     return {'set':{},'items':items,'skip':skip,'src':n}

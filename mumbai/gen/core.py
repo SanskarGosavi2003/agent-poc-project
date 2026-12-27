@@ -30,6 +30,13 @@ class Raw:
         d=s.t[f];ox,oz=mid(k);b=shapely.box(ox-HX,oz-HZ,ox+HX,oz+HZ);i=np.nonzero(shapely.intersects(d['g'],b))[0]
         return [dict({n:v[a] for n,v in d.items() if n not in('g','x','z')},g=shapely.make_valid(q)) for a,q in zip(i,shapely.transform(d['g'][i],lambda a:a-[ox,oz]))]
 poly=lambda c:shapely.make_valid(shapely.Polygon(np.array(c,float).reshape(-1,2)/10)) if len(c)>5 else shapely.Point(9e6,9e6)
+def ground(T):
+    """the ground as the page draws it, in metres: heights every 40 m (the data has decimetres), smoothed twice, then a B-spline through every third of that"""
+    for _ in range(2):
+        q=np.pad(T,1,'edge');q=(q[:-2]+2*q[1:-1]+q[2:])/4;T=(q[:,:-2]+2*q[:,1:-1]+q[:,2:])/4
+    def up(a):          # along axis 0, three steps to a cell
+        n=len(a);i=np.arange((n-1)*3+1);c=i//3;t=(i%3/3)[:,None];w=((1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6);return sum(w[k]*a[np.clip(c+k-1,0,n-1)] for k in range(4))
+    return up(up(T).T).T
 class Area:
     def __init__(s,k,raw):
         s.k,s.raw=k,raw;q=json.load(open(f'{S}{k}.json'));s.B=q['buildings.json'];b=q['base.json'];s.base=b
@@ -37,10 +44,10 @@ class Area:
         s.rd=[(shapely.LineString(np.array(r[5],float).reshape(-1,2)/10),(r[7] if len(r)>7 and r[7] else WD[r[2]]*10)/20,r[2]) for r in q['roads.json'] if len(r[5])>3];s.rg=[a.buffer(w) for a,w,_ in s.rd];s.rt=shapely.STRtree(s.rg)
         s.rails=shapely.STRtree([shapely.LineString(np.array(r[2],float).reshape(-1,2)/10).buffer(2.6) for r in b['rails'] if len(r[2])>3 and not r[3]<0])
         s.wt=shapely.STRtree([poly(w) for w in b['water'] if len(w)>5]);s.pl=shapely.STRtree([poly(c) for _,c in b.get('plat',[])])
-        _,n,m=b['grid'];s.T=np.array(b['terrain'],float).reshape(m,n);f=f'{HAND}{k}.json';s.hand=json.load(open(f)) if os.path.exists(f) else {'hide':[],'g':[]}
+        _,n,m=b['grid'];s.T=ground(np.array(b['terrain'],float).reshape(m,n)/10);f=f'{HAND}{k}.json';s.hand=json.load(open(f)) if os.path.exists(f) else {'hide':[],'g':[]}
         s.hb=[shapely.box(*x[:4]) for x in s.hand['hide']]+[shapely.Point(g[0],g[1]).buffer(18) for g in s.hand['g']];s.ht=shapely.STRtree(s.hb);s.taken=[];s.wl=shapely.STRtree([shapely.LineString(np.array(c,float).reshape(-1,2)/10) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3])
     def ter(s,x,z):
-        g=s.base['grid'][0];u=min(max((x+HX)/g,0),s.T.shape[1]-1.001);v=min(max((z+HZ)/g,0),s.T.shape[0]-1.001);i,j=int(u),int(v);f,h=u-i,v-j;t=s.T
+        g=s.base['grid'][0]/3;u=min(max((x+HX)/g,0),s.T.shape[1]-1.001);v=min(max((z+HZ)/g,0),s.T.shape[0]-1.001);i,j=int(u),int(v);f,h=u-i,v-j;t=s.T
         return (t[j,i]*(1-f)+t[j,i+1]*f)*(1-h)+(t[j+1,i]*(1-f)+t[j+1,i+1]*f)*h
     def at(s,g,m=.35):
         """the pack building that is this mapped building, or None"""
@@ -49,7 +56,7 @@ class Area:
             a=shapely.intersection(s.bg[i],g).area;u=a/(s.ba[i]+g.area-a+1e-9)
             if u>o:b,o=int(i),u
         return b
-    def why(s,g,gone=(),slope=6,wet=False):
+    def why(s,g,gone=(),slope=2.5,wet=False):
         """what stands in the way of a thing with outline g; None if it is free"""
         if g.bounds[0]<-HX+4 or g.bounds[2]>HX-4 or g.bounds[1]<-HZ+4 or g.bounds[3]>HZ-4:return 'over the edge of the area'
         for t,n in((s.rt,'street'),(s.rails,'railway'),(s.pl,'platform'),(None if wet else s.wt,'water'),(s.ht,'hand-made landmark'),(s.wl if not gone else None,'compound wall')):

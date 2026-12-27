@@ -44,7 +44,7 @@ def make(A):
         if R>32:no('too large for this model');continue
         t=h01(A.k,round(c.x),round(c.y));f=Fr(c.x,c.y,0 if q['class']!='artwork' else (A.front(c.buffer(1.5)) or(0,)*5)[4]);k0=len(f.p);m(f,R,t)
         e=c.buffer(max(max(abs(p[1])+(p[4]/2 if p[0]==0 else p[4]) for p in f.p),max(abs(p[3])+(p[6]/2 if p[0]==0 else p[6]) for p in f.p)))
-        w=A.why(e,gone,2 if q['class']=='helipad' else 6)
+        w=A.why(e,gone,1.2 if q['class']=='helipad' else 3)
         if w:no('in the way: '+w);continue
         A.seat(f,e);A.taken.append(e);items.append(item(q['class'],'infrastructure',f,gone,q['name']))
     return {'set':{},'items':items,'skip':skip,'src':n}

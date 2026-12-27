@@ -41,7 +41,7 @@ def make(A):
     def boat(x,z,a,kind,t,q,by):
         if by.distance(shapely.Point(x,z))>95:return False
         y=level(x,z)
-        if y is None or abs(y)>1 or not flat(x,z,14):return False
+        if y is None or abs(y)>.45 or not flat(x,z,14):return False
         f=Fr(x,z,a);w,L=kind(f,t,q);e=rect(w+.5,L+.8,x,z,a)
         if not sea.contains(e.buffer(1.5)) or A.why(e,(),2,True):return False
         for p in f.p:p[2]=round(p[2]+y,2)
