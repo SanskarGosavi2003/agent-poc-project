@@ -62,6 +62,10 @@ def apply(t):
   if(D.length){D.sort((a,b)=>a-b);const m=D[D.length>>1],w=(r[7]??WD[r[2]]*10)/10;if(m<w-.3)r.fw=max(min(w,6),m-.4)}}}
 for(const r of RD){const[a,b,k,one,name,co,lf]=r,n=co.length/2,p=[];""")
     g("r.w=(r[7]??WD[k]*10)/10;","r.w=r.fw??(r[7]??WD[k]*10)/10;")
+    g("&&r.w>7.9&&!LKD(r)","&&r.w>7.9&&!(r.fw<9)&&!LKD(r)")   # no parking bay where two lanes would not fit beside it
+    # stalls only where somebody lives nearby; no grass on the water
+    g("if(bad||TG(X,Z)||","if(bad||![-1,0,1].some(u=>[-1,0,1].some(v=>bg.get(floor(X/40)+u+','+(floor(Z/40)+v))))||TG(X,Z)||")
+    g("if(s<.08||inCut(x,z)||","if(s<.08||inCut(x,z)||inWater(x,z)||")
     g("ribbon(k<4?DARK(r)?qMaj:qMaB:","ribbon(k<4?r.w<9?DARK(r)?qMj2:qMb2:DARK(r)?qMaj:qMaB:")
     g("const qMaj=new Quads,","const qMj2=new Quads,qMb2=new Quads,qMaj=new Quads,")
     g("n=one?(k<3?3:k<4?2:1)","n=one?(k<3?w<5.6?1:w<9?2:3:k<4?w<5.6?1:2:1)")
