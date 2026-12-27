@@ -1,7 +1,10 @@
 """gate.py audit.json [--write]: says whether a build may be published. Compares what ramp.cjs measured with ci/limits.json; --write sets new limits from this build (only on purpose)."""
 import json,os,sys
 H=os.path.dirname(os.path.abspath(__file__));A=json.load(open(sys.argv[1]));F=H+'/limits.json';KEYS=['wall','pole','metro','rail','solid','stuck']
-now={k:{q:len(a[q]) for q in KEYS if q in a} for k,a in A.items()}
+# every area also shows a strip of its neighbours; a fault there is the neighbour's and is counted in its own area, so that each spot counts once
+own=lambda e:abs(e[0])<=3866 and abs(e[1])<=2056
+now={k:{q:sum(own(e) for e in a[q]) for q in KEYS if q in a} for k,a in A.items()}
+print('in the strips:',{q:sum(not own(e) for a in A.values() for e in a.get(q,[])) for q in KEYS})
 if '--write' in sys.argv:
     json.dump(now,open(F,'w'),indent=0,sort_keys=True);print('limits written for',len(now),'areas');sys.exit()
 L=json.load(open(F));bad=[]

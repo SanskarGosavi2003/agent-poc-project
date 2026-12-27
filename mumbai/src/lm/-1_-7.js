@@ -1,0 +1,2 @@
+/* rough models: outline and height from the map, look and signature parts from general knowledge, no photos measured yet */
+name('Raj Bhavan');{const f=FR(2284,-1583,1.46),c='#f1ece0',tr='#ffffff',S=f.mass(224,{h:8,fl:2,st:c,tr,w:'a',gf:'arc',roof:'#9c4f3b'}),e=S.face;f.put('hip',e.u,8.5,e.v-9,e.L*.95,5,16,'#9c4f3b');porch(f,e.u,e.v,12,5,5,4,tr,tr,{ped:1,R:.35});f.put('cyl',e.u,13,e.v-9,.09,7,.09,'#d0d0cc');f.put('box',e.u+1.1,18.6,e.v-9,2.1,1.4,.05,'#ee8a2c')}
