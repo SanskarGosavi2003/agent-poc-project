@@ -6,13 +6,13 @@ for f in os.listdir(H):
     if re.search(r'\.(json|webp|jpg|png|txt)$',f):shutil.copy(f'{H}/{f}',O)
 C=H+'/../mumbai/work/page';os.makedirs(O+'/s')
 # every area with a strip of its neighbours round it (needs numpy, shapely, Pillow)
-import subprocess,sys;sys.path.insert(0,H+'/src');import hide;subprocess.run([sys.executable,H+'/../mumbai/src/margin.py',O+'/s'],check=True)
+import subprocess,sys;sys.path.insert(0,H+'/src');import hide,panel;subprocess.run([sys.executable,H+'/../mumbai/src/margin.py',O+'/s'],check=True)
 A=''
 for src,name in((H+'/index.html','malad.html'),(C+'/city.html','city.html')):
     t=open(src).read();a=re.search(r'<script type="importmap">.*?</script>',t)[0]
     t=t.replace(a,'<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>')
     t=t.replace('It needs WebGL and access to cdn.jsdelivr.net.','It needs WebGL.').replace('<title>Malad in 3D</title>','<title>Mumbai in 3D</title>');assert 'cdn.jsdelivr' not in t
-    t=hide.apply(t)
+    t=panel.apply(hide.apply(t))
     open(O+'/'+name,'w').write(t);A+=t
 open(O+'/index.html','w').write(open(H+'/src/shell.html').read().replace('@@ALT@@',repr(os.environ.get('ALT','https://b.mumbai3d.pages.dev'))))
 seen=set()

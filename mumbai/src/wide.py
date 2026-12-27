@@ -44,6 +44,14 @@ def apply(t):
     g("(bi*7919%100)","(GI(cx,cz)*7919%100)",2);g("(bi*31%97)","(GI(cx,cz)*31%97)");g("(bi*53%89)","(GI(cx,cz)*53%89)")
     # as many vehicles and people to the kilometre as before
     g("NV=2600,","NV=3500,");g("NP=1700,","NP=2250,")
+    # locked in a jam for longer than a whole turn of the signals (34 s): out of the player's sight the vehicle goes to another street
+    g("c.q>(c.nx?70:c.x==null||hypot(c.x-camera.position.x,c.z-camera.position.z)>130?5:150))mv.push([A,c])","(c.w>35||c.q>5&&!c.nx)&&(c.x==null||hypot(c.x-camera.position.x,c.z-camera.position.z)>130)||c.q>(c.nx?70:150)){c.off=c.w>35&&c.s<e.L||c.q>70;mv.push([A,c])}")
+    g("if(c.v<.5)wait++;else moving++;","if(c.v<.5)wait++;else moving++;if(c.we!==e||abs(c.s-c.ws)>3){c.we=e;c.ws=c.s;c.w=0}else c.w+=dt;")   # c.w: seconds without getting 3 m further; c.q starts again with every little creep
+    g("if(c.q>70||!c.nx){c.q=0;","if(c.off||!c.nx){c.q=0;c.off=false;c.w=0;")
+    # a ring of short lanes in which everybody waits for the next one: whoever has waited 9 s for a tail that waits as long squeezes in
+    g("o=T[T.length-1];if(o){const g=d+o.s","o=T[T.length-1];if(o&&!(c.w>9&&o.w>9)){const g=d+o.s")
+    # a bus or truck where only small lanes go on takes one of them, instead of standing in the way for ever
+    g("O=nodes[e.b].out.filter(x=>x!==e.op&&(c.t!=3&&!BIGV.has(c.V.k)||x.k<4));if(!O.length)","O=nodes[e.b].out.filter(x=>x!==e.op&&(c.t!=3&&!BIGV.has(c.V.k)||x.k<4));if(!O.length)O.push(...nodes[e.b].out.filter(x=>x!==e.op&&x.k<6));if(!O.length)")
     g("PK.length=0;PK.push(...h);","PK.length=0;for(const p of h)PK.push(p);")   # over 100000 in the largest areas: too many to spread
     # the traffic round the car goes along into the next area
     g("hour,car:pc.car,col:pc.col,","hour,cars:giveCars(o[0]*2*PX,o[1]*2*PZ),car:pc.car,col:pc.col,")
