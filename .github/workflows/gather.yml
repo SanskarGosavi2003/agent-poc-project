@@ -1,0 +1,33 @@
+# Once a week: what the open world knows about how the places look (mumbai/gen/gather.py) -> branch site-data, folder f. If that changed, the generators run.
+# Street photos need the secret MAPILLARY_TOKEN (a free client token); without it the rest is gathered and the known street photos stay.
+name: Gather
+on:
+  schedule: [{ cron: '41 17 * * 6' }]
+  workflow_dispatch: {}
+permissions: { contents: write, actions: write }
+concurrency: { group: grow, cancel-in-progress: false }
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { MAPILLARY_TOKEN: '${{ secrets.MAPILLARY_TOKEN }}' }
+    steps:
+      - uses: actions/checkout@v6
+        with: { ref: main }
+      - uses: actions/checkout@v6
+        with: { ref: site-data, path: site-data }
+      - name: Gather
+        run: |
+          python3 -m pip install -q --break-system-packages numpy shapely pyarrow pyproj
+          mkdir -p site-data/f mumbai/work/base mumbai/work/gen mumbai/work/facts; cp site-data/s/*.json mumbai/work/base/; cp site-data/g/*_*.json mumbai/work/gen/
+          [ -f site-data/f/photos.gz ] && gzip -dc site-data/f/photos.gz > mumbai/work/facts/photos.raw.json
+          python3 mumbai/gen/gather.py wikidata; python3 mumbai/gen/gather.py commons
+          if [ -n "$MAPILLARY_TOKEN" ]; then python3 mumbai/gen/gather.py photos; else echo "::warning::no MAPILLARY_TOKEN: street photos not renewed"; fi
+          python3 mumbai/gen/gather.py match; cat mumbai/work/facts/FACTS.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep it
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp mumbai/work/facts/*_*.json mumbai/work/facts/FACTS.md site-data/f/; [ -z "$MAPILLARY_TOKEN" ] || gzip -9nc mumbai/work/facts/photos.raw.json > site-data/f/photos.gz
+          cd site-data; git add -A f; if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Facts about how the places look"
+          git push -q origin HEAD:site-data
