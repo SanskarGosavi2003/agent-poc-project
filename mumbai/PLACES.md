@@ -17,112 +17,112 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 7 | Rajabai Clock Tower | **photo-matched**; tower above 24 m; foot and library estimated | yes |
 | 8 | University of Mumbai Fort | rough model | yes |
 | 9 | Churchgate station | rough model; office block over the station | yes |
-| 10 | Western Railway Headquarters | rough model; outline from the map, look from general knowledge | not yet |
-| 11 | Eros Cinema | rough model; outline from the map, look from general knowledge | not yet |
-| 12 | Oval Maidan | rough model; outline from the map, look from general knowledge | not yet |
-| 13 | Azad Maidan | rough model; outline from the map, look from general knowledge | not yet |
+| 10 | Western Railway Headquarters | rough model; outline from the map, look from general knowledge | yes |
+| 11 | Eros Cinema | rough model; outline from the map, look from general knowledge | yes |
+| 12 | Oval Maidan | rough model; outline from the map, look from general knowledge | yes |
+| 13 | Azad Maidan | rough model; outline from the map, look from general knowledge | yes |
 | 14 | Prince of Wales Museum (CSMVS) | **photo-matched**; great dome height and the back estimated | yes |
-| 15 | Jehangir Art Gallery | rough model; outline from the map, look from general knowledge | not yet |
+| 15 | Jehangir Art Gallery | rough model; outline from the map, look from general knowledge | yes |
 | 16 | Regal Cinema | **photo-matched**; back plain | yes |
-| 17 | National Gallery of Modern Art | rough model; outline from the map, look from general knowledge | not yet |
+| 17 | National Gallery of Modern Art | rough model; outline from the map, look from general knowledge | yes |
 | 18 | Asiatic Library Town Hall | **photo-matched**; sides and back estimated | yes |
-| 19 | Horniman Circle | rough model; outline from the map, look from general knowledge | not yet |
-| 20 | Reserve Bank of India | rough model; outline from the map, look from general knowledge | not yet |
-| 21 | Bombay Stock Exchange | rough model; outline from the map, look from general knowledge | not yet |
-| 22 | St Thomas Cathedral | rough model; outline from the map, look from general knowledge | not yet |
-| 23 | Old Customs House | rough model; outline from the map, look from general knowledge | not yet |
-| 24 | Mumbai Mint | rough model; outline from the map, look from general knowledge | not yet |
-| 25 | General Post Office | rough model; outline from the map, look from general knowledge | not yet |
-| 26 | Ballard Estate Port Trust | rough model; outline from the map, look from general knowledge | not yet |
+| 19 | Horniman Circle | rough model; outline from the map, look from general knowledge | yes |
+| 20 | Reserve Bank of India | rough model; outline from the map, look from general knowledge | yes |
+| 21 | Bombay Stock Exchange | rough model; outline from the map, look from general knowledge | yes |
+| 22 | St Thomas Cathedral | rough model; outline from the map, look from general knowledge | yes |
+| 23 | Old Customs House | rough model; outline from the map, look from general knowledge | yes |
+| 24 | Mumbai Mint | rough model; outline from the map, look from general knowledge | yes |
+| 25 | General Post Office | rough model; outline from the map, look from general knowledge | yes |
+| 26 | Ballard Estate Port Trust | rough model; outline from the map, look from general knowledge | yes |
 | 27 | Elphinstone College | **photo-matched**; ground floor behind the trees, sides and back estimated | yes |
 | 28 | David Sassoon Library | **photo-matched**; sides and back estimated | yes |
 | 29 | Army Navy Building | **photo-matched**; sides and back estimated | yes |
 | 30 | Esplanade Mansion | **photo-matched**; as it stands now, in scaffolding; sides estimated | yes |
 | 31 | Kala Ghoda | rough model; horse statue estimated | yes |
-| 32 | Leopold Cafe | rough model; outline from the map, look from general knowledge | not yet |
-| 33 | Colaba Causeway Cusrow Baug | rough model; outline from the map, look from general knowledge | not yet |
-| 34 | Afghan Church | rough model; outline from the map, look from general knowledge | ? |
-| 35 | Sassoon Dock | rough model; outline from the map, look from general knowledge | not yet |
-| 36 | Radio Club | rough model; outline from the map, look from general knowledge | not yet |
-| 37 | Mantralaya | rough model; outline from the map, look from general knowledge | not yet |
+| 32 | Leopold Cafe | rough model; outline from the map, look from general knowledge | yes |
+| 33 | Colaba Causeway Cusrow Baug | rough model; outline from the map, look from general knowledge | yes |
+| 34 | Afghan Church | rough model; outline from the map, look from general knowledge | yes |
+| 35 | Sassoon Dock | rough model; outline from the map, look from general knowledge | yes |
+| 36 | Radio Club | rough model; outline from the map, look from general knowledge | yes |
+| 37 | Mantralaya | rough model; outline from the map, look from general knowledge | yes |
 | 38 | Vidhan Bhavan | **photo-matched**; as it stands now, nets on the tower; north and west sides estimated | yes |
-| 39 | Air India Building | rough model; outline from the map, look from general knowledge | not yet |
-| 40 | Trident Oberoi Nariman Point | rough model; outline from the map, look from general knowledge | not yet |
-| 41 | Express Towers | rough model; outline from the map, look from general knowledge | not yet |
-| 42 | NCPA | rough model; outline from the map, look from general knowledge | not yet |
-| 43 | World Trade Centre Cuffe Parade | rough model; outline from the map, look from general knowledge | not yet |
-| 44 | Wankhede Stadium | rough model; outline from the map, look from general knowledge | not yet |
-| 45 | Brabourne Stadium | rough model; outline from the map, look from general knowledge | not yet |
-| 46 | Marine Drive | rough model; front row of buildings | not yet |
-| 47 | Taraporewala Aquarium | rough model; outline from the map, look from general knowledge | ? |
-| 48 | Girgaon Chowpatty | rough model; outline from the map, look from general knowledge | ? |
-| 49 | Metro INOX Cinema | rough model; outline from the map, look from general knowledge | not yet |
+| 39 | Air India Building | rough model; outline from the map, look from general knowledge | yes |
+| 40 | Trident Oberoi Nariman Point | rough model; outline from the map, look from general knowledge | yes |
+| 41 | Express Towers | rough model; outline from the map, look from general knowledge | yes |
+| 42 | NCPA | rough model; outline from the map, look from general knowledge | yes |
+| 43 | World Trade Centre Cuffe Parade | rough model; outline from the map, look from general knowledge | yes |
+| 44 | Wankhede Stadium | rough model; outline from the map, look from general knowledge | yes |
+| 45 | Brabourne Stadium | rough model; outline from the map, look from general knowledge | yes |
+| 46 | Marine Drive | rough model; front row of buildings | yes |
+| 47 | Taraporewala Aquarium | rough model; outline from the map, look from general knowledge | yes |
+| 48 | Girgaon Chowpatty | rough model; outline from the map, look from general knowledge | yes |
+| 49 | Metro INOX Cinema | rough model; outline from the map, look from general knowledge | yes |
 | 50 | Crawford Market | rough model | yes |
-| 51 | Mumbai Police Headquarters | rough model; outline from the map, look from general knowledge | ? |
-| 52 | JJ School of Art | rough model; outline from the map, look from general knowledge | not yet |
-| 53 | Times of India Building | rough model; outline from the map, look from general knowledge | not yet |
-| 54 | Cama Hospital | rough model; outline from the map, look from general knowledge | not yet |
-| 55 | St Xavier's College | rough model; outline from the map, look from general knowledge | not yet |
-| 56 | Jama Masjid | rough model; outline from the map, look from general knowledge | ? |
-| 57 | Zaveri Bazaar Mumbadevi Temple | rough model; outline from the map, look from general knowledge | ? |
-| 58 | Mangaldas Market | rough model; outline from the map, look from general knowledge | ? |
-| 59 | Minara Masjid | rough model; outline from the map, look from general knowledge | ? |
-| 60 | Royal Opera House | rough model; outline from the map, look from general knowledge | ? |
-| 61 | Mani Bhavan | rough model; outline from the map, look from general knowledge | ? |
-| 62 | Babulnath Temple | rough model; outline from the map, look from general knowledge | ? |
-| 63 | Walkeshwar Banganga | rough model; outline from the map, look from general knowledge | ? |
-| 64 | Hanging Gardens | rough model; outline from the map, look from general knowledge | ? |
-| 65 | Kamala Nehru Park | rough model; outline from the map, look from general knowledge | ? |
-| 66 | Raj Bhavan | rough model; outline from the map, look from general knowledge | ? |
-| 67 | Antilia | rough model; outline from the map, look from general knowledge | ? |
-| 68 | Mahalaxmi Temple | rough model; outline from the map, look from general knowledge | ? |
+| 51 | Mumbai Police Headquarters | rough model; outline from the map, look from general knowledge | yes |
+| 52 | JJ School of Art | rough model; outline from the map, look from general knowledge | yes |
+| 53 | Times of India Building | rough model; outline from the map, look from general knowledge | yes |
+| 54 | Cama Hospital | rough model; outline from the map, look from general knowledge | yes |
+| 55 | St Xavier's College | rough model; outline from the map, look from general knowledge | yes |
+| 56 | Jama Masjid | rough model; outline from the map, look from general knowledge | yes |
+| 57 | Zaveri Bazaar Mumbadevi Temple | rough model; outline from the map, look from general knowledge | yes |
+| 58 | Mangaldas Market | rough model; outline from the map, look from general knowledge | yes |
+| 59 | Minara Masjid | rough model; outline from the map, look from general knowledge | yes |
+| 60 | Royal Opera House | rough model; outline from the map, look from general knowledge | yes |
+| 61 | Mani Bhavan | rough model; outline from the map, look from general knowledge | yes |
+| 62 | Babulnath Temple | rough model; outline from the map, look from general knowledge | yes |
+| 63 | Walkeshwar Banganga | rough model; outline from the map, look from general knowledge | yes |
+| 64 | Hanging Gardens | rough model; outline from the map, look from general knowledge | yes |
+| 65 | Kamala Nehru Park | rough model; outline from the map, look from general knowledge | yes |
+| 66 | Raj Bhavan | rough model; outline from the map, look from general knowledge | yes |
+| 67 | Antilia | rough model; outline from the map, look from general knowledge | yes |
+| 68 | Mahalaxmi Temple | rough model; outline from the map, look from general knowledge | yes |
 | 69 | Haji Ali Dargah | rough model; plan from the map, published heights; smaller parts from general knowledge | yes |
-| 70 | Mahalaxmi Racecourse | rough model; outline from the map, look from general knowledge | ? |
-| 71 | Mahalaxmi Dhobi Ghat | rough model; outline from the map, look from general knowledge | not yet |
-| 72 | Mumbai Central Station | rough model; outline from the map, look from general knowledge | ? |
-| 73 | Gloria Church Byculla | rough model; outline from the map, look from general knowledge | ? |
-| 74 | Bhau Daji Lad Museum | rough model; outline from the map, look from general knowledge | ? |
-| 75 | Byculla Zoo Rani Baug | rough model; outline from the map, look from general knowledge | ? |
-| 76 | Magen David Synagogue | rough model; outline from the map, look from general knowledge | ? |
-| 77 | JJ Hospital | rough model; outline from the map, look from general knowledge | ? |
-| 78 | Nehru Centre Planetarium | rough model; outline from the map, look from general knowledge | not yet |
-| 79 | Nehru Science Centre | rough model; outline from the map, look from general knowledge | not yet |
-| 80 | Atria Mall Worli | rough model; outline from the map, look from general knowledge | not yet |
-| 81 | World One Lodha | rough model; outline from the map, look from general knowledge | not yet |
-| 82 | Worli Sea Face | rough model; front row of buildings | not yet |
+| 70 | Mahalaxmi Racecourse | rough model; outline from the map, look from general knowledge | yes |
+| 71 | Mahalaxmi Dhobi Ghat | rough model; outline from the map, look from general knowledge | yes |
+| 72 | Mumbai Central Station | rough model; outline from the map, look from general knowledge | yes |
+| 73 | Gloria Church Byculla | rough model; outline from the map, look from general knowledge | yes |
+| 74 | Bhau Daji Lad Museum | rough model; outline from the map, look from general knowledge | yes |
+| 75 | Byculla Zoo Rani Baug | rough model; outline from the map, look from general knowledge | yes |
+| 76 | Magen David Synagogue | rough model; outline from the map, look from general knowledge | yes |
+| 77 | JJ Hospital | rough model; outline from the map, look from general knowledge | yes |
+| 78 | Nehru Centre Planetarium | rough model; outline from the map, look from general knowledge | yes |
+| 79 | Nehru Science Centre | rough model; outline from the map, look from general knowledge | yes |
+| 80 | Atria Mall Worli | rough model; outline from the map, look from general knowledge | yes |
+| 81 | World One Lodha | rough model; outline from the map, look from general knowledge | yes |
+| 82 | Worli Sea Face | rough model; front row of buildings | yes |
 | 83 | Bandra-Worli Sea Link | rough model; published dimensions, drivable; Worli tower positions not surveyed | yes |
-| 84 | Worli Fort | rough model; outline from the map, look from general knowledge | not yet |
-| 85 | Phoenix Palladium | rough model; outline from the map, look from general knowledge | not yet |
-| 86 | Siddhivinayak Temple | rough model; outline from the map, look from general knowledge | not yet |
-| 87 | Shivaji Park | rough model; outline from the map, look from general knowledge | not yet |
-| 88 | Shivaji Mandir Dadar | rough model; outline from the map, look from general knowledge | not yet |
-| 89 | Chaityabhoomi | rough model; outline from the map, look from general knowledge | not yet |
-| 90 | Dadar station | rough model; outline from the map, look from general knowledge | not yet |
-| 91 | Dadar Flower Market | rough model; outline from the map, look from general knowledge | not yet |
-| 92 | Dadar TT Circle | rough model; outline from the map, look from general knowledge | not yet |
-| 93 | Mahim Dargah | rough model; outline from the map, look from general knowledge | not yet |
-| 94 | Mahim Church St Michael's | rough model; outline from the map, look from general knowledge | not yet |
-| 95 | Mahim Fort | rough model; outline from the map, look from general knowledge | not yet |
-| 96 | KEM Hospital | rough model; outline from the map, look from general knowledge | not yet |
-| 97 | Tata Memorial Hospital | rough model; outline from the map, look from general knowledge | ? |
-| 98 | Five Gardens | rough model; outline from the map, look from general knowledge | not yet |
+| 84 | Worli Fort | rough model; outline from the map, look from general knowledge | yes |
+| 85 | Phoenix Palladium | rough model; outline from the map, look from general knowledge | yes |
+| 86 | Siddhivinayak Temple | rough model; outline from the map, look from general knowledge | yes |
+| 87 | Shivaji Park | rough model; outline from the map, look from general knowledge | yes |
+| 88 | Shivaji Mandir Dadar | rough model; outline from the map, look from general knowledge | yes |
+| 89 | Chaityabhoomi | rough model; outline from the map, look from general knowledge | yes |
+| 90 | Dadar station | rough model; outline from the map, look from general knowledge | yes |
+| 91 | Dadar Flower Market | rough model; outline from the map, look from general knowledge | yes |
+| 92 | Dadar TT Circle | rough model; outline from the map, look from general knowledge | yes |
+| 93 | Mahim Dargah | rough model; outline from the map, look from general knowledge | yes |
+| 94 | Mahim Church St Michael's | rough model; outline from the map, look from general knowledge | yes |
+| 95 | Mahim Fort | rough model; outline from the map, look from general knowledge | yes |
+| 96 | KEM Hospital | rough model; outline from the map, look from general knowledge | yes |
+| 97 | Tata Memorial Hospital | rough model; outline from the map, look from general knowledge | yes |
+| 98 | Five Gardens | rough model; outline from the map, look from general knowledge | yes |
 | 99 | Bandra station | rough model | yes |
-| 100 | Mount Mary Church | rough model; outline from the map, look from general knowledge | not yet |
-| 101 | Bandra Fort | rough model; outline from the map, look from general knowledge | not yet |
-| 102 | Taj Lands End | rough model; outline from the map, look from general knowledge | not yet |
-| 103 | Mannat Bandstand | rough model; outline from the map, look from general knowledge | not yet |
-| 104 | Jio World Drive BKC | rough model; outline from the map, look from general knowledge | not yet |
-| 105 | Bharat Diamond Bourse | rough model; outline from the map, look from general knowledge | ? |
-| 106 | National Stock Exchange | rough model; outline from the map, look from general knowledge | ? |
-| 107 | Mumbai Airport T2 | rough model; the map has no outline of it; size from published figures | ? |
-| 108 | Juhu Beach | rough model; outline from the map, look from general knowledge | ? |
-| 109 | ISKCON Juhu | rough model; outline from the map, look from general knowledge | ? |
-| 110 | Prithvi Theatre | rough model; outline from the map, look from general knowledge | ? |
-| 111 | IIT Bombay Main Building | rough model; outline from the map, look from general knowledge | ? |
-| 112 | Powai Lake | rough model; outline from the map, look from general knowledge | ? |
-| 113 | Film City | rough model; outline from the map, look from general knowledge | ? |
-| 114 | Kanheri Caves | rough model; outline from the map, look from general knowledge | ? |
-| 115 | Global Vipassana Pagoda | rough model; outline from the map, look from general knowledge | ? |
+| 100 | Mount Mary Church | rough model; outline from the map, look from general knowledge | yes |
+| 101 | Bandra Fort | rough model; outline from the map, look from general knowledge | yes |
+| 102 | Taj Lands End | rough model; outline from the map, look from general knowledge | yes |
+| 103 | Mannat Bandstand | rough model; outline from the map, look from general knowledge | yes |
+| 104 | Jio World Drive BKC | rough model; outline from the map, look from general knowledge | yes |
+| 105 | Bharat Diamond Bourse | rough model; outline from the map, look from general knowledge | yes |
+| 106 | National Stock Exchange | rough model; outline from the map, look from general knowledge | yes |
+| 107 | Mumbai Airport T2 | rough model; the map has no outline of it; size from published figures | yes |
+| 108 | Juhu Beach | rough model; outline from the map, look from general knowledge | yes |
+| 109 | ISKCON Juhu | rough model; outline from the map, look from general knowledge | yes |
+| 110 | Prithvi Theatre | rough model; outline from the map, look from general knowledge | yes |
+| 111 | IIT Bombay Main Building | rough model; outline from the map, look from general knowledge | yes |
+| 112 | Powai Lake | rough model; outline from the map, look from general knowledge | yes |
+| 113 | Film City | rough model; outline from the map, look from general knowledge | yes |
+| 114 | Kanheri Caves | rough model; outline from the map, look from general knowledge | yes |
+| 115 | Global Vipassana Pagoda | rough model; outline from the map, look from general knowledge | yes |
 
 Built as well, not among the 115:
 

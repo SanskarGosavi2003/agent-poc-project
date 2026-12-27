@@ -14,7 +14,8 @@ for src,name in((H+'/index.html','malad.html'),(C+'/city.html','city.html')):
     t=t.replace('It needs WebGL and access to cdn.jsdelivr.net.','It needs WebGL.').replace('<title>Malad in 3D</title>','<title>Mumbai in 3D</title>');assert 'cdn.jsdelivr' not in t
     t=panel.apply(hide.apply(t))
     open(O+'/'+name,'w').write(t);A+=t
-open(O+'/index.html','w').write(open(H+'/src/shell.html').read().replace('@@ALT@@',repr(os.environ.get('ALT','https://b.mumbai3d.pages.dev'))))
+import base64;pic=lambda n:'data:image/webp;base64,'+base64.b64encode(open(H+f'/src/fly_{n}.webp','rb').read()).decode()   # the first view as a small still inside the page: there with the first paint
+open(O+'/index.html','w').write(open(H+'/src/shell.html').read().replace('@@FLY_l@@',pic('l')).replace('@@FLY_p@@',pic('p')).replace('@@ALT@@',repr(os.environ.get('ALT','https://b.mumbai3d.pages.dev'))))
 shutil.copy(H+'/src/fly.js',O);subprocess.run([sys.executable,H+'/../mumbai/src/fly.py',O],check=True)   # the flight shown while the city is built
 seen=set()
 def take(p):
