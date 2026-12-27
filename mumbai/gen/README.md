@@ -8,6 +8,9 @@ The city in layers, each built by its own generator from the open map (Overture/
 | `layers/faith.py` | temples, mosques, churches |
 | `layers/works.py` | storage tanks, water towers, masts, helipads, statues, fountains |
 | `layers/pumps.py` | petrol stations |
+| `layers/sites.py` | building sites: frames going up, tower cranes |
+| `layers/civic.py` | hospitals, schools, police and fire stations |
+| `layers/courts.py` | tennis, badminton, basketball and other courts |
 | `run.py` | runs what is out of date, twice each, keeps what the checks accept |
 | `check.py` | the checks, and a self-test that plants faults and demands that each is found |
 | `prove.py` | opens changed areas in a real browser; an area that fails goes back to its last good version |

@@ -6,7 +6,7 @@ from grid import P,CX,CY,HX,HZ
 RAW=os.environ.get('RAW',H+'/../work/raw/');S=os.environ.get('PACKS',H+'/../work/base/');HAND=H+'/../work/hand/'   # base: packs as they come from branch site-data, never changed; hand: hand-made landmarks
 WD=[13,10.5,9.5,8,6,3.6,3.6,3.6,3.6,3.6]
 PRIM=['box','cyl','oct','cone','spire','dome','onion','hip','gab','arch','rarch','parch','rpar','disc','pyr','span','hemi','rod','beam']   # same order as lm/build.cjs
-COL={'building':['class','subtype','height','num_floors','names','geometry'],'infrastructure':['class','height','names','source_tags','geometry'],'land_use':['class','names','geometry'],'place':['basic_category','confidence','names','operating_status','geometry']}
+COL={'building':['class','subtype','height','num_floors','names','geometry'],'infrastructure':['class','height','names','source_tags','geometry'],'land_use':['class','names','source_tags','geometry'],'place':['basic_category','confidence','names','operating_status','geometry']}
 def areas():return sorted(f[:-5] for f in os.listdir(S) if f.endswith('.json'))
 def mid(k):c,r=map(int,k.split('_'));return c*2*HX,-r*2*HZ
 def h01(*a):return int(hashlib.md5(','.join(f'{v:.1f}' if isinstance(v,float) else str(v) for v in a).encode()).hexdigest()[:8],16)/2**32   # the same place always rolls the same dice

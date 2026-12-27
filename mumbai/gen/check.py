@@ -5,7 +5,7 @@ import json,math,copy,os,numpy as np,shapely
 from shapely.geometry import Polygon,LineString,Point,box
 HX,HZ=3866,2056;FULL={'box','hip','gab','pyr','span'};LIM={'items':900,'parts':60000,'set':14000}
 NAMES=['box','cyl','oct','cone','spire','dome','onion','hip','gab','arch','rarch','parch','rpar','disc','pyr','span','hemi','rod','beam'];RAD={'cyl','oct','cone','spire','dome','onion','hemi'}
-SIZE={'temple':(3,45,4,30),'mosque':(3,45,8,32),'church':(3,45,8,45),'storage_tank':(2,70,4,20),'silo':(2,40,4,20),'water_tower':(5,22,14,42),'communication_tower':(1.5,8,26,50),'helipad':(8,32,0,1),'artwork':(1,6,3,9),'fountain':(2,18,1.5,6),'pump':(6,28,4.5,8),'site':(12,48,8,85),'school':(1.5,5,8,12),'hospital':(6,12,3,7),'police':(6,12,3,6),'fire':(6,12,3,6)}   # least and most: across, height above ground
+SIZE={'temple':(3,45,4,30),'mosque':(3,45,8,32),'church':(3,45,8,45),'storage_tank':(2,70,4,20),'silo':(2,40,4,20),'water_tower':(5,22,14,42),'communication_tower':(1.5,8,26,50),'helipad':(8,32,0,1),'artwork':(1,6,3,9),'fountain':(2,18,1.5,6),'pump':(6,28,4.5,8),'site':(12,48,8,85),'court':(8,50,1,5),'school':(1.5,5,8,12),'hospital':(6,12,3,7),'police':(6,12,3,6),'fire':(6,12,3,6)}   # least and most: across, height above ground
 def outline(it):
     """where an item really stands, from its parts below 4.5 m; plus foot, top and what hangs in the air: [(outline, lower edge)]"""
     c,s=math.cos(it['a']),math.sin(it['a']);P=[];lo,hi=9e9,-9e9;air=[];y0=max([p[2]+p[5] for p in it['parts'] if p[2]<-1],default=0)+4.5
