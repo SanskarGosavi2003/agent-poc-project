@@ -55,6 +55,20 @@ def apply(t):
     # lane lines of the concrete main roads: they were there at a fifth of their strength
     g("paint*MAJ)","paint*step(wp.y,cameraPosition.y)*max(MAJ,step(.1,MAJ)*.85))")
     g("g.fillStyle='#b4b3ae';for(const q of[1,2])g.fillRect(w*q/3-.9,0,1.8,h*.26);g.globalAlpha=.6;","g.fillStyle='#dedcd2';for(const q of[1,2])g.fillRect(w*q/3-2.2,0,4.4,h*.4);g.globalAlpha=.85;")
+    # two carriageways side by side get the width that is really between them (they used to lie over each other), and lamps never stand in bunches
+    g("for(const r of RD){const[a,b,k,one,name,co,lf]=r,n=co.length/2,p=[];",r"""{const G=new Map,O=RD.filter(r=>r[2]<4&&r[3]&&r[5].length>3),Y=(r,i,x,z)=>r[6]?r[6][i]:ter(x,z);
+ for(const r of O){const c=r[5];for(let i=0;i<c.length-2;i+=2){const x=c[i]/10,z=c[i+1]/10,X=c[i+2]/10-x,Z=c[i+3]/10-z,l=hypot(X,Z);if(l<.5)continue;const s=[r,x,z,X/l,Z/l,l,Y(r,i/2,x,z)],n=Math.ceil(l/12),S=new Set;for(let q=0;q<=n;q++)S.add(floor((x+X*q/n)/20)+','+floor((z+Z*q/n)/20));for(const q of S)(G.get(q)??G.set(q,[]).get(q)).push(s)}}
+ for(const r of O){const c=r[5],D=[];for(let i=0;i<c.length-2;i+=2){const x=c[i]/10,z=c[i+1]/10,X=c[i+2]/10-x,Z=c[i+3]/10-z,l=hypot(X,Z);if(l<.5)continue;const n=max(1,Math.round(l/12)),y=Y(r,i/2,x,z);for(let q=0;q<n;q++){const a=x+X*(q+.5)/n,b=z+Z*(q+.5)/n,I=floor(a/20),J=floor(b/20);let m=99;for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)for(const s of G.get((I+u)+','+(J+v))??[]){if(s[0]===r||abs(s[6]-y)>2||(s[3]*X+s[4]*Z)/l>-.9)continue;const t=(a-s[1])*s[3]+(b-s[2])*s[4];if(t<-3||t>s[5]+3)continue;m=min(m,abs((a-s[1])*s[4]-(b-s[2])*s[3]))}D.push(m)}}
+  if(D.length){D.sort((a,b)=>a-b);const m=D[D.length>>1],w=(r[7]??WD[r[2]]*10)/10;if(m<w-.3)r.fw=max(min(w,6),m-.4)}}}
+for(const r of RD){const[a,b,k,one,name,co,lf]=r,n=co.length/2,p=[];""")
+    g("r.w=(r[7]??WD[k]*10)/10;","r.w=r.fw??(r[7]??WD[k]*10)/10;")
+    g("ribbon(k<4?DARK(r)?qMaj:qMaB:","ribbon(k<4?r.w<9?DARK(r)?qMj2:qMb2:DARK(r)?qMaj:qMaB:")
+    g("const qMaj=new Quads,","const qMj2=new Quads,qMb2=new Quads,qMaj=new Quads,")
+    g("n=one?(k<3?3:k<4?2:1)","n=one?(k<3?w<5.6?1:w<9?2:3:k<4?w<5.6?1:2:1)")
+    g("const majT=tex(256,256,(g,w,h)=>{","const maj2=tex(256,256,(g,w,h)=>{speck(g,w,h,'#4c5059',['#4a4e57'],10);g.fillStyle='rgba(112,104,92,.3)';g.fillRect(0,0,20,h);g.fillRect(w-20,0,20,h);g.fillStyle='#dedcd2';g.fillRect(w/2-2.6,0,5.2,h*.4);g.globalAlpha=.85;g.fillRect(12,0,4,h);g.fillRect(w-16,0,4,h)}),majT=tex(256,256,(g,w,h)=>{")
+    g("const qDN=new Quads;for(const r of RD)","{const G=new Map,h=lampA.filter(q=>{const I=floor(q[0]/12),J=floor(q[2]/12);for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)for(const o of G.get((I+u)+','+(J+v))??[])if(abs(o[1]-q[1])<4&&hypot(o[0]-q[0],o[2]-q[2])<12)return false;const k=I+','+J;(G.get(k)??G.set(k,[]).get(k)).push(q);return true});lampA.length=0;for(const q of h)lampA.push(q)}const qDN=new Quads;for(const r of RD)")
+    i=t.index("qMaj.mesh((m=>{");j=t.index(".castShadow=true;",t.index("qMaB.mesh("))+len(".castShadow=true;");s=t[i:j]
+    t=t[:j]+s.replace('qMaj','qMj2').replace('qMaB','qMb2').replace('majT','maj2')+t[j:]
     g("PK.length=0;PK.push(...h);","PK.length=0;for(const p of h)PK.push(p);")   # over 100000 in the largest areas: too many to spread
     # the traffic round the car goes along into the next area
     g("hour,car:pc.car,col:pc.col,","hour,cars:giveCars(o[0]*2*PX,o[1]*2*PZ),car:pc.car,col:pc.col,")
