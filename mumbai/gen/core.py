@@ -44,6 +44,7 @@ class Area:
         s.rd=[(shapely.LineString(np.array(r[5],float).reshape(-1,2)/10),(r[7] if len(r)>7 and r[7] else WD[r[2]]*10)/20,r[2]) for r in q['roads.json'] if len(r[5])>3];s.rg=[a.buffer(w) for a,w,_ in s.rd];s.rt=shapely.STRtree(s.rg)
         s.rails=shapely.STRtree([shapely.LineString(np.array(r[2],float).reshape(-1,2)/10).buffer(2.6) for r in b['rails'] if len(r[2])>3 and not r[3]<0])
         s.wt=shapely.STRtree([poly(w) for w in b['water'] if len(w)>5]);s.pl=shapely.STRtree([poly(c) for _,c in b.get('plat',[])])
+        s.sg=[(p[4][0]/10,p[4][1]/10,p[4][3]/10) for p in q['places.json'] if len(p)>4 and isinstance(p[4],list)]+[(p[1]/10,p[2]/10,p[4]/10) for p in q['extra.json']['names']];s.st=shapely.STRtree(shapely.points([v[:2] for v in s.sg])) if s.sg else None          # name boards on fronts
         _,n,m=b['grid'];s.T=ground(np.array(b['terrain'],float).reshape(m,n)/10);f=f'{HAND}{k}.json';s.hand=json.load(open(f)) if os.path.exists(f) else {'hide':[],'g':[]}
         s.hb=[shapely.box(*x[:4]) for x in s.hand['hide']]+[shapely.Point(g[0],g[1]).buffer(18) for g in s.hand['g']];s.ht=shapely.STRtree(s.hb);s.taken=[];s.wl=shapely.STRtree([shapely.LineString(np.array(c,float).reshape(-1,2)/10) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3]);s.gates=[(g[0]/10,g[1]/10) for f in('site.json','extra.json') for g in q[f].get('gates',[])];s.plots=[[(c[i]/10,c[i+1]/10) for i in range(0,len(c)-1,2)] for _,_,c,*_ in q['land.json'].get('plots',[])]
     def ter(s,x,z):

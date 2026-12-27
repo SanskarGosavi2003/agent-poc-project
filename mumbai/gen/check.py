@@ -26,6 +26,7 @@ class World:
         q=json.load(open(f'{PACK}{k}.json'));w.k=k;w.B=q['buildings.json'];b=q['base.json'];pt=lambda c:[(c[i]/10,c[i+1]/10) for i in range(0,len(c)-1,2)]
         WD=[13,10.5,9.5,8,6,3.6,3.6];w.lines=[(LineString(pt(r[5])),(r[7]/20 if len(r)>7 and r[7] else WD[min(r[2],6)]/2)) for r in q['roads.json'] if len(r[5])>3];w.lt=shapely.STRtree([a for a,_ in w.lines])
         w.rail=shapely.STRtree([LineString(pt(r[2])) for r in b['rails'] if len(r[2])>3 and r[3]>=0]);w.water=shapely.STRtree([Polygon(pt(c)).buffer(0) for c in b['water'] if len(c)>5]);w.trees=q['trees.json'];w.wy=b.get('waterY') or [];w.plat=shapely.STRtree([Polygon(pt(c)).buffer(0) for _,c in b.get('plat',[])])
+        w.signs=[LineString([(p[4][0]/10-math.cos(p[4][2]/100)*p[4][3]/20,p[4][1]/10+math.sin(p[4][2]/100)*p[4][3]/20),(p[4][0]/10+math.cos(p[4][2]/100)*p[4][3]/20,p[4][1]/10-math.sin(p[4][2]/100)*p[4][3]/20)]) for p in q['places.json']+[[0,0,0,0,n[1:5]] for n in q['extra.json']['names']] if len(p)>4 and isinstance(p[4],list)];w.sn=shapely.STRtree(w.signs)
         w.bp=[Polygon(pt(x[5])).buffer(0) if len(x[5])>5 else Point(9e6,9e6) for x in w.B];w.bt=shapely.STRtree(w.bp);g,n,m=b['grid'];w.g=g;w.T=_smooth(np.array(b['terrain'],float).reshape(m,n)*.1)
         f=f'{HAND}{k}.json';h=json.load(open(f)) if os.path.exists(f) else {'g':[],'hide':[]};w.hand=[box(*x[:4]) for x in h['hide']]+[Point(x[0],x[1]).buffer(12) for x in h['g']];w.hn=shapely.STRtree(w.hand);w.yard=shapely.STRtree([LineString(pt(c)) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3]);w.fence=[LineString(pt(c)) for _,_,c,*_ in q['land.json'].get('plots',[]) if len(c)>3]
     def y(w,x,z):
@@ -42,6 +43,63 @@ def looks(R,B):
         elif not 0<=b<=.8:bad[i]='balcony'
         elif not .12<=q<=.38:bad[i]='window'
     return bad
+def footed(w,L,P,things=(),walls=()):
+    """steps and entrances, judged from their finished boxes: [(layer, 'f'+number, what)]"""
+    F=[];R=[];K=[];tr=shapely.STRtree(list(things));wl=shapely.STRtree([shapely.LineString(list(zip(r[::2],r[1::2]))) for q in walls for r in q['runs'] if len(r)>3])
+    for q,p in enumerate(P):
+        f=lambda t:F.append((L,f'f{q}',f"{p.get('t')} step of building {p.get('i')}: {t}"));B=p.get('b') or []
+        if not isinstance(p.get('i'),int) or not 0<=p['i']<len(w.B):f('no such building');continue
+        if not B or len(B)>9 or any(len(b)!=8 or not all(isinstance(v,(int,float)) and math.isfinite(v) for v in b[:7]) or min(b[3:6])<=0 or not(isinstance(b[7],str) and len(b[7])==7) for b in B):f('broken numbers');continue
+        O=[]
+        for x,z,y,W,h,d,a,_ in B:
+            c,s=math.cos(math.radians(a)),math.sin(math.radians(a));O.append(Polygon([(x+e*W/2*c+g*d/2*s,z-e*W/2*s+g*d/2*c) for e,g in((-1,-1),(1,-1),(1,1),(-1,1))]))
+        G=shapely.union_all(O);x0,z0,x1,z1=G.bounds;own=w.bp[p['i']]
+        if x0<-HX or x1>HX or z0<-HZ or z1>HZ:f('reaches over the edge');continue
+        if max(x1-x0,z1-z0)>14 or max(b[2]+b[4] for b in B)>5.5:f('broken numbers: far too big');continue
+        if own.distance(G)>.25 or own.intersection(G).area>.6*G.area:f('away from its building');continue
+        for i in w.lt.query(G.buffer(8)):
+            l,r=w.lines[i]
+            if l.distance(G)<r+.05:f('in a street');break
+        if any(w.rail.geometries[i].distance(G)<2.2 for i in w.rail.query(G.buffer(3))):f('on the railway')
+        if any(w.bp[i].intersection(G).area>.12 for i in w.bt.query(G) if i!=p['i']):f('runs into another building')
+        if any(w.yard.geometries[i].intersection(G).length>.4 for i in w.yard.query(G)) or any(wl.geometries[i].intersection(G).length>.2 for i in wl.query(G)):f('runs into a compound wall')
+        if any(w.water.geometries[i].intersection(G).area>.3 for i in w.water.query(G)) or any(w.plat.geometries[i].intersects(G) for i in w.plat.query(G)) or any(w.hand[i].intersects(G) for i in w.hn.query(G)):f('no such place for it: water, platform or landmark')
+        if p.get('t')=='door' and any(w.signs[i].intersection(G).length>.25 for i in w.sn.query(G)):f('covers a name board')
+        if any(tr.geometries[i].intersection(G).area>.2 for i in tr.query(G)):f('runs into a generated thing')
+        for (x,z,y,W,h,d,a,_),o in zip(B,O):
+            if y>0:continue
+            g0=w.y(x,z);e=[w.y(*c)-g0 for c in list(o.exterior.coords)[:4]]
+            if min(e)<y-.02:f('floats over the ground');break
+            if max(e)>y+h+.03:f('sunk into the ground');break
+            if y+h-min(e)>1.6:f('floats: more than 1.6 m high');break
+        R.append(G);K.append((q,p['i']))
+    T=shapely.STRtree(R)
+    if R:
+        a,b=T.query(R,'intersects')
+        for i,j in zip(a.tolist(),b.tolist()):
+            if j<i and R[i].intersection(R[j]).area>.25:F.append((L,f'f{K[i][0]}',f'step of building {K[i][1]}: runs into another step'))
+    if len(P)>16000:F.append((L,None,f'{len(P)} steps and entrances in one area'))
+    return F
+def foottest(w,P):
+    """planted faults for the steps: the sorts that were not found"""
+    p=next((p for p in P if p['t']=='door'),None) or (P[0] if P else None)
+    if p is None:return []
+    rd=max((l for l,_ in w.lines if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(l)),key=lambda l:l.length).interpolate(.5,normalized=True);big=max((i for i,g in enumerate(w.bp) if i!=p['i'] and box(-HX+99,-HZ+99,HX-99,HZ-99).contains(g)),key=lambda i:w.bp[i].area);m=w.bp[big].representative_point();miss=[]
+    near=min((i for i,g in enumerate(w.bp) if g.area>1),key=lambda i:w.bp[i].distance(rd))
+    def go(n,say,fn):
+        o=copy.deepcopy(p);b=o['b'];fn(o,b)
+        if not any(say in f[2] for f in footed(w,'feet',[o])):miss.append('step '+n)
+    def to(x,z):return lambda o,b:[(c.__setitem__(0,c[0]+x-b0[0]),c.__setitem__(1,c[1]+z-b0[1])) for b0 in[list(b[0])] for c in b]
+    def bridge(o,b):          # one long plate from the nearest house to the middle of the road
+        q=shapely.shortest_line(w.bp[near],rd);(x0,z0),(x1,z1)=q.coords[0],q.coords[1];l=max(.5,q.length);b[:]=[[(x0+x1)/2,(z0+z1)/2,-.6,min(l,13),.8,.6,math.degrees(math.atan2(-(z1-z0),x1-x0)),'#888888']];o['i']=near
+        if l>13:b[0][0],b[0][1]=x1,z1;w.bp[near],b_=box(x1-.4,z1-.4,x1+.4,z1+.4).buffer(0),w.bp[near];o['_']=b_
+    keep=w.bp[near];go('in a street','in a street',bridge);w.bp[near]=keep
+    go('away from its house','away from',to(m.x-0,m.y-0));go('in another house','another building',lambda o,b:b.append([m.x,m.y,-.6,2,1,2,0,'#888888']) if w.bp[big].distance(w.bp[p['i']])<9 else (o.__setitem__('i',near),b.__setitem__(slice(None),[[p['b'][0][0],p['b'][0][1],-.6,3,1,3,0,'#888888']]),w.bp.__setitem__(near,box(p['b'][0][0]-9,p['b'][0][1]-9,p['b'][0][0]-1.4,p['b'][0][1]+9))));w.bp[near]=keep
+    go('floating','floats',lambda o,b:b[0].__setitem__(2,-.0) or b[0].__setitem__(4,2.5));go('sunk','sunk',lambda o,b:b[0].__setitem__(2,-3) or b[0].__setitem__(4,.5));go('broken number','broken',lambda o,b:b[0].__setitem__(3,float('nan')));go('without a house','no such',lambda o,b:o.__setitem__('i',10**7))
+    s=next((s for s in w.signs if max(abs(s.centroid.x)-HX,abs(s.centroid.y)-HZ)<-9),None)
+    if s is not None and p['t']=='door':go('before a name board','name board',lambda o,b:(to(s.centroid.x,s.centroid.y)(o,b),o.__setitem__('i',min(range(len(w.bp)),key=lambda i:w.bp[i].distance(s.centroid)))))
+    if not any('another step' in f[2] for f in footed(w,'feet',[p,copy.deepcopy(p)])):miss.append('step twice')
+    return miss
 def walled(w,L,W,S,seen):
     """compound walls: [(layer, 'w'+number, what)]"""
     F=[];T=shapely.STRtree(S);ok=[];things=shapely.STRtree([g for g,_ in seen]);tot=0
@@ -138,13 +196,16 @@ def faults(w,out,src):
             if T is None or T.geometries[T.nearest(G)].distance(G)>(125 if it['kind']=='boat' else 66 if it['kind'] in('hospital','police','fire','school') else 46):f('nothing of the sort on the map here')
     for L,o in out.items():F+=[(L,f'l{i}',f'front of building {i}: {t}') for i,t in looks(o.get('look') or {},w.B).items()]
     for L,o in out.items():F+=walled(w,L,o.get('walls') or [],src.get(L) or [],seen)
+    for L,o in out.items():
+        if o.get('feet'):F+=footed(w,L,o['feet'],[g for g,_ in seen],[q for v in out.values() for q in v.get('walls') or []])
     if parts>LIM['parts']:F.append(('*',None,f'{parts} parts, at most {LIM["parts"]}'))
     return F
 WHY={'in a street':['in a street'],'over the edge':['over the edge'],'broken number':['broken numbers'],'floating':['floats','no foot'],'too big':['odd size'],'twice':['another generated thing'],'wrong building gone':['not there'],'building that is not there':['does not exist'],'raised':['nothing can drive on'],'on stilts':['than the ground needs'],'no shape':['without shape'],'arm over the edge':['over the edge up'],'invented':['nothing of the sort'],'wild height':['height 330'],'unknown building':['does not exist'],'left on a building':['runs into a building'],'in the water':['in the water'],'tree on land felled':['stand on land'],'boat on land':['aground'],'boat under the sea':['wrong height'],'through a wall':['wall runs through']}
 def selftest(w,out,src):
     """returns the sorts of planted faults that were not found"""
+    P=out.get('feet',{}).get('feet') or [];more=foottest(w,P);out={L:o for L,o in out.items() if L!='feet'}
     base=faults(w,out,src);L=next((l for l,o in out.items() if len(o['items'])>1),None)
-    if L is None:return None
+    if L is None:return more or None
     p=max((q for q in w.lines if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(q[0].interpolate(.5,normalized=True))),key=lambda q:q[0].length)[0].interpolate(.5,normalized=True);wa=next((g for g in w.water.geometries if g.area>4000 and box(-HX+99,-HZ+99,HX-99,HZ-99).contains(g.representative_point())),None)
     def M(n,fn):
         o=copy.deepcopy(out);it=o[L]['items'][0];fn(o,it);b=set(base);new=[f[2] for f in faults(w,o,src) if f not in b];return any(y in m for m in new for y in WHY[n])
@@ -176,4 +237,4 @@ def selftest(w,out,src):
     for n,fn in T.items():
         if not M(n,fn):miss.append(n)
         src[L]=keep
-    return miss
+    return miss+more

@@ -30,6 +30,12 @@ for f in sorted(os.listdir(H+'base')):
                 w=q['buildings.json'][int(i)]
                 while len(w)<8:w.append(0)
                 w[8:]=[[min(255,max(1,round((a-2)*40))),min(255,max(1,round((b-1.4)*40))) if b else 0,round(c*200),round(d*500)]]
+    if os.path.exists(g):          # steps and entrances; a tree standing in one goes
+        D={}
+        for o in json.load(open(g)).values():
+            for p in o.get('feet',()):
+                q['match.json']['x']+=[['box',*b] for b in p['b']];b=p['b'][0];D.setdefault((int(b[0]//20),int(b[1]//20)),[]).append((b[0],b[1],math.cos(math.radians(b[6])),math.sin(math.radians(b[6])),b[3]/2+.4,b[5]/2+.6))
+        if D:L=len(q['trees.json']);q['trees.json']=[v for v in q['trees.json'] if not any(abs((v[0]/10-x)*c-(v[1]/10-z)*s)<a and abs((v[0]/10-x)*s+(v[1]/10-z)*c)<b for i in(-1,0,1) for j in(-1,0,1) for x,z,c,s,a,b in D.get((int(v[0]/10//20)+i,int(v[1]/10//20)+j),()))];cl+=L-len(q['trees.json'])
     if os.path.exists(g):          # new compound walls and their gates
         W=[w for o in json.load(open(g)).values() for w in o.get('walls',())];SG={}
         for w in W:
