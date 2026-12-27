@@ -4,7 +4,7 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 
 ## The 115 places, in order of work
 
-**10 photo-matched, 6 rough models, 99 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
+**14 photo-matched, 7 rough models, 94 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
 
 | # | Place | Status | Live |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 2 | Taj Mahal Palace | **photo-matched**; sea front done; back and 1973 tower rough | yes |
 | 3 | Chhatrapati Shivaji Maharaj Terminus | **photo-matched**; outer long sides and back estimated | yes |
 | 4 | BMC Headquarters | **photo-matched**; north end mirrored, courtyard side plain | yes |
-| 5 | Flora Fountain | **photo-matched**; back sides and the garden's far side estimated | not yet |
+| 5 | Flora Fountain | **photo-matched**; back sides and the garden's far side estimated | yes |
 | 6 | Bombay High Court | **photo-matched**; Maidan side; north half mirrored, back and courts estimated | yes |
 | 7 | Rajabai Clock Tower | **photo-matched**; tower above 24 m; foot and library estimated | yes |
 | 8 | University of Mumbai Fort | rough model | yes |
@@ -21,11 +21,11 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 11 | Eros Cinema | basic | yes |
 | 12 | Oval Maidan | basic | yes |
 | 13 | Azad Maidan | basic | yes |
-| 14 | Prince of Wales Museum (CSMVS) | **photo-matched**; great dome height and the back estimated | not yet |
+| 14 | Prince of Wales Museum (CSMVS) | **photo-matched**; great dome height and the back estimated | yes |
 | 15 | Jehangir Art Gallery | basic | yes |
 | 16 | Regal Cinema | **photo-matched**; back plain | yes |
 | 17 | National Gallery of Modern Art | basic | yes |
-| 18 | Asiatic Library Town Hall | **photo-matched**; sides and back estimated | not yet |
+| 18 | Asiatic Library Town Hall | **photo-matched**; sides and back estimated | yes |
 | 19 | Horniman Circle | basic | yes |
 | 20 | Reserve Bank of India | basic | yes |
 | 21 | Bombay Stock Exchange | basic | yes |
@@ -34,11 +34,11 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 24 | Mumbai Mint | basic | yes |
 | 25 | General Post Office | basic | yes |
 | 26 | Ballard Estate Port Trust | basic | yes |
-| 27 | Elphinstone College | basic | yes |
-| 28 | David Sassoon Library | basic | yes |
-| 29 | Army Navy Building | basic | yes |
-| 30 | Esplanade Mansion | basic | yes |
-| 31 | Kala Ghoda | basic | yes |
+| 27 | Elphinstone College | **photo-matched**; ground floor behind the trees, sides and back estimated | not yet |
+| 28 | David Sassoon Library | **photo-matched**; sides and back estimated | not yet |
+| 29 | Army Navy Building | **photo-matched**; sides and back estimated | not yet |
+| 30 | Esplanade Mansion | **photo-matched**; as it stands now, in scaffolding; sides estimated | not yet |
+| 31 | Kala Ghoda | rough model; horse statue estimated | not yet |
 | 32 | Leopold Cafe | basic | yes |
 | 33 | Colaba Causeway Cusrow Baug | basic | yes |
 | 34 | Afghan Church | basic | yes |

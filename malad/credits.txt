@@ -174,3 +174,11 @@ PM_1: https://www.mapillary.com/app/?pKey=1590159221606647
 CSMVS museum: street photos on Mapillary, CC BY-SA 4.0; outline and garden paths from OpenStreetMap contributors, ODbL
 ruslan_fat: https://www.mapillary.com/app/?pKey=1676666047290897
 ruslan_fat: https://www.mapillary.com/app/?pKey=2388270171923006
+
+Kala Ghoda row (Army and Navy Building, David Sassoon Library, Elphinstone College, Esplanade Mansion): street photos on Mapillary, CC BY-SA 4.0; outlines from OpenStreetMap contributors, ODbL
+UN_G8_b: https://www.mapillary.com/app/?pKey=808068288934190
+UN_G8_b: https://www.mapillary.com/app/?pKey=3737247326405560
+UN_G9a: https://www.mapillary.com/app/?pKey=1372445241043508
+UN_G6b: https://www.mapillary.com/app/?pKey=1200617108669467
+UN_G6b: https://www.mapillary.com/app/?pKey=3776748742626198
+UN_G7a: https://www.mapillary.com/app/?pKey=851697891163559

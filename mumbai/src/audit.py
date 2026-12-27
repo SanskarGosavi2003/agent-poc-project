@@ -8,6 +8,11 @@ M={
 'Chhatrapati Shivaji Maharaj Terminus':('Chhatrapati Shivaji Maharaj Terminus','P','outer long sides and back estimated'),
 'BMC Headquarters':('BMC Headquarters','P','north end mirrored, courtyard side plain'),
 'Regal Cinema':('Regal Cinema','P','back plain'),
+'Army Navy Building':('Army and Navy Building','P','sides and back estimated'),
+'David Sassoon Library':('David Sassoon Library','P','sides and back estimated'),
+'Elphinstone College':('Elphinstone College','P','ground floor behind the trees, sides and back estimated'),
+'Esplanade Mansion':('Esplanade Mansion','P','as it stands now, in scaffolding; sides estimated'),
+'Kala Ghoda':('Kala Ghoda','R','horse statue estimated'),
 'Flora Fountain':('Flora Fountain','P','back sides and the garden\'s far side estimated'),
 'Bombay High Court':('Bombay High Court','P','Maidan side; north half mirrored, back and courts estimated'),
 'Rajabai Clock Tower':('Rajabai Clock Tower and University Library','P','tower above 24 m; foot and library estimated'),
@@ -38,9 +43,9 @@ if '--offline' not in sys.argv:
         except Exception as e:print('site not read for',k,e);continue
         cut=[(m.start(),m[1]) for m in re.finditer(r"name\('([^']+)'\)",t)]
         for i,(a,n) in enumerate(cut):
-            body=t[a:cut[i+1][0] if i+1<len(cut) else None];c=re.search(r'FR\((-?[\d.]+),(-?[\d.]+)',body) or re.search(r'X=(-?[\d.]+),Z=(-?[\d.]+)',body)
+            body=t[a:cut[i+1][0] if i+1<len(cut) else None];c=re.search(r'FR\((-?[\d.]+),(-?[\d.]+)',body) or re.search(r'X=(-?[\d.]+),Z=(-?[\d.]+)',body) or re.search(r'kit\(((-?[\d.]+))',body)
             if not c:live[n]='?';continue
-            z=(round(float(c[1]),1),round(float(c[2]),1));h=[v for q,v in here.items() if q[:2]==z];s=[v for q,v in site.items() if q[:2]==z]
+            z=(-1491 if c[1]==c[2] else round(float(c[1]),1),round(float(c[2]),1));h=[v for q,v in here.items() if q[:2]==z];s=[v for q,v in site.items() if q[:2]==z]   # kit(Z): the Kala Ghoda row, all on x -1491
             live[n]='yes' if h and h==s else 'older version' if n in json.dumps(t) and s else 'not yet'
 KIND={'P':'**photo-matched**','R':'rough model'}
 def cell(k):
