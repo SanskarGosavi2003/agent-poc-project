@@ -1,7 +1,8 @@
 # From open photos to measured 3D points of a place (mumbai/gen/photo/solve.py). A test: it changes nothing on the site.
 name: Photo to 3D
+# PAUSED at the user's word on 27 Dec 2026: runs only when started by hand. To resume, put these lines back under "on:"
+#    push: { branches: [main], paths: ['mumbai/gen/photo/**', '.github/workflows/photo3d.yml'] }
 on:
-  push: { branches: [main], paths: ['mumbai/gen/photo/**', '.github/workflows/photo3d.yml'] }
   workflow_dispatch: {}
 permissions: { contents: read }
 concurrency: { group: photo3d, cancel-in-progress: true }

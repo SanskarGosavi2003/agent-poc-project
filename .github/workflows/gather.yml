@@ -1,9 +1,10 @@
 # Every day: what the open world knows about how the places look (mumbai/gen/gather.py) -> branch site-data, folder f.
 # Street photos need the secret MAPILLARY_TOKEN (a free client token); without it the rest is gathered and the known street photos stay.
 name: Gather
+# PAUSED at the user's word on 27 Dec 2026: runs only when started by hand. To resume, put these lines back under "on:"
+#    schedule: [{ cron: '41 17 * * *' }]
+#    push: { branches: [main], paths: ['mumbai/gen/gather.py', '.github/workflows/gather.yml'] }
 on:
-  schedule: [{ cron: '41 17 * * *' }]
-  push: { branches: [main], paths: ['mumbai/gen/gather.py', '.github/workflows/gather.yml'] }
   workflow_dispatch: {}
 permissions: { contents: write, actions: write }
 concurrency: { group: gather, cancel-in-progress: false }
