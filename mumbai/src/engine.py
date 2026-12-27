@@ -133,5 +133,5 @@ a=" for(const[X,Z,A,u,y,v,w,h,bg,fg,tx]of D.signs)";assert s.count(a)==1;s=s.rep
 """+a)
 open(O+'city.html','w').write(s)
 # 9. a strip of the neighbours in full detail round every area
-import wide;s=wide.apply(open(O+'city.html').read());open(O+'city.html','w').write(s)
+import wide,recipe;s=recipe.apply(wide.apply(open(O+'city.html').read()));open(O+'city.html','w').write(s)
 s=open(O+'city.html').read();open(W2+'chk.mjs','w').write(s[s.index('<script type="module">')+22:s.rindex('</script>')]);print(subprocess.run(['node','--check',W2+'chk.mjs'],capture_output=True,text=True).stderr[:900] or 'syntax ok')
