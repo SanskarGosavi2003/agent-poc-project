@@ -27,3 +27,8 @@ The approved list. A fetcher may use nothing that is not on it. Checked live on 
 | BMC map server, OpenCity, DataMeet | plots, wards | to be checked | refused the connection from here |
 
 Never: Google Maps and Street View, Apple Maps, Bing or Esri pictures. Their terms do not allow building models from them.
+
+## Tried and not used
+
+- **Wall colours from street photos** (`photo/colour.py`, 27 Dec 2026): the wall is found in the picture, but on 25 test buildings in Malad with a known colour it is off by 149 of 441, while one average colour for all is off by 39. The photos are mostly taken on foot: trees, pillars, lorries and dusk in front of the wall. It goes into no builder until `colour.py exam` beats the average.
+- **Photo to 3D** (`photo/solve.py`): Mount Mary 2 of 30 photos placed, CSMT no photo handed out by Commons.
