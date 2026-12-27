@@ -68,11 +68,3 @@ None.
 | 1_1 | 3 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 2_-1 | 11 | 5 | 1 | 0 | 4 | 3 | 0 | 7 | 0 |
 | 2_0 | 101 | 25 | 19 | 5 | 5 | 95 | 9 | 10 | 2685 |
-
-## Taken out in the browser
-
-- 2_0 boat: seabed at 7.6 at -1418,-448
-- 2_0 boat: seabed at 7.4 at -1380,-449
-- 2_0 boat: seabed at 7.4 at -1346,-437
-- 2_0 boat: seabed at 7.5 at -1372,-435
-- 2_0 boat: seabed at 7.8 at -1356,-392
