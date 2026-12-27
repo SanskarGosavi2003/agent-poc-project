@@ -1,13 +1,59 @@
-"""faith: temples, mosques and churches of the quarters, each with the shape that tells it from afar, on the outline of its own building."""
+"""faith: temples, mosques, churches, gurdwaras, Jain and Buddhist temples, fire temples and synagogues of the quarters, each with the shape that tells it from afar, on the outline of its own building."""
 import math,re,shapely
 from core import Fr,item,h01
+NAME=[('gurdwara',r'gurudwara|gurdwara|guru nanak|singh sabha|khalsa sabha|sachkh?and darbar'),('jain',r'derasar|deshsar|\bjain\b|sthanak'),('buddhist',r'buddh|soka gakkai'),('agiary',r'agiary|agiyari|agyari|atash'),('synagogue',r'synagogue'),
+ ('mosque',r'masjid|mosque|dargah|madras+a|jamat ?khana|eidgah'),('church',r'church|cathedral|chapel|our lady|\bst\.? '),('temple',r'mandir|temple|devasthan|ganesh|hanuman|shiv\b|sai baba|\bmata\b')]
+CLASS={'mosque':'mosque','muslim_place_of_worship':'mosque','church':'church','chapel':'church','cathedral':'church','christian_place_of_worship':'church','buddhist_place_of_worship':'buddhist','jewish_place_of_worship':'synagogue','temple':'temple','hindu_place_of_worship':'temple'}
 def sort(q):
-    n=q['name'].lower();c=q.get('class') or q.get('basic_category') or ''
-    if re.search(r'masjid|mosque|dargah|madras+a|jamat ?khana|eidgah',n) or c in('mosque','muslim_place_of_worship'):return 'mosque'
-    if re.search(r'church|cathedral|chapel|our lady|\bst\.? ',n) or c in('church','chapel','cathedral','christian_place_of_worship'):return 'church'
-    if re.search(r'gurudwara|gurdwara|agiary|atash|synagogue|vihar|buddh|derasar|jain',n) or c in('buddhist_place_of_worship','jewish_place_of_worship'):return 'other'
-    if re.search(r'mandir|temple|devasthan|ganesh|hanuman|shiv\b|sai baba|\bmata\b',n) or c in('temple','hindu_place_of_worship'):return 'temple'
-    return None
+    """by its name first, then by what the map calls it"""
+    n=q['name'].lower()
+    if 'chabad' in n:return None          # rooms in an ordinary house
+    return next((k for k,r in NAME if re.search(r,n)),None) or CLASS.get(q.get('class') or q.get('basic_category') or '')
+def hall(f,w,d,h,c,tr,base='#a59c8d'):
+    f.put('box',0,-1.8,0,w,2.3,d,base);f.put('box',0,.5,0,w-.8,h,d-.8,c);f.put('box',0,h+.4,0,w-.3,.35,d-.3,tr)
+def openings(f,w,d,h,fr,dk,k='arch',s=3):
+    """a door in the middle of the front, windows beside it and along the sides"""
+    V=d/2-.4;g={'arch':('rarch','arch'),'parch':('rpar','parch')}[k]
+    f.put(g[0],0,.5,V,2,min(3,h*.8),.3,fr);f.put(g[1],0,.5,V+.1,2,min(3,h*.8),1,dk)
+    for u in range(1,int((w/2-1.8)//s)+1):
+        for e in(-1,1):f.put(g[0],e*(u*s-.1),1.3,V,1.2,h*.55,.25,fr);f.put(g[1],e*(u*s-.1),1.3,V+.1,1.2,h*.55,1,dk)
+    n=max(1,round((d-2)/3.4))
+    for i in range(n):
+        v=((i+.5)/n-.5)*(d-2)
+        for e in(-1,1):f.put(g[0],e*(w/2-.4),1.3,v,1.2,h*.55,.25,fr,e*math.pi/2);f.put(g[1],e*(w/2-.3),1.3,v,1.2,h*.55,1,dk,e*math.pi/2)
+def gurdwara(f,w,d,t):
+    c='#f4f2ea';g='#d9a93a' if t>.35 else '#f7f5ee';h=5.5+t*2.5;R=min(w,d)*.21;y=h+.75
+    hall(f,w,d,h,c,'#e2c98a','#c9c2b4');openings(f,w,d,h,'#e2c98a','#38485c','parch')
+    f.put('oct',0,y,0,R*1.1,R*.55,R*1.1,c);f.put('onion',0,y+R*.55,0,R*1.12,R*1.75,R*1.12,g);f.put('cyl',0,y+R*2.2,0,.06,1.2,.06,'#d2a63a')
+    r=min(.9,w*.08)
+    for a in(-1,1):
+        for b in(-1,1):f.put('oct',a*(w/2-r-.4),y,b*(d/2-r-.4),r,1.5,r,c);f.put('onion',a*(w/2-r-.4),y+1.5,b*(d/2-r-.4),r*1.25,r*1.9,r*1.25,g)
+    u=w/2-r*2-1.2;v=d/2-.8;f.put('cyl',u,y,v,.09,7.5,.09,'#e8871e');f.put('box',u-.75,y+5.9,v,1.4,1.1,.05,'#e8871e')      # the Nishan Sahib, seen from afar
+def jain(f,w,d,t):
+    c=['#f3f0e8','#ece4d6','#f6f4ef'][int(t*3)];tr='#d9cdb8';h=3.8+t*1.2;hall(f,w,d,h,c,tr,'#d8d0c2');openings(f,w,d,h,tr,'#4a3b30',s=2.6);y=h+.75
+    for u,v,s in((0,-d*.18,min(w*.4,d*.42,5.5)),(-w*.32,-d*.18,min(w*.22,d*.3,3)),(w*.32,-d*.18,min(w*.22,d*.3,3))):       # three marble spires in a row, a dome before them
+        H=s*2+1.6
+        for i in range(6):
+            q=i/6;a=s*(1-q*q*.5-q*.28);f.put('box',u,y+H*q*.86,v,a,H*.86/6+.05,a,c);f.put('box',u,y+H*q*.86,v,a*1.08,.14,a*1.08,tr)
+        f.put('cyl',u,y+H*.86,v,s*.2,H*.05,s*.2,tr);f.put('cone',u,y+H*.91,v,s*.08,H*.13,s*.08,'#d2a63a')
+    f.put('cyl',.6,y,-d*.18,.04,min(w*.4,d*.42,5.5)*2+3.4,.04,'#8b8f8c');R=min(w*.22,d*.17);f.put('oct',0,y,d*.24,R*1.08,.5,R*1.08,tr);f.put('hemi',0,y+.5,d*.24,R,R*.8,R,c)
+    for e in(-1,1):f.put('cyl',e*1.5,.5,d/2-.3,.2,h-.2,.2,tr)
+def buddhist(f,w,d,t):
+    c='#f4f0e2';h=4+t*1.4;y=h+.75;R=min(w,d)*.27;hall(f,w,d,h,c,'#2f5fa8');openings(f,w,d,h,'#d9a93a','#3a2f2a')
+    f.put('cyl',0,y,0,R*1.12,R*.28,R*1.12,'#e9dfc6');f.put('hemi',0,y+R*.28,0,R,R*.95,R,'#fbfaf4');f.put('box',0,y+R*1.18,0,R*.5,R*.28,R*.5,'#d9a93a');f.put('cone',0,y+R*1.46,0,R*.17,R*.75,R*.17,'#d9a93a')
+    u=w/2-.9;v=d/2-.9;f.put('cyl',u,y,v,.05,4.6,.05,'#d7d9da')
+    for i,k in enumerate(('#2f5fa8','#f1c232','#c8202c','#f4f4f0','#e8871e')):f.put('box',u-.17-i*.3,y+3.5,v,.3,1,.05,k)
+def agiary(f,w,d,t):
+    c=['#e4dccb','#cfc6b4','#e9e2d0'][int(t*3)];tr='#b9ab90';h=6+t*1.5;hall(f,w,d,h,c,tr,'#8f8779');f.put('box',0,h+.7,d/2-.7,w-.6,.9,.4,c)
+    n=4 if w>9 else 2;s=min(2.6,(w-1.6)/(n-.001));V=d/2-.25
+    for i in range(n):
+        u=(i-(n-1)/2)*s*(1.12 if n==4 else 1.5);f.put('cyl',u,.5,V,.28,h-1,.28,c);f.put('box',u,h-.6,V,.9,.5,.5,tr);f.put('box',u,.5,V,.75,.4,.5,tr)
+    f.put('arch',0,.5,d/2-.32,1.6,3,1,'#2f2a26');f.put('disc',0,h+1,d/2-.45,.5,.5,.12,'#d2a63a');f.put('box',0,h+1,d/2-.45,min(4,w*.4),.28,.14,'#d2a63a')  # the winged figure over the door, as a plain sign
+    for e in(-1,1):f.put('box',e*(w/2-.7),h+.7,d/2-.7,.9,1.5,.9,tr);f.put('hemi',e*(w/2-.7),h+2.2,d/2-.7,.4,.5,.4,tr)
+def synagogue(f,w,d,t):
+    c=['#7fa9c4','#e8dfc8','#a9c3d1'][int(t*3)];tr='#f4f1e6';h=7+t*2;hall(f,w,d,h,c,tr);openings(f,w,d,h,tr,'#33505e')
+    f.put('gab',0,h+.7,0,w-.4,w*.24,d-.6,'#8d6a55');f.put('gab',0,h+.7,d/2-.7,w-.6,w*.28,.3,tr);f.put('disc',0,h-.9,d/2-.35,.95,.95,.2,tr);f.put('disc',0,h-.9,d/2-.27,.72,.72,.2,'#33505e')
+    for e in(-1,1):f.put('box',e*(w/2-.55),.5,d/2-.35,.5,h,.4,tr)
 def temple(f,w,d,t):
     c=['#e8dcc4','#e6b98a','#f0e6d2','#d9a06a','#e9d2d0','#dfe3d6'][int(t*6)];tr=['#b5532f','#c9803a','#a8452f'][int(t*60)%3];h=3.6+t*1.2;s=min(w*.62,d*.5,7);v=-d/2+s/2+.3;H=s*1.7+2
     f.put('box',0,-1.8,0,w,2.3,d,'#a59c8d');f.put('box',0,.5,0,w-.8,h,d-.8,c);f.put('box',0,h+.4,0,w-.3,.3,d-.3,tr)
@@ -50,7 +96,7 @@ def make(A):
     L.sort(key=lambda a:(a[0],round(a[1]['g'].centroid.x,1),round(a[1]['g'].centroid.y,1)));used=set()
     for far,q,i in L:
         s=sort(q);c=q['g'].centroid
-        if s in(None,'other'):no('kind of worship not known, or without a model yet');continue
+        if s is None:no('kind of worship not known');continue
         if far:                # a point beside or in a small low building of its own
             b=[(A.bg[j].distance(c),int(j)) for j in A.bt.query(c.buffer(9))];b=[x for x in b if x[0]<9]
             if any(j in used for _,j in b):no('the same place twice');continue
@@ -66,6 +112,6 @@ def make(A):
         if y:                  # a smaller one inside the outline
             r=shapely.affinity.scale(r,.8,.8);w*=.8;d*=.8;y=A.why(r,(i,)) if min(w,d)>=4 else y
         if y:no('in the way: '+y);continue
-        f=Fr(x,z,a);{'temple':temple,'mosque':mosque,'church':church}[s](f,w,d,h01(A.k,round(x),round(z)));A.seat(f,r);used.add(i);A.taken.append(r);items.append(item(s,'place' if far else 'building',f,(i,),q['name']))
+        f=Fr(x,z,a);globals()[s](f,w,d,h01(A.k,round(x),round(z)));A.seat(f,r);used.add(i);A.taken.append(r);items.append(item(s,'place' if far else 'building',f,(i,),q['name']))
     return {'set':{},'items':items,'skip':skip,'src':len(L)}
 import shapely.affinity
