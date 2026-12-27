@@ -5,19 +5,19 @@ Written by `mumbai/gen/run.py`; do not edit.
 | Layer | On the map | Built or changed |
 |---|---|---|
 | use | 34693 | 3466 |
-| faith | 1124 | 322 |
+| faith | 1124 | 357 |
 | works | 856 | 492 |
 | pumps | 212 | 63 |
 | sites | 422 | 112 |
 | civic | 1791 | 913 |
 | courts | 255 | 81 |
 
-Things: 548 school, 411 storage_tank, 325 hospital, 202 temple, 112 site, 81 court, 63 pump, 62 mosque, 58 church, 35 police, 27 artwork, 18 fountain, 17 water_tower, 10 communication_tower, 9 helipad, 5 fire
+Things: 548 school, 411 storage_tank, 325 hospital, 202 temple, 112 site, 81 court, 63 pump, 62 mosque, 52 church, 35 police, 27 artwork, 19 jain, 18 fountain, 17 water_tower, 15 gurdwara, 10 communication_tower, 9 helipad, 5 fire, 3 agiary, 2 buddhist, 2 synagogue
 
 ## Not built, and why
 
 - use: 947 not in the area's data, or cut in parts
-- faith: 368 no small building of its own at that point; 168 kind of worship not known, or without a model yet; 55 in the way: steep ground; 55 in the way: another building; 40 in the way: street; 39 large: keeps its own outline; 28 outline too thin; 28 the same place twice; 7 in the way: over the edge of the area; 5 not in the area's data; 4 in the way: hand-made landmark; 3 in the way: water; 2 in the way: railway
+- faith: 382 no small building of its own at that point; 92 kind of worship not known; 61 in the way: steep ground; 60 in the way: another building; 47 large: keeps its own outline; 43 in the way: street; 30 the same place twice; 28 outline too thin; 8 in the way: over the edge of the area; 5 in the way: hand-made landmark; 5 not in the area's data; 3 in the way: water; 2 in the way: railway
 - works: 165 in the way: steep ground; 62 in the way: another building; 53 art that is not a statue; 35 in the way: street; 13 too large for this model; 8 a square tank: stays a plain building; 7 in the way: railway; 7 in the way: over the edge of the area; 6 in the way: hand-made landmark; 4 in the way: compound wall; 2 in the way: water; 1 in the way: another generated thing; 1 in the way: platform
 - pumps: 140 no free ground beside a street; 8 the same place twice
 - sites: 267 no free ground: built up already; 43 too small a plot
@@ -30,6 +30,7 @@ Things: 548 school, 411 storage_tank, 325 hospital, 202 temple, 112 site, 81 cou
 - 0_-4 building 1911: 200.0 m high on 493 m2
 - 0_-5 building 763: 250.0 m high on 473 m2
 - 0_-6 pump 'Bharat Petroleum Corpora' at -1345,-632: floor 0.8 m above the ground: nothing can drive on
+- 1_-2 buddhist 'Lumbini Budh Vihar' at -1828,-332: sunk 0.5 m into a slope
 - 2_0 building 3405: 150.0 m high on 157 m2
 
 ## Layers refused (the last good version stays)
@@ -47,22 +48,22 @@ None.
 | -1_0 | 5 | 0 | 2 | 0 | 0 | 1 | 0 |
 | -1_1 | 3 | 2 | 0 | 0 | 0 | 0 | 0 |
 | -1_2 | 9 | 0 | 1 | 0 | 0 | 0 | 0 |
-| 0_-1 | 160 | 25 | 2 | 6 | 8 | 68 | 2 |
-| 0_-2 | 192 | 21 | 13 | 7 | 4 | 92 | 7 |
-| 0_-3 | 391 | 25 | 11 | 4 | 15 | 86 | 10 |
-| 0_-4 | 493 | 30 | 7 | 15 | 7 | 81 | 11 |
-| 0_-5 | 330 | 15 | 92 | 10 | 11 | 60 | 5 |
-| 0_-6 | 121 | 54 | 53 | 10 | 9 | 79 | 5 |
-| 0_-7 | 88 | 2 | 9 | 2 | 7 | 39 | 16 |
+| 0_-1 | 160 | 26 | 2 | 6 | 8 | 68 | 2 |
+| 0_-2 | 192 | 23 | 13 | 7 | 4 | 92 | 7 |
+| 0_-3 | 391 | 27 | 11 | 4 | 15 | 86 | 10 |
+| 0_-4 | 493 | 40 | 7 | 15 | 7 | 81 | 11 |
+| 0_-5 | 330 | 16 | 92 | 10 | 11 | 60 | 5 |
+| 0_-6 | 121 | 58 | 53 | 10 | 9 | 79 | 5 |
+| 0_-7 | 88 | 5 | 9 | 2 | 7 | 39 | 16 |
 | 0_-8 | 14 | 1 | 0 | 0 | 3 | 3 | 1 |
 | 0_1 | 113 | 20 | 46 | 3 | 2 | 92 | 1 |
-| 0_2 | 189 | 13 | 5 | 1 | 5 | 28 | 0 |
+| 0_2 | 189 | 16 | 5 | 1 | 5 | 28 | 0 |
 | 1_-1 | 209 | 11 | 4 | 0 | 13 | 38 | 6 |
 | 1_-2 | 304 | 22 | 3 | 0 | 7 | 35 | 1 |
-| 1_-3 | 282 | 27 | 3 | 3 | 6 | 78 | 3 |
-| 1_-4 | 297 | 19 | 102 | 1 | 2 | 29 | 1 |
+| 1_-3 | 282 | 28 | 3 | 3 | 6 | 78 | 3 |
+| 1_-4 | 297 | 23 | 102 | 1 | 2 | 29 | 1 |
 | 1_-5 | 43 | 0 | 122 | 1 | 0 | 0 | 0 |
 | 1_0 | 51 | 7 | 2 | 0 | 4 | 13 | 0 |
 | 1_1 | 3 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 2_-1 | 11 | 5 | 1 | 0 | 3 | 3 | 0 |
-| 2_0 | 101 | 19 | 14 | 0 | 5 | 86 | 7 |
+| 2_0 | 101 | 23 | 14 | 0 | 5 | 86 | 7 |
