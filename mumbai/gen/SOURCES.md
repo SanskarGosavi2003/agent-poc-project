@@ -13,7 +13,8 @@ The approved list. A fetcher may use nothing that is not on it. Checked live on 
 | Mapillary map features | lights, poles, signs, banners, benches, bins | CC BY-SA 4.0 | `gather.py objects` |
 | Panoramax | a few hundred street photos | per photo, mostly CC BY-SA 4.0 | fetched: `gather.py panoramax` |
 | KartaView | street photos | CC BY-SA 4.0 | none at 27 points across the city (27 Dec 2026) |
-| Flickr, open licences only | photos with a position | per photo | needs its own key; not counted |
+| Flickr, open licences only (list: do-me/Flickr-Geo on Hugging Face) | older located photos of known places | per photo; only CC BY, CC BY-SA, CC0 and public domain may be used | sample of 8 of 5,150 files: about 114,000 located in the city, of which roughly 8,000 usable; to add |
+| Mapillary 3D points | wall lines and heights measured from overlapping photos | CC BY-SA 4.0 | 55 of 60 sampled photos have them; thin, a few buildings per group; to add |
 | Wikidata | names, years, heights, pictures | CC0 | fetched: `gather.py wikidata` |
 | Wikimedia Commons | photos of known places | per file | limits fast callers: must go slowly |
 | OpenAerialMap | one drone picture, Lokhandwala Lake, 5 cm | CC BY 4.0 | to add |

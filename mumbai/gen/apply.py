@@ -1,6 +1,6 @@
 """apply.py: puts the generated layers on the areas: work/base + work/gen -> work/page/s. Things (temples, tanks …) go on with the landmarks, see src/lm/build.cjs. Needs nothing but Python."""
 import json,os,math
-H=os.path.dirname(os.path.abspath(__file__))+'/../work/';os.makedirs(H+'page/s',exist_ok=True);n=cl=0
+H=os.path.dirname(os.path.abspath(__file__))+'/../work/';os.makedirs(H+'page/s',exist_ok=True);n=cl=wn=0
 for f in sorted(os.listdir(H+'base')):
     q=json.load(open(H+'base/'+f));g=H+'gen/'+f
     if os.path.exists(g):
@@ -24,5 +24,23 @@ for f in sorted(os.listdir(H+'base')):
         for v in q['site.json']['areas']:          # a mapped play area under a court: the court is it, no swings in its middle
             c=v[2];m=len(c)//2
             if v[0]==0 and m and not free(sum(c[0::2])/m/10,sum(c[1::2])/m/10):v[1]='x'
+    if os.path.exists(g):          # new compound walls and their gates
+        W=[w for o in json.load(open(g)).values() for w in o.get('walls',())];SG={}
+        for w in W:
+            for r in w['runs']:
+                q['site.json']['walls'].append([0,[round(v*10) for v in r],w['col']])
+                for i in range(0,len(r)-2,2):
+                    a,b,c,d=r[i:i+4];m=max(1,int(math.hypot(c-a,d-b)//4))
+                    for j in range(m+1):SG.setdefault((int((a+(c-a)*j/m)//8),int((b+(d-b)*j/m)//8)),[]).append((a,b,c,d))
+            q['extra.json']['gates']+=[[round(x*10),round(z*10),round(a*100)] for x,z,a in w['gates']];wn+=1
+        def clear(x,z,m):
+            for i in(-1,0,1):
+                for j in(-1,0,1):
+                    for a,b,c,d in SG.get((int(x//8)+i,int(z//8)+j),()):
+                        L=(c-a)**2+(d-b)**2;t=min(1,max(0,((x-a)*(c-a)+(z-b)*(d-b))/L)) if L else 0
+                        if math.hypot(a+(c-a)*t-x,b+(d-b)*t-z)<m:return False
+            return True
+        if SG:
+            for d,k,e in((q,'trees.json',0),(q['land.json'],'plants',0),(q['land.json'],'items',1)):L=len(d[k]);d[k]=[v for v in d[k] if clear(v[e]/10,v[e+1]/10,.7+e*2.5)];cl+=L-len(d[k])
     json.dump(q,open(H+'page/s/'+f,'w'),ensure_ascii=False,separators=(',',':'))
-print('generated layers put on',n,'buildings;',cl,'trees and yard items cleared')
+print('generated layers put on',n,'buildings;',cl,'trees and yard items cleared;',wn,'places walled')

@@ -31,7 +31,7 @@ def apply(t):
     g("if(k<5&&L>14&&!r.sub&&r.ix!=-1){","if(k<5&&L>14&&!r.sub&&r.ix!=-1){"+P);g("for(const r of RD){if(!KBL0(r))continue;const p=r.p,n=p.length/3,c0=","for(const r of RD){if(!KBL0(r))continue;"+P+"run=0;on=false;const p=r.p,n=p.length/3,c0=")
     g("for(const r of RD){if(!r.kerb||r[2]>3||LKD(r)||r.L<20)continue;","for(const r of RD){if(!r.kerb||r[2]>3||LKD(r)||r.L<20)continue;"+P)
     g("e[4]=='Western Express Highway'||e.L<9)continue;","e[4]=='Western Express Highway'||e.L<9)continue;"+E)
-    g("for(const[k,c]of SITE.walls){const col","for(const[k,c]of SITE.walls){RS(c[0]/10,c[1]/10);const col");g("for(const[x,z]of SITE.gates){const s=nearSeg(x,z);","for(const[x,z]of SITE.gates){RS(x,z);const s=nearSeg(x,z);")
+    g("for(const[k,c]of SITE.walls){const col","for(const[k,c,C]of SITE.walls){RS(c[0]/10,c[1]/10);const col");g("c[i+3]/10,k,col)","c[i+3]/10,k,C??col)");g("for(const[x,z]of SITE.gates){const s=nearSeg(x,z);","for(const[x,z]of SITE.gates){RS(x,z);const s=nearSeg(x,z);")
     g("for(const[x,z,m]of T[k]){const y=ter(x,z),t=R();","for(const[x,z,m]of T[k]){RS(x,z);const y=ter(x,z),t=R();")
     g("for(const b of BL){const s=b[0];if(s==0||s==4||s==6||R()<.4)continue;","for(const b of BL){const s=b[0];if(s==0||s==4||s==6)continue;if(b[5]?.length)RS(b[5][0]/10,b[5][1]/10+7);if(R()<.4)continue;")
     g("for(const r of RD)for(const[a,b]of r.sh??[])for(let d=a+rr(0,4);d<b;d+=rr(5.4,9)){if(R()<.35)continue;","for(const r of RD)for(const[a,b]of r.sh??[])for(let d=(RS(r.p[0]+a,r.p[2]+3),a+rr(0,4));d<b;d+=rr(5.4,9)){if(R()<.35)continue;")

@@ -27,9 +27,39 @@ class World:
         WD=[13,10.5,9.5,8,6,3.6,3.6];w.lines=[(LineString(pt(r[5])),(r[7]/20 if len(r)>7 and r[7] else WD[min(r[2],6)]/2)) for r in q['roads.json'] if len(r[5])>3];w.lt=shapely.STRtree([a for a,_ in w.lines])
         w.rail=shapely.STRtree([LineString(pt(r[2])) for r in b['rails'] if len(r[2])>3 and r[3]>=0]);w.water=shapely.STRtree([Polygon(pt(c)).buffer(0) for c in b['water'] if len(c)>5]);w.trees=q['trees.json'];w.wy=b.get('waterY') or [];w.plat=shapely.STRtree([Polygon(pt(c)).buffer(0) for _,c in b.get('plat',[])])
         w.bp=[Polygon(pt(x[5])).buffer(0) if len(x[5])>5 else Point(9e6,9e6) for x in w.B];w.bt=shapely.STRtree(w.bp);g,n,m=b['grid'];w.g=g;w.T=_smooth(np.array(b['terrain'],float).reshape(m,n)*.1)
-        f=f'{HAND}{k}.json';h=json.load(open(f)) if os.path.exists(f) else {'g':[],'hide':[]};w.hand=[box(*x[:4]) for x in h['hide']]+[Point(x[0],x[1]).buffer(12) for x in h['g']];w.hn=shapely.STRtree(w.hand);w.yard=shapely.STRtree([LineString(pt(c)) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3])
+        f=f'{HAND}{k}.json';h=json.load(open(f)) if os.path.exists(f) else {'g':[],'hide':[]};w.hand=[box(*x[:4]) for x in h['hide']]+[Point(x[0],x[1]).buffer(12) for x in h['g']];w.hn=shapely.STRtree(w.hand);w.yard=shapely.STRtree([LineString(pt(c)) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3]);w.fence=[LineString(pt(c)) for _,_,c,*_ in q['land.json'].get('plots',[]) if len(c)>3]
     def y(w,x,z):
         u=min(max((x+HX)/w.g,0),w.T.shape[1]-1.001);v=min(max((z+HZ)/w.g,0),w.T.shape[0]-1.001);i,j=int(u),int(v);I=np.clip(range(i-1,i+3),0,w.T.shape[1]-1);J=np.clip(range(j-1,j+3),0,w.T.shape[0]-1);return float(_b(v-j)@w.T[np.ix_(J,I)]@_b(u-i))
+def walled(w,L,W,S,seen):
+    """compound walls: [(layer, 'w'+number, what)]"""
+    F=[];T=shapely.STRtree(S);ok=[];things=shapely.STRtree([g for g,_ in seen]);tot=0
+    for q,p in enumerate(W):
+        f=lambda t:F.append((L,f'w{q}',f"wall of {p['name'][:24]!r}: {t}"));v=[a for r in p['runs'] for a in r]+[a for g in p['gates'] for a in g]
+        if not v or any(len(r)<4 or len(r)%2 for r in p['runs']) or not all(isinstance(a,(int,float)) and math.isfinite(a) for a in v) or not(len(p['col'])==7 and p['col'][0]=='#'):f('broken numbers');continue
+        G=shapely.MultiLineString([list(zip(r[::2],r[1::2])) for r in p['runs']]);b=G.bounds;tot+=G.length;here=f'at {b[0]:.0f},{b[1]:.0f}'
+        if b[0]<-HX or b[2]>HX or b[1]<-HZ or b[3]>HZ:f('reaches over the edge '+here);continue
+        if any(w.lines[i][0].distance(G)<w.lines[i][1]+.3 for i in w.lt.query(G.buffer(14))):f('stands in a street '+here)
+        if any(w.rail.geometries[i].distance(G)<2.2 for i in w.rail.query(G.buffer(3))):f('on the railway '+here)
+        if any(w.bp[i].area>1 and w.bp[i].intersection(G).length>.3 for i in w.bt.query(G)):f('runs through a building '+here)
+        if any(w.water.geometries[i].intersection(G).length>.6 for i in w.water.query(G)):f('in the water '+here)
+        if any(w.plat.geometries[i].intersects(G) for i in w.plat.query(G)) or any(w.hand[i].intersects(G) for i in w.hn.query(G)):f('on a platform or landmark '+here)
+        if len(things.query(G,'intersects')):f('runs through a generated thing '+here)
+        i=next((i for i in T.query(G,'intersects') if T.geometries[i].buffer(.7).covers(G)),None) if S else None
+        if i is None:f('no place with this edge on the map '+here);continue
+        ok.append((q,i,G))
+    if tot>90000:F.append((L,None,f'{tot/1000:.0f} km of wall in one area'))
+    N=shapely.STRtree([g for _,_,g in ok])
+    for q,i,G in ok:          # can one still get in? what is shut off now and was not before
+        P=T.geometries[i];Z=P.buffer(9);B=[w.bp[j] for j in w.bt.query(Z)];O=[w.yard.geometries[j] for j in w.yard.query(Z)]+[g for g in w.fence if g.intersects(Z)]
+        def shut(l):
+            key=(P.wkb,*(g.wkb for g in l));C=w.__dict__.setdefault('known',{})          # the self-test asks the same thing many times
+            if key not in C:C[key]=shut_(l)
+            return C[key]
+        def shut_(l):
+            free=Z.difference(shapely.union_all(B+[g.buffer(.9) for g in l]));rim=Z.boundary.buffer(1.5);return sum(g.intersection(P).area for g in shapely.get_parts(free) if not g.intersects(rim))
+        s=shut(O+[N.geometries[j] for j in N.query(Z)])
+        if s>150 and s>shut(O)+.2*P.area:F.append((L,f'w{q}',f"wall of {W[q]['name'][:24]!r}: no way in ({s:.0f} m2 shut off) at {G.bounds[0]:.0f},{G.bounds[1]:.0f}"))
+    return F
 def faults(w,out,src):
     """src: {layer: [outline or point of every mapped thing the layer may use]} from the open map, gathered by run.py"""
     F=[];n=len(w.B);seen=[];parts=0;taken={}
@@ -94,6 +124,7 @@ def faults(w,out,src):
             if any(g.intersection(G).area>(12 if it['kind']==b=='jetty' else .3) for g,b in seen):f('runs into another generated thing')      # pieces of one jetty may meet
             seen.append((G,it['kind']))
             if T is None or T.geometries[T.nearest(G)].distance(G)>(125 if it['kind']=='boat' else 66 if it['kind'] in('hospital','police','fire','school') else 46):f('nothing of the sort on the map here')
+    for L,o in out.items():F+=walled(w,L,o.get('walls') or [],src.get(L) or [],seen)
     if parts>LIM['parts']:F.append(('*',None,f'{parts} parts, at most {LIM["parts"]}'))
     return F
 WHY={'in a street':['in a street'],'over the edge':['over the edge'],'broken number':['broken numbers'],'floating':['floats','no foot'],'too big':['odd size'],'twice':['another generated thing'],'wrong building gone':['not there'],'building that is not there':['does not exist'],'raised':['nothing can drive on'],'on stilts':['than the ground needs'],'no shape':['without shape'],'arm over the edge':['over the edge up'],'invented':['nothing of the sort'],'wild height':['height 330'],'unknown building':['does not exist'],'left on a building':['runs into a building'],'in the water':['in the water'],'tree on land felled':['stand on land'],'boat on land':['aground'],'boat under the sea':['wrong height'],'through a wall':['wall runs through']}
@@ -115,6 +146,15 @@ def selftest(w,out,src):
     ya=next((g for g in w.yard.geometries if g.length>12 and max(abs(g.centroid.x)-HX,abs(g.centroid.y)-HZ)<-40),None)
     if ya is not None:T['through a wall']=lambda o,it:(it.update(gone=[]),mv(*ya.interpolate(.5,normalized=True).coords[0])(o,it))
     miss=[];keep=src[L]
+    X=next((i for i,q in enumerate(out.get('walls',{}).get('walls',[])) if len(q['runs'][0])>=4),None)          # and for the walls
+    if X is not None:
+        rd=max((l for l,_ in w.lines if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(l)),key=lambda l:l.length);hb=max((g for g in w.bp if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(g)),key=lambda g:g.area);r0=list(map(float,sum(map(list,rd.coords),[])));k0=hb.representative_point()
+        pl=next((g for g in src['walls'] if g.geom_type=='Polygon' and 900<g.area<20000 and not any(l.distance(g)<r+2 for l,r in w.lines) and not len(w.yard.query(g.buffer(3),'intersects')) and any(g.contains(w.bp[i]) for i in w.bt.query(g))),None)
+        sw=shapely.STRtree(src['walls'])
+        for n,run,say in(('wall in a street',r0,'in a street'),('wall through a building',[k0.x-9,k0.y,k0.x+9,k0.y],'through a building'),('wall over the edge',[HX-5,0,HX+9,0],'over the edge'),('wall with broken numbers',[0,0,float('nan'),1],'broken numbers'),('invented wall',next(([x,z,x+6,z] for x in range(-3800,3700,500) for z in(-2040,-1000,0,1000,2040) if not len(sw.query(box(x-9,z-9,x+15,z+9),'intersects'))),None),'no place with this edge'),('shut in',[a for xy in pl.exterior.coords for a in xy] if pl is not None else None,'no way in')):
+            if run is None:continue
+            o=copy.deepcopy(out);o['walls']['walls'][X].update(runs=[run],gates=[]);b=set(base)
+            if not any(say in f[2] for f in faults(w,o,src) if f not in b):miss.append(n)
     for n,fn in T.items():
         if not M(n,fn):miss.append(n)
         src[L]=keep
