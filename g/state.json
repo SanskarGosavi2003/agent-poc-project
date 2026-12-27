@@ -1,0 +1,10 @@
+{
+ "map": "2026-12-16.0",
+ "made of": "19395311b42aa0502928ca66e04c6ee8",
+ "rows": {
+  "buildings/building": 468163,
+  "base/infrastructure": 37177,
+  "base/land_use": 10353,
+  "places/place": 211607
+ }
+}
