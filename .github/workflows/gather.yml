@@ -3,6 +3,7 @@
 name: Gather
 on:
   schedule: [{ cron: '41 17 * * *' }]
+  push: { branches: [main], paths: ['mumbai/gen/gather.py', '.github/workflows/gather.yml'] }
   workflow_dispatch: {}
 permissions: { contents: write, actions: write }
 concurrency: { group: gather, cancel-in-progress: false }
