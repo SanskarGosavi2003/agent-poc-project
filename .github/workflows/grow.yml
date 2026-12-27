@@ -1,0 +1,51 @@
+# Lets the generators (mumbai/gen) build the city on by themselves: every night, and whenever a generator changes.
+# newest open map -> every layer that is out of date -> checks -> real browser -> branch site-data -> Publish (which checks the whole city once more)
+name: Grow
+on:
+  schedule: [{ cron: '23 20 * * *' }]
+  push:
+    branches: [main]
+    paths: ['mumbai/gen/**', 'mumbai/src/lm/**']
+  workflow_dispatch:
+    inputs: { force: { description: 'build everything again', type: boolean, default: false } }
+permissions: { contents: write, actions: write }
+concurrency: { group: grow, cancel-in-progress: false }
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with: { ref: main }
+      - uses: actions/checkout@v6
+        with: { ref: site-data, path: site-data }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - name: Anything new?
+        id: new
+        run: |
+          python3 -m pip install -q --break-system-packages numpy shapely pillow pyarrow pyproj
+          mkdir -p site-data/g mumbai/work/base mumbai/work/gen; cp site-data/s/*.json mumbai/work/base/; cp site-data/g/* mumbai/work/gen/ 2>/dev/null || true
+          set +e; python3 mumbai/gen/fetch.py site-data/g ${{ inputs.force && '--force' || '' }}; c=$?; [ $c = 3 ] && exit 0; [ $c = 0 ] && echo "go=1" >> "$GITHUB_OUTPUT"; exit $c
+      - name: Build the site as it is
+        if: steps.new.outputs.go
+        run: bash ci/build.sh site-data
+      - name: Generators and their checks
+        if: steps.new.outputs.go
+        run: |
+          mkdir -p mumbai/work/hand; HAND=$PWD/mumbai/work/hand node mumbai/src/lm/build.cjs
+          python3 mumbai/gen/run.py ${{ inputs.force && '--force' || '' }}
+      - name: Prove it in a browser
+        if: steps.new.outputs.go
+        run: |
+          npm i --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright@1.63.0; (cd "$RUNNER_TEMP/tools" && npx playwright install --with-deps chromium)
+          NODE_PATH="$RUNNER_TEMP/tools/node_modules" python3 mumbai/gen/prove.py site-data/g
+      - name: Keep it and publish
+        if: steps.new.outputs.go
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cat mumbai/work/gen/STATUS.md >> "$GITHUB_STEP_SUMMARY"; cp mumbai/work/gen/*.json mumbai/work/gen/STATUS.md site-data/g/; cd site-data; git add -A g
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          C=$(git diff --cached --name-only -- 'g/*_*.json' | wc -l)
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Generated layers: $C areas"
+          git push -q origin HEAD:site-data; [ "$C" = 0 ] || gh workflow run publish.yml --ref main -R "$GITHUB_REPOSITORY"

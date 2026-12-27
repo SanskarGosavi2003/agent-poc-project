@@ -1,0 +1,87 @@
+"""check.py: judges what the generators made. Shares no geometry with them on purpose: it works out from the finished parts where things really stand, and measures that against the area and the open map by its own means.
+faults(k,out,raw) -> [(layer, number of the item or None, what)]. An item with a fault is left out; a layer with too many is refused whole (run.py).
+selftest: plants one fault of every sort into good output and demands that each is found. No self-test, no trust."""
+import json,math,copy,os,numpy as np,shapely
+from shapely.geometry import Polygon,LineString,Point,box
+HX,HZ=3866,2056;FULL={'box','hip','gab','pyr','span'};LIM={'items':900,'parts':60000,'set':14000}
+NAMES=['box','cyl','oct','cone','spire','dome','onion','hip','gab','arch','rarch','parch','rpar','disc','pyr','span','hemi','rod','beam'];RAD={'cyl','oct','cone','spire','dome','onion','hemi'}
+SIZE={'temple':(3,45,4,30),'mosque':(3,45,8,32),'church':(3,45,8,45),'storage_tank':(2,70,4,20),'silo':(2,40,4,20),'water_tower':(5,22,14,42),'communication_tower':(1.5,8,26,50),'helipad':(8,32,0,1),'artwork':(1,6,3,9),'fountain':(2,18,1.5,6),'pump':(6,28,4.5,8)}   # least and most: across, height above ground
+def outline(it):
+    """where an item really stands, from its parts; plus foot, top"""
+    c,s=math.cos(it['a']),math.sin(it['a']);P=[];lo,hi=9e9,-9e9
+    for p in it['parts']:
+        k=NAMES[p[0]];u,y,v,w,h,d,r=p[1:8];a,b=(w,d) if k in RAD else (w/2,d/2) if k in FULL else (w if k=='disc' else w/2,.3);cr,sr=math.cos(r),math.sin(r);lo,hi=min(lo,y),max(hi,y+h)
+        for i,j in(((-1,-1),(1,-1),(1,1),(-1,1)) if k not in RAD else [(math.sin(e*math.pi/8),math.cos(e*math.pi/8)) for e in range(16)]):
+            U,V=i*a,j*b;q,t=u+U*cr+V*sr,v-U*sr+V*cr;P.append((it['x']+q*c+t*s,it['z']-q*s+t*c))
+    return shapely.MultiPoint(P).convex_hull,lo,hi
+class World:
+    def __init__(w,k,PACK,HAND):
+        q=json.load(open(f'{PACK}{k}.json'));w.k=k;w.B=q['buildings.json'];b=q['base.json'];pt=lambda c:[(c[i]/10,c[i+1]/10) for i in range(0,len(c)-1,2)]
+        WD=[13,10.5,9.5,8,6,3.6,3.6];w.lines=[(LineString(pt(r[5])),(r[7]/20 if len(r)>7 and r[7] else WD[min(r[2],6)]/2)) for r in q['roads.json'] if len(r[5])>3];w.lt=shapely.STRtree([a for a,_ in w.lines])
+        w.rail=shapely.STRtree([LineString(pt(r[2])) for r in b['rails'] if len(r[2])>3 and r[3]>=0]);w.water=shapely.STRtree([Polygon(pt(c)).buffer(0) for c in b['water'] if len(c)>5]);w.plat=shapely.STRtree([Polygon(pt(c)).buffer(0) for _,c in b.get('plat',[])])
+        w.bp=[Polygon(pt(x[5])).buffer(0) if len(x[5])>5 else Point(9e6,9e6) for x in w.B];w.bt=shapely.STRtree(w.bp);g,n,m=b['grid'];w.g=g;w.T=np.array(b['terrain'],float).reshape(m,n)
+        f=f'{HAND}{k}.json';h=json.load(open(f)) if os.path.exists(f) else {'g':[],'hide':[]};w.hand=[box(*x[:4]) for x in h['hide']]+[Point(x[0],x[1]).buffer(12) for x in h['g']];w.hn=shapely.STRtree(w.hand)
+    def y(w,x,z):
+        n=w.T.shape;i=int(np.clip((x+HX)//w.g,0,n[1]-2));j=int(np.clip((z+HZ)//w.g,0,n[0]-2));f=np.clip((x+HX)/w.g-i,0,1);h=np.clip((z+HZ)/w.g-j,0,1);return float((w.T[j,i]*(1-f)+w.T[j,i+1]*f)*(1-h)+(w.T[j+1,i]*(1-f)+w.T[j+1,i+1]*f)*h)
+def faults(w,out,src):
+    """src: {layer: [(x,z) of every mapped thing the layer may use]} from the open map, gathered by run.py"""
+    F=[];n=len(w.B);seen=[];parts=0;taken={}
+    for L,o in out.items():
+        if len(o['set'])>LIM['set'] or len(o['items'])>LIM['items']:F.append((L,None,'too many changes'))
+        for i,v in o['set'].items():
+            s=i;i=int(i)
+            if not(0<=i<n):F.append((L,s,f'building {i} does not exist'));continue
+            k,h=v
+            if k not in range(7) or not 25<=h<=3200:F.append((L,s,f'building {i}: kind {k}, height {h/10} m'));continue
+            a=w.bp[i].area
+            if k in(2,3) and h<60:F.append((L,s,f'building {i}: tower or office of {h/10} m'))
+            if h/10>max(5.6*math.sqrt(max(a,1)),13)*1.6:F.append((L,s,f'building {i}: {h/10} m high on {a:.0f} m2'))
+        S=src.get(L);T=shapely.STRtree([Point(p) for p in S]) if S else None
+        for q,it in enumerate(o['items']):
+            f=lambda t:F.append((L,q,f"{it['kind']} {it['name'][:24]!r} at {it['x']:.0f},{it['z']:.0f}: {t}"))
+            if it['kind'] not in SIZE:f('unknown sort of thing');continue
+            if not it['parts'] or not all(isinstance(v,(int,float)) and math.isfinite(v) for p in it['parts'] for v in p[:8]) or not all(math.isfinite(it[a]) for a in 'xza'):f('broken numbers');continue
+            if any(not(0<=p[0]<len(NAMES)) or not(isinstance(p[8],str) and len(p[8])==7) or min(p[4],p[5],p[6])<=0 for p in it['parts']):f('a part without shape, size or colour');continue
+            if not any(p[2]<-1 for p in it['parts']):f('has no foot in the ground');continue
+            parts+=len(it['parts']);G,lo,hi=outline(it);a0,a1,h0,h1=SIZE[it['kind']];x0,z0,x1,z1=G.bounds;y=w.y(it['x'],it['z']);d=[w.y(*p)-y for p in G.exterior.coords];floor=max(p[2]+p[5] for p in it['parts'] if p[2]<-1);hi-=max(0,max(d));across=2*max(G.centroid.distance(Point(p)) for p in G.exterior.coords)
+            if x0<-HX or x1>HX or z0<-HZ or z1>HZ:f('reaches over the edge');continue
+            if not a0<=across<=a1*1.45 or not h0<=hi<=h1:f(f'odd size: {across:.1f} m across, {hi:.1f} m high')
+            for i in w.lt.query(G.buffer(9)):
+                l,r=w.lines[i]
+                if l.distance(G)<r-.4:f(f'stands {r-l.distance(G):.1f} m in a street');break
+            if any(w.rail.geometries[i].distance(G)<2.2 for i in w.rail.query(G.buffer(3))):f('on the railway')
+            if any(w.water.geometries[i].intersection(G).area>.5 for i in w.water.query(G)):f('in the water')
+            if any(w.plat.geometries[i].intersects(G) for i in w.plat.query(G)):f('on a platform')
+            if any(w.hand[i].intersects(G) for i in w.hn.query(G)):f('on a hand-made landmark')
+            if min(d)<lo+.05:f(f'floats: ground falls {-min(d):.1f} m, foot reaches {-lo:.1f}')
+            if max(d)>floor+.4:f(f'sunk {max(d)-floor:.1f} m into a slope')
+            if it['kind'] in('pump','helipad') and floor-min(d)>(.8 if it['kind']=='pump' else 3):f(f'floor {floor-min(d):.1f} m above the ground: nothing can drive on')
+            for i in it['gone']:
+                if not 0<=i<n:f(f'takes away building {i}, which does not exist')
+                elif i in taken:f('takes away a building that another thing has taken')
+                elif w.bp[i].distance(G)>1 or w.bp[i].area>max(1500,1.7*G.area):f(f'takes away a building that is not there ({w.bp[i].area:.0f} m2)')
+                taken[i]=1
+            for i in w.bt.query(G):
+                if i not in it['gone'] and w.bp[i].intersection(G).area>max(.8,.02*G.area):f('runs into a building');break
+            if any(g.intersection(G).area>.3 for g in seen):f('runs into another generated thing')
+            seen.append(G)
+            if T is None or T.geometries[T.nearest(G)].distance(G)>46:f('nothing of the sort on the map here')
+    if parts>LIM['parts']:F.append(('*',None,f'{parts} parts, at most {LIM["parts"]}'))
+    return F
+def selftest(w,out,src):
+    """returns the sorts of planted faults that were not found"""
+    base=faults(w,out,src);L=next((l for l,o in out.items() if len(o['items'])>1),None)
+    if L is None:return None
+    l,r=max(w.lines,key=lambda q:q[0].length);p=l.interpolate(.5,normalized=True);wa=next((g for g in w.water.geometries if g.area>4000 and box(-HX+99,-HZ+99,HX-99,HZ-99).contains(g.representative_point())),None)
+    def M(fn):
+        o=copy.deepcopy(out);it=o[L]['items'][0];fn(o,it);b=set(base);return any(f not in b for f in faults(w,o,src))
+    def mv(x,z):return lambda o,it:it.update(x=x,z=z)
+    T={'in a street':mv(p.x,p.y),'over the edge':mv(HX,0),'broken number':lambda o,it:it['parts'][0].__setitem__(2,float('nan')),'floating':lambda o,it:[p.__setitem__(2,p[2]+3) for p in it['parts']],'too big':lambda o,it:[p.__setitem__(i,p[i]*4) for p in it['parts'] for i in(1,3,4,5,6)],
+       'twice':lambda o,it:o[L]['items'].append(copy.deepcopy(it)),'wrong building gone':lambda o,it:it['gone'].append(len(w.B)-1 if w.bp[-1].distance(Point(it['x'],it['z']))>99 else 0),'building that is not there':lambda o,it:it['gone'].append(10**7),'raised':lambda o,it:(it.update(kind='pump'),[p.__setitem__(5,p[5]+2) if p[2]<-1 else p.__setitem__(2,p[2]+2) for p in it['parts']]),'no shape':lambda o,it:it['parts'][0].__setitem__(4,0),
+       'invented':lambda o,it:src.__setitem__(L,[(9e5,9e5)]),'wild height':lambda o,it:o[L]['set'].__setitem__('0',[1,3300]),'unknown building':lambda o,it:o[L]['set'].__setitem__(str(10**7),[1,100]),'left on a building':lambda o,it:mv(*next((g.centroid.x,g.centroid.y) for g in w.bp if g.area>900))(o,it)}
+    if wa is not None:T['in the water']=mv(*wa.representative_point().coords[0])
+    miss=[];keep=src[L]
+    for n,fn in T.items():
+        if not M(fn):miss.append(n)
+        src[L]=keep
+    return miss

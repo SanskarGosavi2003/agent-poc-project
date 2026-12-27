@@ -2,7 +2,8 @@
 // bare: boxes [x0,z0,x1,z1,kind] in which no roadside stalls are guessed, because photos show none (kind 1: no guessed compound walls either, 2: no map shop boards either)
 // group: [X,Z,A,[prim,u,y,v,w,h,d,turn,colour index]…]; u runs along the front, v out of it, y from the ground at (X,Z). hide: boxes [x0,z0,x1,z1] whose map buildings make way
 const fs=require('fs'),path=require('path'),PI=Math.PI,{sin,cos,max,min,round,abs}=Math,PR=['box','cyl','oct','cone','spire','dome','onion','hip','gab','arch','rarch','parch','rpar','disc','pyr','span','hemi','rod','beam'];
-const O=path.join(__dirname,'../../work/page/lm');fs.mkdirSync(O,{recursive:true});
+const HAND=process.env.HAND,O=HAND??path.join(__dirname,'../../work/page/lm');   // HAND=folder: only the hand-made ones, each in its own area, for the generators to keep clear of
+fs.mkdirSync(O,{recursive:true});
 // the map's own outline of a building, for models raised on it (mass)
 const PK={},THREE=require('../../../malad/work/node_modules/three/build/three.cjs'),packOf=k=>PK[k]??=JSON.parse(fs.readFileSync(path.join(__dirname,'../../work/page/s',k+'.json'),'utf8'))['buildings.json'];
 const OUT={};for(const f of fs.readdirSync(__dirname).filter(f=>/^-?\d+_-?\d+\.js$/.test(f))){const quads=[],cols=[],ci=c=>{let i=cols.indexOf(c);if(i<0)i=cols.push(c)-1;return i},G=[],hide=[],signs=[],nm=[],fl=[],pm=[],br=[];
@@ -43,6 +44,10 @@ const OUT={};for(const f of fs.readdirSync(__dirname).filter(f=>/^-?\d+_-?\d+\.j
  // ALSO: landmarks of the next area that are seen from this one, moved into its metres
  const ALSO={'0_-5.js':[['0_-4.js',0,-4112]]};for(const[g,dx,dz]of[[f,0,0],...(ALSO[f]??[])]){DX=dx;DZ=dz;SQN=g.slice(0,-3);BD=new Proxy([],{get:(_,i)=>packOf(g.slice(0,-3))[i]});new Function('FR','hide','sign','name','PI','sin','cos','flat','palm','bare',fs.readFileSync(path.join(__dirname,'kit.js'),'utf8')+fs.readFileSync(path.join(__dirname,g),'utf8'))((X,Z,A)=>FR(X+dx,Z+dz,A),(a,b,c,d)=>hide.push([a+dx,b+dz,c+dx,d+dz]),(X,Z,...q)=>sign(X+dx,Z+dz,...q),s=>nm.push(s),PI,sin,cos,(k,y,P)=>fl.push([k,y,P.flatMap(q=>[+(q[0]+dx).toFixed(1),+(q[1]+dz).toFixed(1)])]),(x,z,k=3)=>pm.push([+(x+dx).toFixed(1),+(z+dz).toFixed(1),k]),(a,b,c,d,k=0)=>br.push([a+dx,b+dz,c+dx,d+dz,k]));}
  OUT[f.slice(0,-3)]={names:nm,hide,cols,g:G,quads:quads.map(([X,Z,A,,L])=>[X,Z,A,L]),signs,flat:fl,palm:pm,bare:br}}
+if(HAND){for(const k in OUT)fs.writeFileSync(path.join(O,k+'.json'),JSON.stringify(OUT[k]));console.log('hand-made landmarks of',Object.keys(OUT).length,'areas');process.exit()}
+// what the generators made (mumbai/gen): the same solids; the building a thing stands for makes way
+{const D=path.join(__dirname,'../../work/gen');let n=0;for(const f of fs.existsSync(D)?fs.readdirSync(D).filter(f=>/^-?\d+_-?\d+\.json$/.test(f)):[]){const k=f.slice(0,-5),o=OUT[k]??={names:[],hide:[],cols:[],g:[],quads:[],signs:[],flat:[],palm:[],bare:[]},B=packOf(k),ix=new Map(o.cols.map((c,i)=>[c,i])),ci=c=>ix.get(c)??(ix.set(c,o.cols.length),o.cols.push(c)-1);
+ for(const L of Object.values(JSON.parse(fs.readFileSync(path.join(D,f),'utf8'))))for(const q of L.items){o.g.push([q.x,q.z,q.a,q.parts.flatMap(p=>[...p.slice(0,8),ci(p[8])])]);n++;const R=q.parts.reduce((m,p)=>max(m,Math.hypot(p[1],p[3])+max(p[4],p[6])*.5),0)*.8;o.bare.push([q.x-R,q.z-R,q.x+R,q.z+R,1].map(v=>+v.toFixed(1)));for(const i of q.gone){const c=B[i][5];let x=0,z=0;for(let j=0;j<c.length;j+=2){x+=c[j];z+=c[j+1]}x/=c.length*5;z/=c.length*5;o.hide.push([x-.4,z-.4,x+.4,z+.4])}}}console.log('generated things',n)}
 // every area also gets the landmarks that stand in the strip it shares with a neighbour (margin.py)
 const PX=3866,PZ=2056,HX=PX+520,HZ=PZ+520,HAS={'0_-5':['0_-4']},IN=(x,z)=>abs(x)<=HX&&abs(z)<=HZ&&!(abs(x)<=PX&&abs(z)<=PZ),NM=Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname,'../names.json'),'utf8')));
 for(const k of NM){const[c,r]=k.split('_').map(Number),o=JSON.parse(JSON.stringify(OUT[k]??{names:[],hide:[],cols:[],g:[],quads:[],signs:[],flat:[],palm:[],bare:[]}));let got=0;
