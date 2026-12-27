@@ -1,5 +1,5 @@
 # host.py: gathers the page for hosting on any static host (Cloudflare Pages, etc.) into malad/site: the files the page loads, its own copy of three.js, caching rules.
-import os,re,shutil
+import os,re,shutil,sys
 H=os.path.dirname(os.path.abspath(__file__))+'/..';O=H+'/site';T=H+'/work/node_modules/three'
 shutil.rmtree(O,ignore_errors=True);os.makedirs(O+'/three')
 for f in os.listdir(H):
