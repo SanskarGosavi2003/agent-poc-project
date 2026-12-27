@@ -182,3 +182,10 @@ UN_G9a: https://www.mapillary.com/app/?pKey=1372445241043508
 UN_G6b: https://www.mapillary.com/app/?pKey=1200617108669467
 UN_G6b: https://www.mapillary.com/app/?pKey=3776748742626198
 UN_G7a: https://www.mapillary.com/app/?pKey=851697891163559
+
+Vidhan Bhavan: street photos on Mapillary, CC BY-SA 4.0; outlines from OpenStreetMap contributors, ODbL
+WPStan: https://www.mapillary.com/app/?pKey=674884924867524
+WPStan: https://www.mapillary.com/app/?pKey=1969672466894383
+WPStan: https://www.mapillary.com/app/?pKey=9450931738262497
+WPStan: https://www.mapillary.com/app/?pKey=1010106911019210
+WPStan: https://www.mapillary.com/app/?pKey=619041660882615

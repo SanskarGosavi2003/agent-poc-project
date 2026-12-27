@@ -4,7 +4,7 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 
 ## The 115 places, in order of work
 
-**14 photo-matched, 7 rough models, 94 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
+**15 photo-matched, 7 rough models, 93 basic.** Written by mumbai/src/audit.py from the code and the published site; do not edit the table by hand.
 
 | # | Place | Status | Live |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 35 | Sassoon Dock | basic | yes |
 | 36 | Radio Club | basic | yes |
 | 37 | Mantralaya | basic | yes |
-| 38 | Vidhan Bhavan | basic | yes |
+| 38 | Vidhan Bhavan | **photo-matched**; as it stands now, nets on the tower; north and west sides estimated | not yet |
 | 39 | Air India Building | basic | yes |
 | 40 | Trident Oberoi Nariman Point | basic | yes |
 | 41 | Express Towers | basic | yes |

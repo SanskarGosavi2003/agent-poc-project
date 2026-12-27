@@ -127,5 +127,9 @@ open(W2+'build.py','w').write(b);p=subprocess.run([sys.executable,W2+'build.py']
 # 8. tracks on viaducts and banks, open flyover ramps, lamp posts, then light and sky choices
 import tracks,look,subway,traffic;s=look.apply(traffic.apply(subway.apply(tracks.apply(open(O+'city.html').read()))));# no guessed name boards on the hand-made landmarks
 a="for(const q of XTR.names)if(q[7]!='shop'){const a=q[3]/100";assert s.count(a)==1;s=s.replace(a,"for(const q of XTR.names)if(q[7]!='shop'&&!LMK.has(q[5])){const a=q[3]/100")
+# landmark parts "quads": flat four-cornered panels (folded plates, shells, cloth). Their own field, so that a page opened before this change passes over them
+a=" for(const[X,Z,A,u,y,v,w,h,bg,fg,tx]of D.signs)";assert s.count(a)==1;s=s.replace(a,""" if(D.quads?.length){const P=[],K=[];for(const[X,Z,A,L]of D.quads){const c=cos(A),s=sin(A),Y=ter(X,Z);for(let i=0;i<L.length;i+=13){const k=C[L[i+12]];for(const j of[0,1,2,0,2,3]){const a=i+j*3;P.push(X+L[a]*c+L[a+2]*s,Y+L[a+1],Z-L[a]*s+L[a+2]*c);K.push(k.r,k.g,k.b)}}}
+  const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.computeVertexNormals();const o=new THREE.Mesh(g,LV.qm??=std({roughness:.85,side:THREE.DoubleSide,vertexColors:true}));o.castShadow=o.receiveShadow=true;o.userData.own=1;scene.add(o);LV.o.push(o)}
+"""+a)
 open(O+'city.html','w').write(s)
 s=open(O+'city.html').read();open(W2+'chk.mjs','w').write(s[s.index('<script type="module">')+22:s.rindex('</script>')]);print(subprocess.run(['node','--check',W2+'chk.mjs'],capture_output=True,text=True).stderr[:900] or 'syntax ok')

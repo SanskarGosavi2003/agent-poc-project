@@ -13,6 +13,7 @@ M={
 'Elphinstone College':('Elphinstone College','P','ground floor behind the trees, sides and back estimated'),
 'Esplanade Mansion':('Esplanade Mansion','P','as it stands now, in scaffolding; sides estimated'),
 'Kala Ghoda':('Kala Ghoda','R','horse statue estimated'),
+'Vidhan Bhavan':('Vidhan Bhavan','P','as it stands now, nets on the tower; north and west sides estimated'),
 'Flora Fountain':('Flora Fountain','P','back sides and the garden\'s far side estimated'),
 'Bombay High Court':('Bombay High Court','P','Maidan side; north half mirrored, back and courts estimated'),
 'Rajabai Clock Tower':('Rajabai Clock Tower and University Library','P','tower above 24 m; foot and library estimated'),
