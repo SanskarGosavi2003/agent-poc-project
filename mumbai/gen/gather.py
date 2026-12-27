@@ -7,7 +7,7 @@ F=H+'/../work/facts/';os.makedirs(F,exist_ok=True);LL=Transformer.from_crs(32643
 def ll(k,x,z):ox,oz=core.mid(k);return LL.transform(x+ox+core.CX,core.CY-(z+oz))
 def get(u,data=None,head={}):
     for i in range(5):
-        try:return json.load(urllib.request.urlopen(urllib.request.Request(u,data,{**UA,**head}),timeout=60))
+        try:return json.load(urllib.request.urlopen(urllib.request.Request(u,data,{**UA,**head}),timeout=100))
         except Exception as e:
             err=e;c=getattr(e,'code',0)
             if c in(400,401,403,404):raise
@@ -61,6 +61,37 @@ def wikidata():
     d=get('https://query.wikidata.org/sparql',urllib.parse.urlencode({'query':q}).encode(),{'Accept':'application/sparql-results+json'})['results']['bindings'];o={}
     for r in d:v=lambda n:r.get(n,{}).get('value');x,y=map(float,v('l')[6:-1].split());o.setdefault(v('p').split('/')[-1],[v('p').split('/')[-1],x,y,v('pLabel'),v('img'),v('cat'),v('y'),v('h'),v('fl')])
     json.dump({'failed':0,'rows':sorted(o.values())},open(F+'wikidata.raw.json','w'),ensure_ascii=False,separators=(',',':'));print('wikidata done:',len(o),'things,',sum(bool(q[4]) for q in o.values()),'with a picture')
+OSM={'edges':'nwr["barrier"]','plots':'wr["landuse"~"residential|commercial|industrial|retail|religious|education|railway|military"]','looks':'wr["building"][~"^(building:levels|building:colour|building:material|roof:shape|roof:colour|start_date|architect|height|building:part|image|wikidata)$"~"."]','names':'wr["building"]["name"]',
+ 'uses':'nwr[~"^(amenity|shop|office|craft|tourism|historic|leisure|healthcare)$"~"."]','street':'nwr[~"^(man_made|power|emergency|traffic_calming|advertising)$"~"."]','stops':'nwr["highway"~"street_lamp|bus_stop|crossing|traffic_signals|give_way|stop|elevator|steps"]','trees':'nwr["natural"~"tree|tree_row"]','doors':'node["entrance"]','roads':'way["highway"]'}
+def osm():
+    """OpenStreetMap with all its tags (ODbL), by theme, in strips from south to north; one request at a time, as the public servers ask"""
+    b=list(boxes());W,S_,E,N=min(q[0] for q in b),min(q[1] for q in b),max(q[2] for q in b),max(q[3] for q in b);SV=['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter']
+    for th in(os.environ.get('THEMES') or ','.join(OSM)).split(','):
+        p=F+f'osm_{th}.raw.json'
+        if os.path.exists(p) and time.time()-os.path.getmtime(p)<5*86400:continue
+        n=8 if th=='roads' else 3 if th in('uses','looks','street') else 1;out={};t0=time.time()
+        for i in range(n):
+            q=f'[out:json][timeout:90][bbox:{S_+(N-S_)*i/n:.5f},{W:.5f},{S_+(N-S_)*(i+1)/n:.5f},{E:.5f}];{OSM[th]};out tags geom;'
+            for k in range(6):
+                try:d=get(SV[k==3],urllib.parse.urlencode({'data':q}).encode());assert not d.get('remark'),d['remark'][:90];break
+                except Exception as e:
+                    err=e;time.sleep(6*(k+1))
+            else:print('osm',th,'strip',i,'failed',repr(err)[:120]);sys.exit(1)
+            for e in d['elements']:
+                g=[[round(e['lon'],7),round(e['lat'],7)]] if e['type']=='node' else [[round(v['lon'],7),round(v['lat'],7)] for v in e.get('geometry') or [] if v] or [[[round(v['lon'],7),round(v['lat'],7)] for v in m.get('geometry') or [] if v] for m in e.get('members',[]) if m.get('role')!='inner' and m.get('geometry')]
+                if g:out[e['type'][0]+str(e['id'])]=[e.get('tags',{}),g]
+            time.sleep(2)
+        json.dump(out,open(p,'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True);print('osm',th,len(out),round(time.time()-t0),'s',flush=True)
+def panoramax():
+    def one(b):
+        d=get('https://api.panoramax.xyz/api/search?limit=1000&bbox='+','.join(f'{v:.6f}' for v in b))['features'];return [[q['id'],*[round(c,6) for c in q['geometry']['coordinates'][:2]],q['properties'].get('view:azimuth'),q['properties'].get('datetime','')[:10],q['properties'].get('license')] for q in d],len(d)>=1000
+    b=list(boxes());crawl('panoramax',[(min(q[0] for q in b),min(q[1] for q in b),max(q[2] for q in b),max(q[3] for q in b))],one,1)
+def objects():
+    """street things Mapillary has placed on the map from its photos: lights, poles, signs, banners, benches, bins"""
+    tok=os.environ.get('MAPILLARY_TOKEN');hd={'Authorization':'OAuth '+tok} if tok else {}
+    def one(b):
+        d=get('https://graph.mapillary.com/map_features?limit=2000&fields=id,object_value,geometry,aligned_direction,last_seen_at&bbox='+','.join(f'{v:.6f}' for v in b),head=hd)['data'];return [[q['id'],*[round(c,7) for c in q['geometry']['coordinates'][:2]],q['object_value'],round(q.get('aligned_direction') or -1),q.get('last_seen_at')] for q in d if q.get('geometry')],len(d)>=2000
+    crawl('objects',tiles(.005),one,8)
 def key(kind,name,x,z):return f'{kind}:{name}:{round(x/5)}:{round(z/5)}'
 def match():
     """a street photo shows a place when it was taken 6 to 55 m from it, looks its way, and no other building stands between"""

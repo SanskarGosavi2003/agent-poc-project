@@ -21,8 +21,8 @@ jobs:
           python3 -m pip install -q --break-system-packages numpy shapely pyarrow pyproj
           mkdir -p site-data/f mumbai/work/base mumbai/work/gen mumbai/work/facts; cp site-data/s/*.json mumbai/work/base/; cp site-data/g/*_*.json mumbai/work/gen/
           [ -f site-data/f/photos.gz ] && gzip -dc site-data/f/photos.gz > mumbai/work/facts/photos.raw.json
-          python3 mumbai/gen/gather.py wikidata; python3 mumbai/gen/gather.py commons
-          if [ -n "$MAPILLARY_TOKEN" ]; then python3 mumbai/gen/gather.py photos; else echo "::warning::no MAPILLARY_TOKEN: street photos not renewed"; fi
+          python3 mumbai/gen/gather.py wikidata osm panoramax; python3 mumbai/gen/gather.py commons
+          if [ -n "$MAPILLARY_TOKEN" ]; then python3 mumbai/gen/gather.py photos objects; else echo "::warning::no MAPILLARY_TOKEN: street photos not renewed"; fi
           python3 mumbai/gen/gather.py match; cat mumbai/work/facts/FACTS.md >> "$GITHUB_STEP_SUMMARY"
       - name: Keep it
         env: { GH_TOKEN: '${{ github.token }}' }
