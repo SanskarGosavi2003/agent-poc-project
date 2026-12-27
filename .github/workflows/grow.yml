@@ -27,6 +27,7 @@ jobs:
         run: |
           python3 -m pip install -q --break-system-packages numpy shapely pillow pyarrow pyproj
           mkdir -p site-data/g mumbai/work/base mumbai/work/gen; cp site-data/s/*.json mumbai/work/base/; cp site-data/g/* mumbai/work/gen/ 2>/dev/null || true
+          mkdir -p mumbai/work/facts; for r in site-data/f/raw/*.gz; do [ -e "$r" ] && gunzip -c "$r" > mumbai/work/facts/$(basename "$r" .gz); done; true          # what the curator has found
           set +e; python3 mumbai/gen/fetch.py site-data/g ${{ inputs.force && '--force' || '' }}; c=$?; [ $c = 3 ] && exit 0; [ $c = 0 ] && echo "go=1" >> "$GITHUB_OUTPUT"; exit $c
       - name: Build the site as it is
         if: steps.new.outputs.go

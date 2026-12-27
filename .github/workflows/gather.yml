@@ -34,4 +34,5 @@ jobs:
           for r in mumbai/work/facts/*.raw.json; do gzip -9nc "$r" > site-data/f/raw/$(basename "$r").gz; done; du -sh site-data/f
           cd site-data; git add -A f; if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Facts about how the places look"
+          export GIT_COMMITTER_NAME='github-actions[bot]' GIT_COMMITTER_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'          # the rebase writes the commit again and needs a name too
           git pull -q --rebase origin site-data; git push -q origin HEAD:site-data

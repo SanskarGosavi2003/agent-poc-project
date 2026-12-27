@@ -20,4 +20,8 @@ def apply(t):
     g("nb=max(1,floor(L/cw0+1e-4)),cw=L/nb,dx=","nb=max(1,floor(L/(cwr||cw0)+1e-4)),cw=L/nb,dx=")
     g("q=(k,c=1)=>add(k,cx,y,cz,dx,dz,nx,nz,cw,fh,c)","q=(k,c=1)=>add(k,cx,y,cz,dx,dz,nx,nz,k=='chajja'||k=='grille'||(k=='frame'&&s!=0)?cw*ws:cw,fh,c)")
     g("bal=col>.62&&s==1&&!low&&!mk;","bal=col>bt&&s==1&&!low&&!mk;")
+    # street lights: where photos show real ones (base.lamps: x, z, turn, class, width; gen/layers/lamps.py) the invented ones within 24 m go. The arm reaches over the street, not along it
+    g("lampA.length=0;for(const q of h)lampA.push(q)}","lampA.length=0;for(const q of h)lampA.push(q);const RL=(base.lamps??[]).map(q=>[q[0]/10,ter(q[0]/10,q[1]/10)+.3,q[1]/10,q[2]/100,q[3],q[4]/10,1]);if(RL.length){const g=new Map;for(const q of RL){const k=floor(q[0]/24)+','+floor(q[2]/24);(g.get(k)??g.set(k,[]).get(k)).push(q)}const f=lampA.filter(q=>{const I=floor(q[0]/24),J=floor(q[2]/24);for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)for(const o of g.get((I+u)+','+(J+v))??[])if(abs(o[1]-q[1])<4&&hypot(o[0]-q[0],o[2]-q[2])<24)return false;return true});lampA.length=0;lampA.push(...RL,...f)}}")
+    g("a=Math.atan2(dz*q,-dx*q)-PI/2,y=ter(x,z)+.1;plinth(","a=Math.atan2(-dz*q,dx*q),y=ter(x,z)+.1;plinth(")
+    g("Math.atan2(dz*s,-dx*s)-PI/2,k,r.w])","Math.atan2(-dz*s,dx*s),k,r.w])")
     return t
