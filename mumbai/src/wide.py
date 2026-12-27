@@ -1,0 +1,58 @@
+"""wide.py: the page side of margin.py. HX, HZ: how far this area is loaded (its own ground and a strip of the neighbours); PX, PZ: half the spacing of the areas, where one ends and the next begins. The change to the next area comes just past the border, inside the strip both have."""
+import re
+from margin import PX,PZ,HX,HZ
+def apply(t):
+    def g(a,b,n=1):
+        nonlocal t;assert t.count(a)==n,(t.count(a),a[:90]);t=t.replace(a,b)
+    g("const [HX,HZ]=base.half,",f"const PX={PX},PZ={PZ},[HX,HZ]=base.half,")
+    # places of other areas, in spacings
+    L=t.split('\n')
+    for i,l in enumerate(L):
+        if '2*HX' in l and any(q in l for q in('const BCH=','Rajiv Gandhi Sea Link|Atal Setu','const sqAhead=','const ox=SQ[0]*2*HX',"'Station',x-ox+c*2*HX",'const ox=(c-SQ[0])*2*HX','const x=(c-SQ[0])*2*HX','const h=[n,y,x+(c-SQ[0])*2*HX','const x=X((c-SQ[0])*2*HX)','a-ci*2*HX',"'Area of Mumbai',(c-SQ[0])*2*HX",'x:pc.x-o[0]*2*HX')):L[i]=l.replace('2*HX','2*PX').replace('2*HZ','2*PZ')
+    t='\n'.join(L)
+    for a,b in(("box:[ox-HX,oz-HZ,ox+HX,oz+HZ]","box:[ox-PX,oz-PZ,ox+PX,oz+PZ]"),("b:[ox-HX,oz-HZ,ox+HX,oz+HZ]","b:[ox-PX,oz-PZ,ox+PX,oz+PZ]"),("if(x+HX<x0||x-HX>x1||z+HZ<z0||z-HZ>z1)continue","if(x+PX<x0||x-PX>x1||z+PZ<z0||z-PZ>z1)continue"),
+        ("(b-a+1)*HX*2","(b-a+1)*PX*2"),("(d-c+1)*HZ*2","(d-c+1)*PZ*2"),("(a*2-1)*HX,(b*2+1)*HX","(a*2-1)*PX,(b*2+1)*PX"),("(c*2-1)*HZ,(d*2+1)*HZ","(c*2-1)*PZ,(d*2+1)*PZ"),("Math.round(a/2/HX),ri=Math.round(b/2/HZ)","Math.round(a/2/PX),ri=Math.round(b/2/PZ)")):g(a,b)
+    left=[l[max(0,m.start()-50):m.start()+20] for l in t.split('\n') for m in re.finditer(r'2\*HX|/2/HX|HX\*2',l)];assert len(left)==5,left       # sea picture, ground picture, small map
+    # pictures laid over the ground
+    t=t.replace('vec2(3866.,2056.)',f'vec2({HX}.,{HZ}.)').replace('vec2(7732.,4112.)',f'vec2({2*HX}.,{2*HZ}.)');cw,ch=4608,round(4608*HZ/HX)
+    g("k=4096/7732;c.width=4096;c.height=2178;",f"k={cw}/{2*HX};c.width={cw};c.height={ch};");g("fillRect(0,0,4096,2178)",f"fillRect(0,0,{cw},{ch})");g("((x+3866)*k,(z+2056)*k)",f"((x+{HX})*k,(z+{HZ})*k)");g("getImageData(0,0,4096,2178).data,o=new Uint8Array(4096*2178)",f"getImageData(0,0,{cw},{ch}).data,o=new Uint8Array({cw}*{ch})");g("DataTexture(o,4096,2178,",f"DataTexture(o,{cw},{ch},")
+    g("LGW=3093,LGH=1645,",f"LGW={int(2*HX/2.5)+1},LGH={int(2*HZ/2.5)+1},");g("(x+3866)/LGS-.5,cj=(z+2056)/LGS",f"(x+{HX})/LGS-.5,cj=(z+{HZ})/LGS")
+    # the next area is fetched by the distance to the border and taken 20 m past it, at the very spot where the car is
+    g("[[pc.x,pc.vx,HX,1],[pc.z,pc.vz,HZ,0]]","[[pc.x,pc.vx,PX,1],[pc.z,pc.vz,PZ,0]]");g("[[pc.x,HX,1],[pc.z,HZ,0]]","[[pc.x,PX,1],[pc.z,PZ,0]]");g("-HX+30,HX-30","-PX+30,PX-30");g("-HZ+30,HZ-30","-PZ+30,PZ-30")
+    g("function edge(){const a=pc.x>HX-9?1:pc.x<9-HX?-1:0,b=pc.z>HZ-9?1:pc.z<9-HZ?-1:0;","function edge(){const a=pc.x>PX+20?1:pc.x<-PX-20?-1:0,b=pc.z>PZ+20?1:pc.z<-PZ-20?-1:0;")
+    g("{say('The next area is not built yet');return}const k=26/max(.35,abs(o[0]?sin(pc.h):cos(pc.h)))*Math.sign(pc.v||1);","{if(o[0])pc.x=o[0]*(PX+20);else pc.z=o[1]*(PZ+20);say('The next area is not built yet');return}const k=0;")
+    g("st:{x:pc.x-","st:{at:Date.now(),vx:pc.vx,vz:pc.vz,x:pc.x-")
+    # while the other page was called the car drove on
+    g("const place99=s=>{","const place99=s=>{if(s.at){const t=clamp((Date.now()-s.at)/1000+.09,0,1.2);s.x+=s.vx*t;s.z+=s.vz*t}")
+    # whatever is thrown for a house, a tree, a street or a wall is thrown by its place on the city map, so that both areas come to the same
+    g("const rr=(a,b)=>a+(b-a)*R(),","const RS=(x,z)=>{seed=Math.imul(Math.round((x+SQ[0]*7732)*10),73856093)^Math.imul(Math.round((z-SQ[1]*4112)*10),19349663)};const rr=(a,b)=>a+(b-a)*R(),")
+    g("b.c=[x*.2/c.length,z*.2/c.length];return}const","b.c=[x*.2/c.length,z*.2/c.length];return}RS(b[5][0]/10,b[5][1]/10);const")
+    P="RS(r.p[0],r.p[2]);";E="RS(e.p[0],e.p[2]);"
+    g("if(k<5&&L>14&&!r.sub&&r.ix!=-1){","if(k<5&&L>14&&!r.sub&&r.ix!=-1){"+P);g("for(const r of RD){if(!KBL0(r))continue;const p=r.p,n=p.length/3,c0=","for(const r of RD){if(!KBL0(r))continue;"+P+"run=0;on=false;const p=r.p,n=p.length/3,c0=")
+    g("for(const r of RD){if(!r.kerb||r[2]>3||LKD(r)||r.L<20)continue;","for(const r of RD){if(!r.kerb||r[2]>3||LKD(r)||r.L<20)continue;"+P)
+    g("e[4]=='Western Express Highway'||e.L<9)continue;","e[4]=='Western Express Highway'||e.L<9)continue;"+E)
+    g("for(const[k,c]of SITE.walls){const col","for(const[k,c]of SITE.walls){RS(c[0]/10,c[1]/10);const col");g("for(const[x,z]of SITE.gates){const s=nearSeg(x,z);","for(const[x,z]of SITE.gates){RS(x,z);const s=nearSeg(x,z);")
+    g("for(const[x,z,m]of T[k]){const y=ter(x,z),t=R();","for(const[x,z,m]of T[k]){RS(x,z);const y=ter(x,z),t=R();")
+    g("for(const b of BL){const s=b[0];if(s==0||s==4||s==6||R()<.4)continue;","for(const b of BL){const s=b[0];if(s==0||s==4||s==6)continue;if(b[5]?.length)RS(b[5][0]/10,b[5][1]/10+7);if(R()<.4)continue;")
+    g("for(const r of RD)for(const[a,b]of r.sh??[])for(let d=a+rr(0,4);d<b;d+=rr(5.4,9)){if(R()<.35)continue;","for(const r of RD)for(const[a,b]of r.sh??[])for(let d=(RS(r.p[0]+a,r.p[2]+3),a+rr(0,4));d<b;d+=rr(5.4,9)){if(R()<.35)continue;")
+    g("for(const p of PK){p.V=p.vk?","for(const p of PK){RS(p.x,p.z);p.V=p.vk?")
+    # the same for all that is worked out from a position: the position in the city, not in the area; and a number for each house and street that is the same everywhere
+    g("const RS=(x,z)=>{","const WX=SQ[0]*7732,WZ=-SQ[1]*4112,GI=(x,z)=>abs(Math.imul(Math.round((x+WX)*10),73856093)^Math.imul(Math.round((z+WZ)*10),19349663))%99991,RS=(x,z)=>{")
+    for q in("x*3.17+z*7.31","x*1.3+z*2.9","cx*1.7+cz*.9","cx+cz*3.3","cx*5.1+cz","x*3.1+z","gx+gz*3","X*12.9898+Z*78.233","X*39.34+Z*11.13","X*7.1+Z*3.7","X+Z*5.3"):
+        m=re.fullmatch(r"([a-zA-Z]+)(\*[\d.]+)?\+([a-zA-Z]+)(\*[\d.]+)?",q);g(f"h01({q})",f"h01(({m[1]}+WX){m[2] or ''}+({m[3]}+WZ){m[4] or ''})")
+    g("h01(c[0]*.7+c[1])","h01((c[0]+WX*10)*.7+c[1]+WZ*10)");g("%9973:ri)*1.7","%9973:GI(r.p[0],r.p[2]))*1.7");g("floor(X/220)*3.1+floor(Z/220)*7.7","floor((X+WX)/220)*3.1+floor((Z+WZ)/220)*7.7");g("h01(ri*3.7+","h01(GI(r.p[0],r.p[2])*3.7+")
+    g("(bi*7919%100)","(GI(cx,cz)*7919%100)",2);g("(bi*31%97)","(GI(cx,cz)*31%97)");g("(bi*53%89)","(GI(cx,cz)*53%89)")
+    # as many vehicles and people to the kilometre as before
+    g("NV=2600,","NV=3500,");g("NP=1700,","NP=2250,")
+    # the traffic round the car goes along into the next area
+    g("hour,car:pc.car,col:pc.col,","hour,cars:giveCars(o[0]*2*PX,o[1]*2*PZ),car:pc.car,col:pc.col,")
+    g("function edge(){","""function giveCars(ox,oz){const L=[];for(const c of cars){if(c===ride||!c.e)continue;eAt(c.e,c.s,t1);if(hypot(t1.x-pc.x,t1.z-pc.z)<320)L.push([c.t,c.V.k,c.c,+(c.x??t1.x).toFixed(2)-ox,+(c.z??t1.z).toFixed(2)-oz,+t1.y.toFixed(2),+t1.dx.toFixed(3),+t1.dz.toFixed(3),+c.v.toFixed(2),c.rv,c.m])}return L}
+function takeCars(L,dt){const out=c=>{const A=c.e.ln[c.l],i=A.indexOf(c);if(i>=0)A.splice(i,1)},D=cars.filter(c=>c!==ride).map(c=>{eAt(c.e,c.s,t1);return[hypot(t1.x-pc.x,t1.z-pc.z),c]}).sort((a,b)=>a[0]-b[0]),N=D.filter(q=>q[0]<330).map(q=>q[1]),F=D.filter(q=>q[0]>=330).map(q=>q[1]);for(const c of N)out(c);
+ for(const[t,k,col,x,z,y,dx,dz,v,rv,m]of L){if(!VM[k])continue;const q=surf(x,z,y);if(!q.r||q.d>q.w+2)continue;const r=q.r,p=r.p,i=q.i*3,rev=(p[i+3]-p[i])*dx+(p[i+5]-p[i+2])*dz<0?1:0,e=DE.find(e=>e.r===r&&!!e.rev==!!rev)??DE.find(e=>e.r===r);if(!e)continue;const a=r.sl[q.i]+q.t*(r.sl[q.i+1]-r.sl[q.i]);let s=clamp((e.rev?r.L-a:a)+v*dt,.1,e.L-.1),l=0,b=1e9;
+  eAt(e,s,t1);for(let j=0;j<e.of.length&&j<e.ln.length;j++){const d=hypot(t1.x-t1.dz*e.of[j]-x-dx*v*dt,t1.z+t1.dx*e.of[j]-z-dz*v*dt);if(d<b){b=d;l=j}}let c=N.pop();if(!c){c=F.pop();if(!c)break;out(c)}if(c.V.k!=k){c.V=VM[k];c.len=c.V.len}c.t=t;c.c=col;c.rv=rv;c.m=m??c.m;c.v=v;c.e=e;c.l=l;c.s=s;const A=e.ln[l];if(A.some(o=>abs(o.s-s)<(o.len+c.len)/2)){N.push(c);continue}A.push(c);A.sort((a,b)=>b.s-a.s);c.pe=null;choose(c);c.x=null}
+ for(const c of N){let ok=0;for(let q=0;q<30&&!ok;q++){if(!place(c))break;eAt(c.e,c.s,t1);if(hypot(t1.x-pc.x,t1.z-pc.z)>330)ok=1;else out(c)}if(!ok)cars.splice(cars.indexOf(c),1)}}
+let edT=0;
+function edge(){""")
+    g("if(FRM){sqGo=1;upM({t:'cross'","if(FRM){const T=performance.now();if(T-edT<300)return;edT=T;sqGo=1;upM({t:'cross'")
+    g("pc.dry=[s.x,s.z]}pc.v=s.v;","pc.dry=[s.x,s.z]}if(s.cars)takeCars(s.cars,clamp((Date.now()-s.at)/1000+.09,0,1.2));pc.v=s.v;")
+    return t

@@ -34,18 +34,18 @@ Status: **photo-matched** = monument measured from licensed photos and compared 
 | 24 | Mumbai Mint | basic | yes |
 | 25 | General Post Office | basic | yes |
 | 26 | Ballard Estate Port Trust | basic | yes |
-| 27 | Elphinstone College | **photo-matched**; ground floor behind the trees, sides and back estimated | not yet |
-| 28 | David Sassoon Library | **photo-matched**; sides and back estimated | not yet |
-| 29 | Army Navy Building | **photo-matched**; sides and back estimated | not yet |
-| 30 | Esplanade Mansion | **photo-matched**; as it stands now, in scaffolding; sides estimated | not yet |
-| 31 | Kala Ghoda | rough model; horse statue estimated | not yet |
+| 27 | Elphinstone College | **photo-matched**; ground floor behind the trees, sides and back estimated | yes |
+| 28 | David Sassoon Library | **photo-matched**; sides and back estimated | yes |
+| 29 | Army Navy Building | **photo-matched**; sides and back estimated | yes |
+| 30 | Esplanade Mansion | **photo-matched**; as it stands now, in scaffolding; sides estimated | yes |
+| 31 | Kala Ghoda | rough model; horse statue estimated | yes |
 | 32 | Leopold Cafe | basic | yes |
 | 33 | Colaba Causeway Cusrow Baug | basic | yes |
 | 34 | Afghan Church | basic | yes |
 | 35 | Sassoon Dock | basic | yes |
 | 36 | Radio Club | basic | yes |
 | 37 | Mantralaya | basic | yes |
-| 38 | Vidhan Bhavan | **photo-matched**; as it stands now, nets on the tower; north and west sides estimated | not yet |
+| 38 | Vidhan Bhavan | **photo-matched**; as it stands now, nets on the tower; north and west sides estimated | yes |
 | 39 | Air India Building | basic | yes |
 | 40 | Trident Oberoi Nariman Point | basic | yes |
 | 41 | Express Towers | basic | yes |

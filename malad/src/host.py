@@ -5,8 +5,8 @@ shutil.rmtree(O,ignore_errors=True);os.makedirs(O+'/three')
 for f in os.listdir(H):
     if re.search(r'\.(json|webp|jpg|png|txt)$',f):shutil.copy(f'{H}/{f}',O)
 C=H+'/../mumbai/work/page';os.makedirs(O+'/s')
-for f in os.listdir(C+'/s'):
-    if re.fullmatch(r'-?\d+_-?\d+\.json',f):shutil.copy(f'{C}/s/{f}',O+'/s')
+# every area with a strip of its neighbours round it (needs numpy, shapely, Pillow)
+import subprocess,sys;subprocess.run([sys.executable,H+'/../mumbai/src/margin.py',O+'/s'],check=True)
 A=''
 for src,name in((H+'/index.html','malad.html'),(C+'/city.html','city.html')):
     t=open(src).read();a=re.search(r'<script type="importmap">.*?</script>',t)[0]

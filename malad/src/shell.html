@@ -29,6 +29,7 @@ addEventListener('message',e=>{const m=e.data;if(!m?.mb3)return;const o=[cur,nxt
  if(m.t=='jump'){const q=cur;kill(nxt);nxt=want=null;cur=null;kill(q);cur=open_('s='+s+'&'+m.h,0,String(m.n||'').slice(0,60));return}
  if(m.t=='cross'){const st=m.st,h='s='+s+'&'+(`o=${st.hour.toFixed(2)}&car=${st.car}&d=1&x=${st.x.toFixed(1)}&z=${st.z.toFixed(1)}&h=${st.h.toFixed(3)}&y=${(+st.y||0).toFixed(1)}&v=${Math.max(0,Math.min(14,st.v)).toFixed(1)}`);
   if(small){const q=cur;cur=null;kill(q);cur=open_(h,0);return}
-  want={s,st};if(nxt?.s!=s){kill(nxt);nxt=open_(h,1)}if(!nxt.ready)send(cur,{t:'say',x:'The next area is almost ready'});go()}});
-setInterval(()=>{/* a hidden area that never finished: open it the plain way */if(want&&nxt&&!nxt.ready&&performance.now()-nxt.t>75000){const h=JSON.parse(nxt.f.name.slice(4)).h,q=cur;kill(nxt);nxt=want=null;cur=null;kill(q);cur=open_(h,0)}},3000);
+  /* not built yet: the car stays in the area it is in, which goes on for half a kilometre past the border, and asks again */
+  if(nxt?.s!=s){kill(nxt);nxt=open_(h,1)}if(!nxt.ready){nxt.asked=performance.now();nxt.h=h;/* Malad's own page ends at its border: it waits there */if(cur.s=='0_0'){want={s,st};send(cur,{t:'say',x:'The next area is almost ready'})}else send(cur,{t:'free'});return}want={s,st};go()}});
+setInterval(()=>{/* a hidden area that never finished: open it the plain way */if(nxt&&!nxt.ready&&performance.now()-nxt.t>75000&&performance.now()-(nxt.asked??-1e9)<4000){const h=nxt.h,q=cur;kill(nxt);nxt=want=null;cur=null;kill(q);cur=open_(h,0)}},3000);
 </script></body></html>

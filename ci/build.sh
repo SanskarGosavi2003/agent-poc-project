@@ -1,6 +1,7 @@
 # ci/build.sh dataFolder : builds the whole site into malad/site on any Linux machine. dataFolder: a checkout of branch site-data. ALT= (empty) for a test address
 set -euo pipefail; cd "$(dirname "$0")/.."; D=$(realpath "$1")
 mkdir -p malad/work mumbai/work/page/s
+python3 -c "import numpy,shapely,PIL" 2>/dev/null || python3 -m pip install -q --break-system-packages numpy shapely pillow   # margin.py
 [ -d malad/work/node_modules/three ] || npm i --prefix malad/work --no-audit --no-fund --ignore-scripts three@0.170.0
 cp "$D"/s/*.json mumbai/work/page/s/
 python3 - <<'P'

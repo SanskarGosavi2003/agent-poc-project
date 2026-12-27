@@ -1,4 +1,5 @@
 node_modules/
 .qodo/
-.env__pycache__/
+.env
 /site-data/
+__pycache__/

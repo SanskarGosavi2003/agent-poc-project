@@ -132,4 +132,6 @@ a=" for(const[X,Z,A,u,y,v,w,h,bg,fg,tx]of D.signs)";assert s.count(a)==1;s=s.rep
   const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.computeVertexNormals();const o=new THREE.Mesh(g,LV.qm??=std({roughness:.85,side:THREE.DoubleSide,vertexColors:true}));o.castShadow=o.receiveShadow=true;o.userData.own=1;scene.add(o);LV.o.push(o)}
 """+a)
 open(O+'city.html','w').write(s)
+# 9. a strip of the neighbours in full detail round every area
+import wide;s=wide.apply(open(O+'city.html').read());open(O+'city.html','w').write(s)
 s=open(O+'city.html').read();open(W2+'chk.mjs','w').write(s[s.index('<script type="module">')+22:s.rindex('</script>')]);print(subprocess.run(['node','--check',W2+'chk.mjs'],capture_output=True,text=True).stderr[:900] or 'syntax ok')
