@@ -35,6 +35,7 @@ CSS='''<style>
 @media(pointer:coarse){.drive #map{inset:62px auto auto 16px;width:104px;height:104px}.drive #s1{left:132px;top:96px;bottom:auto;max-width:calc(100vw - 150px);font-size:17px}.drive #dash{bottom:128px}#spd{font-size:46px}.drive #turn{top:182px}}
 @media(max-width:600px){#bar button{padding:0 12px}#top button{width:42px}.drive #dash{width:auto;max-width:none}#turn{top:72px}#find{left:16px}#info{top:72px}#go{bottom:96px}}
 #top #d-snd{order:0!important}#menu #names{display:block!important}@media(max-width:600px){#cmp{bottom:100px}#s1{max-width:calc(100vw - 236px)}}
+#news b{display:block;margin:10px 0 2px;font-size:13px}#news p{margin:2px 0;font-size:13px;overflow-wrap:anywhere}#news button{margin-top:8px;min-height:40px;background:rgba(255,255,255,.12)}
 .bare #top,.bare #menu{display:none!important}
 </style></head>'''
 JS=r'''<div id="top" class="glass"><button id="p-find" aria-label="Search" title="Search">@find</button><button id="p-menu" aria-label="Settings" title="Settings (M)" aria-expanded="false">@menu</button></div>
@@ -46,9 +47,12 @@ const row=(name,id,c)=>{const b=$(id);if(!b)return;const r=el('div','row'+(c?' '
 M.append(el('h2','','How to go about'));const G=el('div');G.id='modes';M.append(G);const P=['tour','orbit','walk','ride','drive'].map(k=>{const b=el('button','',k[0].toUpperCase()+k.slice(1));b.onclick=()=>{$('m-'+k).click();open(false)};G.append(b);return[k,b]});
 M.append(el('h2','dro','Your car'));row('Car','d-car','dro');row('Colour','d-col','dro');row('Stuck? Back on the road','d-reset','dro');$('d-col').textContent='Next colour';
 M.append(el('h2','','City'));const h=el('div','row');h.append(document.querySelector('label[for=hour]'));M.append(h);row('Clock runs','play');row('Monsoon','rain');row('Colour of the sky','sky');row('Names on buildings','names');
+M.append(el('h2','','What is new'));const NW=el('div');NW.id='news';M.append(NW);let nwn=6,nwd=null;
+const news=()=>{NW.textContent='';if(!nwd)return NW.append(el('p','','Loading'));if(!nwd.length)return NW.append(el('p','','Nothing yet'));for(const q of nwd.slice(0,nwn)){NW.append(el('b','',new Date(q.day.replace(' ','T')+'Z').toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));for(const[a,x]of q.news.slice(0,8))NW.append(el('p','',a+': '+x));if(q.news.length>8)NW.append(el('p','','and '+(q.news.length-8)+' more areas'))}if(nwd.length>nwn){const b=el('button','','Older changes');b.onclick=()=>{nwn+=12;news()};NW.append(b)}};
+const getNews=()=>{if(nwd)return;news();fetch('changes.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{nwd=d;news()})};
 const s=$('src'),full=el('p');full.innerHTML=s.innerHTML;if(!matchMedia('(pointer:coarse)').matches)M.append(el('p','','W A S D or arrows to drive, Space for the handbrake. C view, H horn, R back on the road, M settings, U hide everything.'));M.append(full);
 s.innerHTML='© OpenStreetMap and others. <a href="credits.txt">Credits</a>';for(const q of document.querySelectorAll('#bar .seg:nth-of-type(n+2)'))q.remove();
-const open=v=>{B.toggle('menued',v);$('p-menu').setAttribute('aria-expanded',v);if(v){B.remove('finding');for(const[k,b]of P)b.setAttribute('aria-pressed',$('m-'+k).getAttribute('aria-pressed'))}},find=v=>{B.toggle('finding',v);if(v){open(false);$('q').focus()}else $('q').blur()};
+const open=v=>{B.toggle('menued',v);$('p-menu').setAttribute('aria-expanded',v);if(v){getNews();B.remove('finding');for(const[k,b]of P)b.setAttribute('aria-pressed',$('m-'+k).getAttribute('aria-pressed'))}},find=v=>{B.toggle('finding',v);if(v){open(false);$('q').focus()}else $('q').blur()};
 $('p-menu').onclick=e=>{open(!B.contains('menued'));e.currentTarget.blur()};$('p-find').onclick=()=>find(!B.contains('finding'));$('res').addEventListener('click',()=>setTimeout(find,0,false));
 M.addEventListener('click',e=>{if(e.target.tagName=='BUTTON')e.target.blur()});$('hour').addEventListener('change',()=>$('hour').blur());
 addEventListener('pointerdown',e=>{if(e.target.tagName=='CANVAS'){open(false);find(false)}},true);

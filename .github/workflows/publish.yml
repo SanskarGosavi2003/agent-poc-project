@@ -28,20 +28,49 @@ jobs:
           # the live site opens the next area on its twin address; a test address has no twin
           ALT: ${{ github.ref == 'refs/heads/main' && 'https://b.mumbai3d.pages.dev' || '' }}
         run: bash ci/build.sh site-data
-      - name: Browser for the checks
+      - name: Nothing that was built may get lost
+        run: python3 ci/keep.py malad/site --selftest --live ${{ github.ref == 'refs/heads/main' && 'https://mumbai3d.pages.dev' || 'https://test.mumbai3d.pages.dev' }}
+      - uses: actions/upload-artifact@v6
+        with: { name: site, path: malad/site, retention-days: 3, include-hidden-files: true }
+  # every area in a real browser, many machines side by side
+  areas:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with: { name: site, path: malad/site }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - name: Browser
         run: |
           npm i --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright@1.63.0
           cd "$RUNNER_TEMP/tools" && npx playwright install --with-deps chromium
-      - name: Check every area
+      - name: Check these areas
         env: { TRAFFIC: '1', SITE: malad/site }
         run: |
           export NODE_PATH="$RUNNER_TEMP/tools/node_modules" OUT="$RUNNER_TEMP/areas"
-          node mumbai/src/ramp.cjs malad/site/city.html $(python3 -c "import json;print(*json.load(open('mumbai/src/names.json')))")
-          python3 ci/gate.py "$OUT.audit.json"
+          # biggest first, dealt round, so that every machine gets about the same
+          A=$(python3 -c "import json,os;n=sorted(json.load(open('mumbai/src/names.json')),key=lambda k:(-os.path.getsize(f'malad/site/s/{k}.json') if os.path.exists(f'malad/site/s/{k}.json') else 0,k));print(*n[${{ matrix.part }}::8])")
+          node mumbai/src/ramp.cjs malad/site/city.html $A; cp "$OUT.audit.json" part${{ matrix.part }}.json
       - uses: actions/upload-artifact@v6
-        with: { name: site, path: malad/site, retention-days: 3, include-hidden-files: true }
+        with: { name: 'part-${{ matrix.part }}', path: 'part${{ matrix.part }}.json', retention-days: 3 }
+  judge:
+    needs: areas
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with: { pattern: 'part-*', path: parts, merge-multiple: true }
+      - name: All areas together
+        run: |
+          python3 -c "import json,glob;d={};[d.update(json.load(open(f))) for f in sorted(glob.glob('parts/*.json'))];json.dump(d,open('all.json','w'))"
+          python3 ci/gate.py all.json
   publish:
-    needs: build
+    needs: judge
     if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15

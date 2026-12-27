@@ -1,0 +1,20 @@
+# From open photos to measured 3D points of a place (mumbai/gen/photo/solve.py). A test: it changes nothing on the site.
+name: Photo to 3D
+on:
+  push: { branches: [main], paths: ['mumbai/gen/photo/**', '.github/workflows/photo3d.yml'] }
+  workflow_dispatch: {}
+permissions: { contents: read }
+concurrency: { group: photo3d, cancel-in-progress: true }
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, matrix: { place: [gateway, csmt, taj, mountmary] } }
+    steps:
+      - uses: actions/checkout@v6
+      - name: Measure
+        run: |
+          python3 -m pip install -q --break-system-packages pycolmap numpy pillow
+          python3 mumbai/gen/photo/solve.py ${{ matrix.place }} out; { echo '```'; cat out/report.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; rm -rf out/img out/db.db*
+      - uses: actions/upload-artifact@v6
+        with: { name: 'points-${{ matrix.place }}', path: out, retention-days: 14 }
