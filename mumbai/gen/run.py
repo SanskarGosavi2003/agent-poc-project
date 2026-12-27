@@ -4,9 +4,9 @@ Every layer is made twice and must come out the same. Items with a fault are lef
 Result: work/gen/<area>.json (layers) and work/gen/ledger.json; STATUS.md is the report. Ends with 1 only if a check itself does not work or everything fails."""
 import json,os,sys,time,hashlib,importlib,traceback,multiprocessing as mp
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[H,H+'/layers'];import core,check
-G=os.environ.get('GEN',H+'/../work/gen/');LAYERS=['use','faith','works','pumps','sites','civic','courts']   # in this order: a later layer keeps clear of the earlier ones
+G=os.environ.get('GEN',H+'/../work/gen/');LAYERS=['use','faith','works','pumps','sites','civic','courts','harbour','shore']   # in this order: a later layer keeps clear of the earlier ones
 md=lambda *a:hashlib.md5('|'.join(a).encode()).hexdigest()[:12];rd=lambda p:open(p).read()
-SRC={'courts':lambda r,k:[q for q in r.cut('land_use',k) if q['class']=='pitch'],'sites':lambda r,k:[q for q in r.cut('land_use',k) if q['class']=='construction'],'civic':lambda r,k:[q for q in r.cut('place',k) if q['basic_category'] in('hospital','specialty_hospital','high_school','elementary_school','middle_school','college_university','police_station','fire_station')],
+SRC={'shore':lambda r,k:[],'harbour':lambda r,k:[q for q in r.cut('infrastructure',k) if q['class'] in('pier','ferry_terminal')],'courts':lambda r,k:[q for q in r.cut('land_use',k) if q['class']=='pitch'],'sites':lambda r,k:[q for q in r.cut('land_use',k) if q['class']=='construction'],'civic':lambda r,k:[q for q in r.cut('place',k) if q['basic_category'] in('hospital','specialty_hospital','high_school','elementary_school','middle_school','college_university','police_station','fire_station')],
      'faith':lambda r,k:[q for q in r.cut('building',k) if q['subtype']=='religious' or q['class'] in('mosque','temple','church','chapel','cathedral','religious','shrine')]+[q for q in r.cut('place',k) if 'place_of_worship' in (q['basic_category'] or '')],
      'works':lambda r,k:[q for q in r.cut('infrastructure',k) if q['class'] in('storage_tank','silo','water_tower','communication_tower','helipad','artwork','fountain')],'pumps':lambda r,k:[q for q in r.cut('place',k) if q['basic_category'] in('gas_station','fueling_station')]}
 RAWC=None
@@ -44,7 +44,7 @@ def report():
         if not os.path.exists(f):continue
         d=json.load(open(f));row=[k]
         for L in LAYERS:
-            o=d[L];n=len(o['items'])+len(o['set']);T[L]['made']+=n;T[L]['src']+=o['src'];sk[L].update(o['skip']);ks.update(i['kind'] for i in o['items']);row.append(str(n));O+=[f'{k} {t}' for t in o.get('out',[])]
+            o=d[L];n=len(o['items'])+len(o['set'])+len(o.get('drop',[]));T[L]['made']+=n;T[L]['src']+=o['src'];sk[L].update(o['skip']);ks.update(i['kind'] for i in o['items']);row.append(str(n));O+=[f'{k} {t}' for t in o.get('out',[])]
             if 'refused' in o:ref.append(f"- {k} {L}: {o['refused']}")
         R.append('| '+' | '.join(row)+' |')
     t='# What the generators have built\n\nWritten by `mumbai/gen/run.py`; do not edit.\n\n| Layer | On the map | Built or changed |\n|---|---|---|\n'+'\n'.join(f"| {L} | {T[L]['src']} | {T[L]['made']} |" for L in LAYERS)

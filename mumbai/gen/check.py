@@ -5,7 +5,7 @@ import json,math,copy,os,numpy as np,shapely
 from shapely.geometry import Polygon,LineString,Point,box
 HX,HZ=3866,2056;FULL={'box','hip','gab','pyr','span'};LIM={'items':900,'parts':60000,'set':14000}
 NAMES=['box','cyl','oct','cone','spire','dome','onion','hip','gab','arch','rarch','parch','rpar','disc','pyr','span','hemi','rod','beam'];RAD={'cyl','oct','cone','spire','dome','onion','hemi'}
-SIZE={'gurdwara':(3,45,7,34),'jain':(3,45,6,30),'buddhist':(3,45,6,28),'agiary':(3,45,6,16),'synagogue':(3,45,7,24),'temple':(3,45,4,30),'mosque':(3,45,8,32),'church':(3,45,8,45),'storage_tank':(2,70,4,20),'silo':(2,40,4,20),'water_tower':(5,22,14,42),'communication_tower':(1.5,8,26,50),'helipad':(8,32,0,1),'artwork':(1,6,3,9),'fountain':(2,18,1.5,6),'pump':(6,28,4.5,8),'site':(12,48,8,85),'court':(8,50,1,5),'school':(1.5,5,8,12),'hospital':(6,12,3,7),'police':(6,12,3,6),'fire':(6,12,3,6)}   # least and most: across, height above ground
+WET={'jetty','boat'};SIZE={'jetty':(4,430,1,5),'boat':(8,22,3,9),'gurdwara':(3,45,7,34),'jain':(3,45,6,30),'buddhist':(3,45,6,28),'agiary':(3,45,6,16),'synagogue':(3,45,7,24),'temple':(3,45,4,30),'mosque':(3,45,8,32),'church':(3,45,8,45),'storage_tank':(2,70,4,20),'silo':(2,40,4,20),'water_tower':(5,22,14,42),'communication_tower':(1.5,8,26,50),'helipad':(8,32,0,1),'artwork':(1,6,3,9),'fountain':(2,18,1.5,6),'pump':(6,28,4.5,8),'site':(12,48,8,85),'court':(8,50,1,5),'school':(1.5,5,8,12),'hospital':(6,12,3,7),'police':(6,12,3,6),'fire':(6,12,3,6)}   # least and most: across, height above ground
 def outline(it):
     """where an item really stands, from its parts below 4.5 m; plus foot, top and what hangs in the air: [(outline, lower edge)]"""
     c,s=math.cos(it['a']),math.sin(it['a']);P=[];lo,hi=9e9,-9e9;air=[];y0=max([p[2]+p[5] for p in it['parts'] if p[2]<-1],default=0)+4.5
@@ -20,7 +20,7 @@ class World:
     def __init__(w,k,PACK,HAND):
         q=json.load(open(f'{PACK}{k}.json'));w.k=k;w.B=q['buildings.json'];b=q['base.json'];pt=lambda c:[(c[i]/10,c[i+1]/10) for i in range(0,len(c)-1,2)]
         WD=[13,10.5,9.5,8,6,3.6,3.6];w.lines=[(LineString(pt(r[5])),(r[7]/20 if len(r)>7 and r[7] else WD[min(r[2],6)]/2)) for r in q['roads.json'] if len(r[5])>3];w.lt=shapely.STRtree([a for a,_ in w.lines])
-        w.rail=shapely.STRtree([LineString(pt(r[2])) for r in b['rails'] if len(r[2])>3 and r[3]>=0]);w.water=shapely.STRtree([Polygon(pt(c)).buffer(0) for c in b['water'] if len(c)>5]);w.plat=shapely.STRtree([Polygon(pt(c)).buffer(0) for _,c in b.get('plat',[])])
+        w.rail=shapely.STRtree([LineString(pt(r[2])) for r in b['rails'] if len(r[2])>3 and r[3]>=0]);w.water=shapely.STRtree([Polygon(pt(c)).buffer(0) for c in b['water'] if len(c)>5]);w.trees=q['trees.json'];w.wy=b.get('waterY') or [];w.plat=shapely.STRtree([Polygon(pt(c)).buffer(0) for _,c in b.get('plat',[])])
         w.bp=[Polygon(pt(x[5])).buffer(0) if len(x[5])>5 else Point(9e6,9e6) for x in w.B];w.bt=shapely.STRtree(w.bp);g,n,m=b['grid'];w.g=g;w.T=np.array(b['terrain'],float).reshape(m,n)
         f=f'{HAND}{k}.json';h=json.load(open(f)) if os.path.exists(f) else {'g':[],'hide':[]};w.hand=[box(*x[:4]) for x in h['hide']]+[Point(x[0],x[1]).buffer(12) for x in h['g']];w.hn=shapely.STRtree(w.hand);w.yard=shapely.STRtree([LineString(pt(c)) for f in('site.json','extra.json') for _,c in q[f].get('walls',[]) if len(c)>3])
     def y(w,x,z):
@@ -38,6 +38,13 @@ def faults(w,out,src):
             a=w.bp[i].area
             if k in(2,3) and h<60:F.append((L,s,f'building {i}: tower or office of {h/10} m'))
             if h/10>max(5.6*math.sqrt(max(a,1)),13)*1.6:F.append((L,s,f'building {i}: {h/10} m high on {a:.0f} m2'))
+        t=o.get('drop') or []
+        if t:
+            if any(not isinstance(i,int) or not 0<=i<len(w.trees) for i in t) or len(set(t))<len(t):F.append((L,None,'takes away trees that do not exist'))
+            elif len(t)>.25*len(w.trees)+50:F.append((L,None,f'takes away {len(t)} of {len(w.trees)} trees'))
+            else:
+                P=shapely.points([[w.trees[i][0]/10,w.trees[i][1]/10] for i in t]);wet=len(set(w.water.query(P,'within')[0].tolist()))
+                if wet<len(t):F.append((L,None,f'takes away {len(t)-wet} trees that stand on land'))
         S=src.get(L);T=shapely.STRtree(S) if S else None
         for q,it in enumerate(o['items']):
             f=lambda t:F.append((L,q,f"{it['kind']} {it['name'][:24]!r} at {it['x']:.0f},{it['z']:.0f}: {t}"))
@@ -53,7 +60,13 @@ def faults(w,out,src):
                 if l.distance(G)<r-.4:f(f'stands {r-l.distance(G):.1f} m in a street');break
             if any(w.rail.geometries[i].distance(G)<2.2 for i in w.rail.query(G.buffer(3))):f('on the railway')
             if not it['gone'] and any(w.yard.geometries[i].intersection(G).length>.6 for i in w.yard.query(G)):f('a compound wall runs through it')
-            if any(w.water.geometries[i].intersection(G).area>.5 for i in w.water.query(G)):f('in the water')
+            wt=sum(w.water.geometries[i].intersection(G).area for i in w.water.query(G))
+            if it['kind'] not in WET:
+                if any(w.water.geometries[i].intersection(G).area>.5 for i in w.water.query(G)):f('in the water')
+            elif wt<(.98 if it['kind']=='boat' else .6)*G.area:f(f'aground: {100*wt/max(G.area,.01):.0f} % of it over water')
+            if it['kind'] in WET:
+                j=next((i for i in w.water.query(Point(it['x'],it['z'])) if w.water.geometries[i].contains(Point(it['x'],it['z']))),None);lv=(w.wy[j] if j is not None and j<len(w.wy) else 0)-y
+                if not lv-2.6<=lo<=lv-.8 or it['kind']=='jetty' and not lv+.8<=floor<=lv+2.2 and not any(lv+.8<=p[2]<=lv+1.6 for p in it['parts']):f(f'at the wrong height: water at {lv:.1f} m, foot at {lo:.1f}')
             if any(w.plat.geometries[i].intersects(G) for i in w.plat.query(G)):f('on a platform')
             if any(w.hand[i].intersects(G) for i in w.hn.query(G)):f('on a hand-made landmark')
             if min(d)<lo+.05:f(f'floats: ground falls {-min(d):.1f} m, foot reaches {-lo:.1f}')
@@ -71,12 +84,12 @@ def faults(w,out,src):
                 if b[0]<-HX or b[2]>HX or b[1]<-HZ or b[3]>HZ:f('reaches over the edge up in the air');break
                 j=next((i for i in w.bt.query(a) if i not in it['gone'] and w.bp[i].area>1 and not w.bp[i].intersects(G) and w.B[i][1]/10+w.y(w.bp[i].centroid.x,w.bp[i].centroid.y)>y+y_+.5 and w.bp[i].intersection(a).area>.3),None)
                 if j is not None:f(f'cuts through a building {y_:.0f} m up');break
-            if any(g.intersection(G).area>.3 for g in seen):f('runs into another generated thing')
-            seen.append(G)
-            if T is None or T.geometries[T.nearest(G)].distance(G)>(66 if it['kind'] in('hospital','police','fire','school') else 46):f('nothing of the sort on the map here')
+            if any(g.intersection(G).area>(12 if it['kind']==b=='jetty' else .3) for g,b in seen):f('runs into another generated thing')      # pieces of one jetty may meet
+            seen.append((G,it['kind']))
+            if T is None or T.geometries[T.nearest(G)].distance(G)>(125 if it['kind']=='boat' else 66 if it['kind'] in('hospital','police','fire','school') else 46):f('nothing of the sort on the map here')
     if parts>LIM['parts']:F.append(('*',None,f'{parts} parts, at most {LIM["parts"]}'))
     return F
-WHY={'in a street':['in a street'],'over the edge':['over the edge'],'broken number':['broken numbers'],'floating':['floats','no foot'],'too big':['odd size'],'twice':['another generated thing'],'wrong building gone':['not there'],'building that is not there':['does not exist'],'raised':['nothing can drive on'],'no shape':['without shape'],'arm over the edge':['over the edge up'],'invented':['nothing of the sort'],'wild height':['height 330'],'unknown building':['does not exist'],'left on a building':['runs into a building'],'in the water':['in the water'],'through a wall':['wall runs through']}
+WHY={'in a street':['in a street'],'over the edge':['over the edge'],'broken number':['broken numbers'],'floating':['floats','no foot'],'too big':['odd size'],'twice':['another generated thing'],'wrong building gone':['not there'],'building that is not there':['does not exist'],'raised':['nothing can drive on'],'no shape':['without shape'],'arm over the edge':['over the edge up'],'invented':['nothing of the sort'],'wild height':['height 330'],'unknown building':['does not exist'],'left on a building':['runs into a building'],'in the water':['in the water'],'tree on land felled':['stand on land'],'boat on land':['aground'],'boat under the sea':['wrong height'],'through a wall':['wall runs through']}
 def selftest(w,out,src):
     """returns the sorts of planted faults that were not found"""
     base=faults(w,out,src);L=next((l for l,o in out.items() if len(o['items'])>1),None)
@@ -84,11 +97,14 @@ def selftest(w,out,src):
     p=max((q for q in w.lines if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(q[0].interpolate(.5,normalized=True))),key=lambda q:q[0].length)[0].interpolate(.5,normalized=True);wa=next((g for g in w.water.geometries if g.area>4000 and box(-HX+99,-HZ+99,HX-99,HZ-99).contains(g.representative_point())),None)
     def M(n,fn):
         o=copy.deepcopy(out);it=o[L]['items'][0];fn(o,it);b=set(base);new=[f[2] for f in faults(w,o,src) if f not in b];return any(y in m for m in new for y in WHY[n])
+    wet=out[L]['items'][0]['kind'] in WET;land=lambda o,it:mv(*next((g.centroid.x,g.centroid.y) for g in w.bp if g.area>900))(o,it)
     def mv(x,z):return lambda o,it:it.update(x=x,z=z)
     T={'in a street':mv(p.x,p.y),'over the edge':mv(HX,0),'broken number':lambda o,it:it['parts'][0].__setitem__(2,float('nan')),'floating':lambda o,it:[p.__setitem__(2,p[2]+3) for p in it['parts']],'too big':lambda o,it:[p.__setitem__(5,p[5]*60) for p in it['parts']],
-       'twice':lambda o,it:o[L]['items'].append(copy.deepcopy(it)),'wrong building gone':lambda o,it:it['gone'].append(len(w.B)-1 if w.bp[-1].distance(Point(it['x'],it['z']))>99 else 0),'building that is not there':lambda o,it:it['gone'].append(10**7),'raised':lambda o,it:(it.update(kind='pump'),[p.__setitem__(5,p[5]+2) if p[2]<-1 else p.__setitem__(2,p[2]+2) for p in it['parts']]),'no shape':lambda o,it:it['parts'][0].__setitem__(4,0),
-       'arm over the edge':lambda o,it:it['parts'].append([0,0,30,0,.5,.5,16000,0,'#ffffff']),'invented':lambda o,it:src.__setitem__(L,[Point(9e5,9e5)]),'wild height':lambda o,it:o[L]['set'].__setitem__('0',[1,3300]),'unknown building':lambda o,it:o[L]['set'].__setitem__(str(10**7),[1,100]),'left on a building':lambda o,it:mv(*next((g.centroid.x,g.centroid.y) for g in w.bp if g.area>900))(o,it)}
-    if wa is not None:T['in the water']=mv(*wa.representative_point().coords[0])
+       'twice':lambda o,it:o[L]['items'].append(copy.deepcopy(it)),'wrong building gone':lambda o,it:it['gone'].append(len(w.B)-1 if w.bp[-1].distance(Point(it['x'],it['z']))>99 else 0),'building that is not there':lambda o,it:it['gone'].append(10**7),'raised':lambda o,it:(it.update(kind='pump'),[p.__setitem__(5,p[5]+2) if p[2]<-1 else p.__setitem__(2,p[2]+2) for p in it['parts']]),'boat on land':lambda o,it:(it.update(kind='boat'),land(o,it) if wet else 0),'boat under the sea':lambda o,it:(it.update(kind='boat'),[p.__setitem__(2,p[2]-90) for p in it['parts']]),'no shape':lambda o,it:it['parts'][0].__setitem__(4,0),
+       'arm over the edge':lambda o,it:it['parts'].append([0,0,30,0,.5,.5,16000,0,'#ffffff']),'invented':lambda o,it:src.__setitem__(L,[Point(9e5,9e5)]),'wild height':lambda o,it:o[L]['set'].__setitem__('0',[1,3300]),'unknown building':lambda o,it:o[L]['set'].__setitem__(str(10**7),[1,100]),'left on a building':land}
+    dry=next((i for i,v in enumerate(w.trees) if not len(w.water.query(Point(v[0]/10,v[1]/10).buffer(3)))),None)
+    if dry is not None:T['tree on land felled']=lambda o,it:o['shore'].setdefault('drop',[]).append(dry)
+    if wa is not None and not wet:T['in the water']=mv(*wa.representative_point().coords[0])
     ya=next((g for g in w.yard.geometries if g.length>12 and max(abs(g.centroid.x)-HX,abs(g.centroid.y)-HZ)<-40),None)
     if ya is not None:T['through a wall']=lambda o,it:(it.update(gone=[]),mv(*ya.interpolate(.5,normalized=True).coords[0])(o,it))
     miss=[];keep=src[L]

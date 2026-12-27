@@ -6,6 +6,8 @@ for f in sorted(os.listdir(H+'base')):
     if os.path.exists(g):
         for o in json.load(open(g)).values():
             for i,(k,h) in o['set'].items():q['buildings.json'][int(i)][:2]=[k,h];n+=1
+        gone={i for o in json.load(open(g)).values() for i in o.get('drop',())}
+        if gone:q['trees.json']=[v for i,v in enumerate(q['trees.json']) if i not in gone];cl+=len(gone)
         # (a yard item is a whole set, up to 10 m from its point)
         # nothing of the map grows through a generated thing: trees, scrub and yard items under it go
         C={}

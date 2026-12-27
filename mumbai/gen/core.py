@@ -49,10 +49,10 @@ class Area:
             a=shapely.intersection(s.bg[i],g).area;u=a/(s.ba[i]+g.area-a+1e-9)
             if u>o:b,o=int(i),u
         return b
-    def why(s,g,gone=(),slope=6):
+    def why(s,g,gone=(),slope=6,wet=False):
         """what stands in the way of a thing with outline g; None if it is free"""
         if g.bounds[0]<-HX+4 or g.bounds[2]>HX-4 or g.bounds[1]<-HZ+4 or g.bounds[3]>HZ-4:return 'over the edge of the area'
-        for t,n in((s.rt,'street'),(s.rails,'railway'),(s.pl,'platform'),(s.wt,'water'),(s.ht,'hand-made landmark'),(s.wl if not gone else None,'compound wall')):
+        for t,n in((s.rt,'street'),(s.rails,'railway'),(s.pl,'platform'),(None if wet else s.wt,'water'),(s.ht,'hand-made landmark'),(s.wl if not gone else None,'compound wall')):
             if t is None:continue
             if len(t.query(g,'intersects')):return n
         for i in s.bt.query(g,'intersects'):

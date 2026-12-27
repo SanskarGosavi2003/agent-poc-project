@@ -5,11 +5,13 @@ The city in layers, each built by its own generator from the open map (Overture/
 | File | What it does |
 |---|---|
 | `layers/use.py` | what a building really is (home, institution, office, shed, worship) and its mapped height |
-| `layers/faith.py` | temples, mosques, churches |
+| `layers/faith.py` | temples, mosques, churches, gurdwaras, Jain and Buddhist temples, fire temples, synagogues |
 | `layers/works.py` | storage tanks, water towers, masts, helipads, statues, fountains |
 | `layers/pumps.py` | petrol stations |
 | `layers/sites.py` | building sites: frames going up, tower cranes |
 | `layers/civic.py` | hospitals, schools, police and fire stations |
+| `layers/harbour.py` | jetties on their mapped line; boats lying at them (how many is a guess, like parked cars) |
+| `layers/shore.py` | takes away trees standing in the sea |
 | `layers/courts.py` | tennis, badminton, basketball and other courts |
 | `run.py` | runs what is out of date, twice each, keeps what the checks accept |
 | `check.py` | the checks, and a self-test that plants faults and demands that each is found |
