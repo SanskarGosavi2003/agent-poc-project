@@ -15,6 +15,7 @@ for src,name in((H+'/index.html','malad.html'),(C+'/city.html','city.html')):
     t=panel.apply(hide.apply(t))
     open(O+'/'+name,'w').write(t);A+=t
 open(O+'/index.html','w').write(open(H+'/src/shell.html').read().replace('@@ALT@@',repr(os.environ.get('ALT','https://b.mumbai3d.pages.dev'))))
+shutil.copy(H+'/src/fly.js',O);subprocess.run([sys.executable,H+'/../mumbai/src/fly.py',O],check=True)   # the flight shown while the city is built
 seen=set()
 def take(p):
     p=os.path.normpath(p)
