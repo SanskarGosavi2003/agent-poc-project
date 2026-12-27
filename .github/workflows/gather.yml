@@ -1,15 +1,15 @@
-# Once a week: what the open world knows about how the places look (mumbai/gen/gather.py) -> branch site-data, folder f. If that changed, the generators run.
+# Every day: what the open world knows about how the places look (mumbai/gen/gather.py) -> branch site-data, folder f.
 # Street photos need the secret MAPILLARY_TOKEN (a free client token); without it the rest is gathered and the known street photos stay.
 name: Gather
 on:
-  schedule: [{ cron: '41 17 * * 6' }]
+  schedule: [{ cron: '41 17 * * *' }]
   workflow_dispatch: {}
 permissions: { contents: write, actions: write }
-concurrency: { group: grow, cancel-in-progress: false }
+concurrency: { group: gather, cancel-in-progress: false }
 jobs:
   gather:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env: { MAPILLARY_TOKEN: '${{ secrets.MAPILLARY_TOKEN }}' }
     steps:
       - uses: actions/checkout@v6
@@ -20,14 +20,16 @@ jobs:
         run: |
           python3 -m pip install -q --break-system-packages numpy shapely pyarrow pyproj
           mkdir -p site-data/f mumbai/work/base mumbai/work/gen mumbai/work/facts; cp site-data/s/*.json mumbai/work/base/; cp site-data/g/*_*.json mumbai/work/gen/
-          [ -f site-data/f/photos.gz ] && gzip -dc site-data/f/photos.gz > mumbai/work/facts/photos.raw.json
-          python3 mumbai/gen/gather.py wikidata osm panoramax; python3 mumbai/gen/gather.py commons
+          for z in site-data/f/raw/*.gz; do [ -f "$z" ] && gzip -dc "$z" > mumbai/work/facts/$(basename "$z" .gz); done; true
+          python3 mumbai/gen/gather.py wikidata osm panoramax
           if [ -n "$MAPILLARY_TOKEN" ]; then python3 mumbai/gen/gather.py photos objects; else echo "::warning::no MAPILLARY_TOKEN: street photos not renewed"; fi
+          timeout 2400 python3 mumbai/gen/gather.py commons || echo "::warning::Wikimedia Commons not renewed"
           python3 mumbai/gen/gather.py match; cat mumbai/work/facts/FACTS.md >> "$GITHUB_STEP_SUMMARY"
       - name: Keep it
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          cp mumbai/work/facts/*_*.json mumbai/work/facts/FACTS.md site-data/f/; [ -z "$MAPILLARY_TOKEN" ] || gzip -9nc mumbai/work/facts/photos.raw.json > site-data/f/photos.gz
+          mkdir -p site-data/f/raw; for k in $(ls mumbai/work/base); do cp mumbai/work/facts/$k site-data/f/; done; cp mumbai/work/facts/FACTS.md site-data/f/
+          for r in mumbai/work/facts/*.raw.json; do gzip -9nc "$r" > site-data/f/raw/$(basename "$r").gz; done; du -sh site-data/f
           cd site-data; git add -A f; if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Facts about how the places look"
-          git push -q origin HEAD:site-data
+          git pull -q --rebase origin site-data; git push -q origin HEAD:site-data

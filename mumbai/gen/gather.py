@@ -54,7 +54,7 @@ def commons():
     def one(b):
         x,y=(b[0]+b[2])/2,(b[1]+b[3])/2;r=math.ceil(math.hypot((b[2]-b[0])*105250,(b[3]-b[1])*110660)/2)
         d=get('https://commons.wikimedia.org/w/api.php?action=query&list=geosearch&gsnamespace=6&gslimit=500&format=json&gscoord=%.6f|%.6f&gsradius=%d'%(y,x,max(10,r)))['query']['geosearch'];return [[q['pageid'],q['lon'],q['lat'],q['title']] for q in d],len(d)>=500
-    crawl('commons',tiles(.01),one,2)
+    crawl('commons',tiles(.01),lambda b:(time.sleep(1.2),one(b))[1],1)          # one at a time: Wikimedia turns fast callers away
 def wikidata():
     a=list(boxes());b=(min(q[0] for q in a),min(q[1] for q in a),max(q[2] for q in a),max(q[3] for q in a))
     q='SELECT ?p ?pLabel ?l ?img ?cat ?y ?h ?fl WHERE { SERVICE wikibase:box { ?p wdt:P625 ?l . bd:serviceParam wikibase:cornerSouthWest "Point(%f %f)"^^geo:wktLiteral . bd:serviceParam wikibase:cornerNorthEast "Point(%f %f)"^^geo:wktLiteral . } OPTIONAL{?p wdt:P18 ?img} OPTIONAL{?p wdt:P373 ?cat} OPTIONAL{?p wdt:P571 ?y} OPTIONAL{?p wdt:P2048 ?h} OPTIONAL{?p wdt:P1101 ?fl} SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mr,hi". } }'%b

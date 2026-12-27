@@ -48,4 +48,4 @@ jobs:
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           C=$(git diff --cached --name-only -- 'g/*_*.json' | wc -l)
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Generated layers: $C areas"
-          git push -q origin HEAD:site-data; [ "$C" = 0 ] || gh workflow run publish.yml --ref main -R "$GITHUB_REPOSITORY"
+          git pull -q --rebase origin site-data; git push -q origin HEAD:site-data; [ "$C" = 0 ] || gh workflow run publish.yml --ref main -R "$GITHUB_REPOSITORY"
