@@ -52,6 +52,9 @@ def apply(t):
     g("o=T[T.length-1];if(o){const g=d+o.s","o=T[T.length-1];if(o&&!(c.w>9&&o.w>9)){const g=d+o.s")
     # a bus or truck where only small lanes go on takes one of them, instead of standing in the way for ever
     g("O=nodes[e.b].out.filter(x=>x!==e.op&&(c.t!=3&&!BIGV.has(c.V.k)||x.k<4));if(!O.length)","O=nodes[e.b].out.filter(x=>x!==e.op&&(c.t!=3&&!BIGV.has(c.V.k)||x.k<4));if(!O.length)O.push(...nodes[e.b].out.filter(x=>x!==e.op&&x.k<6));if(!O.length)")
+    # lane lines of the concrete main roads: they were there at a fifth of their strength
+    g("paint*MAJ)","paint*max(MAJ,step(.1,MAJ)*.85))")
+    g("g.fillStyle='#b4b3ae';for(const q of[1,2])g.fillRect(w*q/3-.9,0,1.8,h*.26);g.globalAlpha=.6;","g.fillStyle='#dedcd2';for(const q of[1,2])g.fillRect(w*q/3-2.2,0,4.4,h*.4);g.globalAlpha=.85;")
     g("PK.length=0;PK.push(...h);","PK.length=0;for(const p of h)PK.push(p);")   # over 100000 in the largest areas: too many to spread
     # the traffic round the car goes along into the next area
     g("hour,car:pc.car,col:pc.col,","hour,cars:giveCars(o[0]*2*PX,o[1]*2*PZ),car:pc.car,col:pc.col,")
