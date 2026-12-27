@@ -1,5 +1,5 @@
 # host.py: gathers the page for hosting on any static host (Cloudflare Pages, etc.) into malad/site: the files the page loads, its own copy of three.js, caching rules.
-import os,re,shutil
+import os,re,shutil,sys
 H=os.path.dirname(os.path.abspath(__file__))+'/..';O=H+'/site';T=H+'/work/node_modules/three'
 shutil.rmtree(O,ignore_errors=True);os.makedirs(O+'/three')
 for f in os.listdir(H):
@@ -7,11 +7,13 @@ for f in os.listdir(H):
 C=H+'/../mumbai/work/page';os.makedirs(O+'/s')
 for f in os.listdir(C+'/s'):
     if re.fullmatch(r'-?\d+_-?\d+\.json',f):shutil.copy(f'{C}/s/{f}',O+'/s')
+sys.path.insert(0,H+'/src');import hide
 A=''
 for src,name in((H+'/index.html','malad.html'),(C+'/city.html','city.html')):
     t=open(src).read();a=re.search(r'<script type="importmap">.*?</script>',t)[0]
     t=t.replace(a,'<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>')
     t=t.replace('It needs WebGL and access to cdn.jsdelivr.net.','It needs WebGL.').replace('<title>Malad in 3D</title>','<title>Mumbai in 3D</title>');assert 'cdn.jsdelivr' not in t
+    t=hide.apply(t)
     open(O+'/'+name,'w').write(t);A+=t
 open(O+'/index.html','w').write(open(H+'/src/shell.html').read().replace('@@ALT@@',repr(os.environ.get('ALT','https://b.mumbai3d.pages.dev'))))
 seen=set()
