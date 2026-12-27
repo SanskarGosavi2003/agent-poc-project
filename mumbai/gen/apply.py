@@ -30,6 +30,10 @@ for f in sorted(os.listdir(H+'base')):
                 w=q['buildings.json'][int(i)]
                 while len(w)<8:w.append(0)
                 w[8:]=[[min(255,max(1,round((a-2)*40))),min(255,max(1,round((b-1.4)*40))) if b else 0,round(c*200),round(d*500)]]
+    if os.path.exists(g):          # lamps and poles from photos
+        for o in json.load(open(g)).values():
+            if o.get('lamps'):q['base.json']['lamps']=[[round(a*10),round(b*10),round(c*100),d,round(e*10)] for a,b,c,d,e in o['lamps']]
+            for x,z,h in o.get('posts',()):q['match.json']['x']+=[['box',x,z,-.6,.2,h+.6,.2,0,'#8d8a82'],['box',x,z,h-.9,1.5,.1,.1,int(x*7)%180,'#6f6c66']]
     if os.path.exists(g):          # steps and entrances; a tree standing in one goes
         D={}
         for o in json.load(open(g)).values():

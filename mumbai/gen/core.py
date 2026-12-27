@@ -18,6 +18,13 @@ class Raw:
         for f,c in COL.items():
             t=pq.read_table(RAW+f+'.parquet',columns=c);g=shapely.from_wkb(t.column('geometry').to_numpy(zero_copy_only=False))
             g=shapely.transform(g,lambda a:np.column_stack([(q:=P(a[:,0],a[:,1]))[0]-CX,CY-q[1]]));d={n:t.column(n).to_pylist() for n in c if n!='geometry'};d['g']=g;q=shapely.centroid(g);d['x'],d['z']=shapely.get_x(q),shapely.get_y(q);s.t[f]=d
+        f=os.environ.get('FACTS',H+'/../work/facts/')+'objects.raw.json';s.ob=[]          # things seen in street photos; without the file the layers that need them keep their last good version
+        if os.path.exists(f):
+            r=[q for q in json.load(open(f))['rows'] if 'light' in q[3] or 'pole' in q[3]]
+            if r:x,z=P(np.array([q[1] for q in r]),np.array([q[2] for q in r]));s.ob=sorted((q[3],round(float(a-CX),1),round(float(CY-b),1),q[0]) for q,a,b in zip(r,x,z))
+    def objects(s,k):
+        """[(kind, x, z, number)] seen in street photos in area k"""
+        ox,oz=mid(k);return [(n,round(x-ox,1),round(z-oz,1),i) for n,x,z,i in s.ob if abs(x-ox)<=HX and abs(z-oz)<=HZ]
     def cut(s,f,k):
         """things whose middle lies in area k, moved into its metres"""
         d=s.t[f];ox,oz=mid(k);i=np.nonzero((abs(d['x']-ox)<=HX)&(abs(d['z']-oz)<=HZ))[0]
@@ -41,7 +48,7 @@ class Area:
     def __init__(s,k,raw):
         s.k,s.raw=k,raw;q=json.load(open(f'{S}{k}.json'));s.B=q['buildings.json'];b=q['base.json'];s.base=b
         s.bg=np.array([poly(w[5]) for w in s.B],object);s.ba=shapely.area(s.bg);s.bt=shapely.STRtree(s.bg)
-        s.rd=[(shapely.LineString(np.array(r[5],float).reshape(-1,2)/10),(r[7] if len(r)>7 and r[7] else WD[r[2]]*10)/20,r[2]) for r in q['roads.json'] if len(r[5])>3];s.rg=[a.buffer(w) for a,w,_ in s.rd];s.rt=shapely.STRtree(s.rg)
+        s.rd=[(shapely.LineString(np.array(r[5],float).reshape(-1,2)/10),(r[7] if len(r)>7 and r[7] else WD[r[2]]*10)/20,r[2]) for r in q['roads.json'] if len(r[5])>3];s.up=[bool(r[6]) for r in q['roads.json'] if len(r[5])>3];s.rg=[a.buffer(w) for a,w,_ in s.rd];s.rt=shapely.STRtree(s.rg)
         s.rails=shapely.STRtree([shapely.LineString(np.array(r[2],float).reshape(-1,2)/10).buffer(2.6) for r in b['rails'] if len(r[2])>3 and not r[3]<0])
         s.wt=shapely.STRtree([poly(w) for w in b['water'] if len(w)>5]);s.pl=shapely.STRtree([poly(c) for _,c in b.get('plat',[])])
         s.sg=[(p[4][0]/10,p[4][1]/10,p[4][3]/10) for p in q['places.json'] if len(p)>4 and isinstance(p[4],list)]+[(p[1]/10,p[2]/10,p[4]/10) for p in q['extra.json']['names']];s.st=shapely.STRtree(shapely.points([v[:2] for v in s.sg])) if s.sg else None          # name boards on fronts

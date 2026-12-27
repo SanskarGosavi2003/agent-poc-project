@@ -100,6 +100,37 @@ def foottest(w,P):
     if s is not None and p['t']=='door':go('before a name board','name board',lambda o,b:(to(s.centroid.x,s.centroid.y)(o,b),o.__setitem__('i',min(range(len(w.bp)),key=lambda i:w.bp[i].distance(s.centroid)))))
     if not any('another step' in f[2] for f in footed(w,'feet',[p,copy.deepcopy(p)])):miss.append('step twice')
     return miss
+def posted(w,L,o,seen):
+    """lamps and poles, judged one by one: [(layer, 'p'+number, what)]; seen: where photos show one"""
+    F=[];P=[(v[0],v[1],'lamp',v) for v in o.get('lamps') or []]+[(v[0],v[1],'pole',v) for v in o.get('posts') or []]
+    if not P:return F
+    T=shapely.STRtree([Point(*q) for q in seen]) if len(seen) else None;at=[]
+    for q,(x,z,n,v) in enumerate(P):
+        f=lambda t:F.append((L,f'p{q}',f'{n} at {x:.0f},{z:.0f}: {t}'))
+        if not all(isinstance(a,(int,float)) and math.isfinite(a) for a in v) or len(v)!=(5 if n=='lamp' else 3) or n=='pole' and not 5<=v[2]<=12:f('broken numbers');at.append(Point(9e6+q*99,9e6));continue
+        p=Point(x,z);at.append(p)
+        if abs(x)>HX or abs(z)>HZ:f('over the edge');continue
+        N=[w.lines[i] for i in w.lt.query(p.buffer(20))]
+        if any(l.distance(p)<r+.1 for l,r in N):f('stands in a street')
+        elif not any(l.distance(p)<r+1.6 for l,r in N):f('not at the edge of any street')
+        if n=='lamp':
+            A=[l.interpolate(l.project(p)) for l,r in N if abs(r-v[4]/2)<.06 and l.distance(p)<r+1.6]          # the street it says it lights
+            if not any(-math.sin(v[2])*(a.x-x)-math.cos(v[2])*(a.y-z)>.7*a.distance(p) for a in A):f('its arm points away from the street')
+        if any(w.bp[i].contains(p) for i in w.bt.query(p)):f('stands in a building')
+        if len(w.water.query(p,'intersects')) or len(w.plat.query(p,'intersects')) or any(w.hand[i].intersects(p) for i in w.hn.query(p)) or any(w.rail.geometries[i].distance(p)<2.2 for i in w.rail.query(p.buffer(3))):f('in water, on rails, a platform or a landmark')
+        if T is None or T.geometries[T.nearest(p)].distance(p)>34:f('no photo shows one here')
+    a,b=shapely.STRtree(at).query(at,'dwithin',5)
+    for i in sorted({max(i,j) for i,j in zip(a.tolist(),b.tolist()) if i!=j}):F.append((L,f'p{i}',f'{P[i][2]} at {P[i][0]:.0f},{P[i][1]:.0f}: two in one spot'))
+    return F
+def posttest(w,o,seen):
+    """planted faults for the lamps: the sorts that were not found"""
+    if not o.get('lamps'):return []
+    v=next((v for v in o['lamps'] if not any(l.distance(Point(*v[:2]))<14 and r!=v[4]/2 for l,r in w.lines)),o['lamps'][0]);miss=[];big=max((g for g in w.bp if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(g)),key=lambda g:g.area).representative_point();l=min((l for l,_ in w.lines),key=lambda l:l.distance(Point(*v[:2])));m=l.interpolate(l.project(Point(*v[:2])))
+    for n,say,u in(('in a street','in a street',[m.x,m.y,*v[2:]]),('in a building','in a building',[big.x,big.y,*v[2:]]),('turned round','points away',[v[0],v[1],v[2]+math.pi,*v[3:]]),('broken','broken',[float('nan'),*v[1:]]),('over the edge','over the edge',[HX+9,*v[1:]])):
+        if not any(say in f[2] for f in posted(w,'lamps',{'lamps':[u]},seen)):miss.append('lamp '+n)
+    if not any('no photo' in f[2] for f in posted(w,'lamps',{'lamps':[v]},[(9e5,9e5)])):miss.append('lamp invented')
+    if not any('one spot' in f[2] for f in posted(w,'lamps',{'lamps':[v,v]},seen)):miss.append('lamp twice')
+    return miss
 def walled(w,L,W,S,seen):
     """compound walls: [(layer, 'w'+number, what)]"""
     F=[];T=shapely.STRtree(S);ok=[];things=shapely.STRtree([g for g,_ in seen]);tot=0
@@ -197,13 +228,14 @@ def faults(w,out,src):
     for L,o in out.items():F+=[(L,f'l{i}',f'front of building {i}: {t}') for i,t in looks(o.get('look') or {},w.B).items()]
     for L,o in out.items():F+=walled(w,L,o.get('walls') or [],src.get(L) or [],seen)
     for L,o in out.items():
+        if o.get('lamps') or o.get('posts'):F+=posted(w,L,o,src.get('objects') or [])
         if o.get('feet'):F+=footed(w,L,o['feet'],[g for g,_ in seen],[q for v in out.values() for q in v.get('walls') or []])
     if parts>LIM['parts']:F.append(('*',None,f'{parts} parts, at most {LIM["parts"]}'))
     return F
 WHY={'in a street':['in a street'],'over the edge':['over the edge'],'broken number':['broken numbers'],'floating':['floats','no foot'],'too big':['odd size'],'twice':['another generated thing'],'wrong building gone':['not there'],'building that is not there':['does not exist'],'raised':['nothing can drive on'],'on stilts':['than the ground needs'],'no shape':['without shape'],'arm over the edge':['over the edge up'],'invented':['nothing of the sort'],'wild height':['height 330'],'unknown building':['does not exist'],'left on a building':['runs into a building'],'in the water':['in the water'],'tree on land felled':['stand on land'],'boat on land':['aground'],'boat under the sea':['wrong height'],'through a wall':['wall runs through']}
 def selftest(w,out,src):
     """returns the sorts of planted faults that were not found"""
-    P=out.get('feet',{}).get('feet') or [];more=foottest(w,P);out={L:o for L,o in out.items() if L!='feet'}
+    P=out.get('feet',{}).get('feet') or [];more=foottest(w,P)+posttest(w,out.get('lamps',{}),src.get('objects') or []);out={L:o for L,o in out.items() if L not in('feet','lamps')}
     base=faults(w,out,src);L=next((l for l,o in out.items() if len(o['items'])>1),None)
     if L is None:return more or None
     p=max((q for q in w.lines if box(-HX+99,-HZ+99,HX-99,HZ-99).contains(q[0].interpolate(.5,normalized=True))),key=lambda q:q[0].length)[0].interpolate(.5,normalized=True);wa=next((g for g in w.water.geometries if g.area>4000 and box(-HX+99,-HZ+99,HX-99,HZ-99).contains(g.representative_point())),None)

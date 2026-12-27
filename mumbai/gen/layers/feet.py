@@ -3,6 +3,7 @@ Nothing says where these really are: position and size are worked out from the o
 fix() is the builder's half of the correction loop: run.py hands it the validator's words, it makes the piece smaller, and gives up after three tries."""
 import math,numpy as np,shapely
 from core import h01,HX,HZ
+BUDGET=15500          # the check allows 16000 in one area
 ST=['#8f887c','#9a9285','#7f7a70','#a39a8a','#86827a'];DR=['#4a2f22','#3a3f44','#5a3d28','#2f3b40','#6a4a30'];CP=['#d8d2c4','#cfc8b8','#c2bdb2','#e0dace','#b8b0a2']
 def boxes(p):
     """[x,z,y over the ground there,w,h,d,degrees,colour] as the page takes them"""
@@ -46,7 +47,7 @@ def make(A):
                 for a in range(k):
                     p=m+u*(a-(k-1)/2)*w;h=[A.ter(*(p+u*x+q*y)) for x in(-w/2,w/2) for y in(0,d)];up=max(h)-A.ter(*p)+.12+.2*t
                     if up+A.ter(*p)-min(h)>.95:no('too steep for a step');continue
-                    out.append({'i':i,'t':'shop','x':p[0],'z':p[1],'dx':u[0],'dz':u[1],'w':w-.06,'d':d,'up':up,'h':b[1]/10,'c':ST[int(t*5)]})
+                    out.append({'i':i,'t':'shop','x':p[0],'z':p[1],'dx':u[0],'dz':u[1],'w':w-.06,'d':d,'up':up,'h':b[1]/10,'c':ST[int(t*5)],'r':A.rd[int(A.rt.query_nearest(shapely.Point(*m))[0])][2]})
         if flat:
             def far(o):          # the way in: from the gate if one is near, else from the street; not through a shop
                 y=9e9
@@ -71,7 +72,11 @@ def make(A):
                 if up+A.ter(*m)-min(h)>1.3:continue
                 out.append({'i':i,'t':'door','x':m[0],'z':m[1],'dx':u[0],'dz':u[1],'w':w,'d':d,'up':up,'h':b[1]/10,'c':[ST[int(t*5)],DR[int(h01(i,'c')*5)],CP[int(h01(i,'p')*5)]]});done=True;break
             if not done:no('no room for an entrance')
+    shops=[q for q,p in enumerate(out) if p['t']=='shop'];over=len(out)-BUDGET
+    if over>0:          # too much for one area: the steps on the smallest lanes go first
+        gone=set(sorted(shops,key=lambda q:(-out[q]['r'],out[q]['w'],q))[:over]);out=[p for q,p in enumerate(out) if q not in gone];skip['over the budget of the area']=len(gone)
     for p in out:
+        p.pop('r',None)
         for a in('x','z','dx','dz','w','d','up'):p[a]=round(float(p[a]),4)
         p['b']=boxes(p)
     return {'set':{},'items':[],'skip':skip,'src':n,'feet':out}
