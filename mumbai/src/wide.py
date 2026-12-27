@@ -1,5 +1,5 @@
 """wide.py: the page side of margin.py. HX, HZ: how far this area is loaded (its own ground and a strip of the neighbours); PX, PZ: half the spacing of the areas, where one ends and the next begins. The change to the next area comes just past the border, inside the strip both have."""
-import re
+import re,os
 from margin import PX,PZ,HX,HZ
 def apply(t):
     def g(a,b,n=1):
@@ -66,6 +66,18 @@ for(const r of RD){const[a,b,k,one,name,co,lf]=r,n=co.length/2,p=[];""")
     # stalls only where somebody lives nearby; no grass on the water
     g("if(bad||TG(X,Z)||","if(bad||![-1,0,1].some(u=>[-1,0,1].some(v=>bg.get(floor(X/40)+u+','+(floor(Z/40)+v))))||TG(X,Z)||")
     g("if(s<.08||inCut(x,z)||","if(s<.08||inCut(x,z)||inWater(x,z)||")
+    # the grass looked its ground up on the map without the border strips: everything 520 m off
+    g("floor((z+2056)/4)))*w+min(w-1,max(0,floor((x+3866)/4)))",f"floor((z+{HZ})/4)))*w+min(w-1,max(0,floor((x+{HX})/4)))")
+    # beaches from their outlines on OpenStreetMap: open sand, no scrub, fences or rubble. Kept in the spare channel of the ground classes
+    g("return t})();\nconst SEAP=","return t})();\nconst BMK=(()=>{const c=document.createElement('canvas'),w=c.width=landI.width,h=c.height=landI.height,g=c.getContext('2d',{willReadFrequently:true}),k=w/(2*HX);g.fillStyle='#fff';let n=0;for(const p of BEACH){g.beginPath();let on=0;for(let i=0;i<p.length;i+=2){const x=p[i]-SQ[0]*2*PX,z=p[i+1]+SQ[1]*2*PZ;if(abs(x)<HX+200&&abs(z)<HZ+200)on=1;g.lineTo((x+HX)*k,(z+HZ)*k)}if(on){g.closePath();g.strokeStyle='#f00';g.lineWidth=110*k;g.lineJoin='round';g.stroke();n++}}for(const p of BEACH){g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo((p[i]-SQ[0]*2*PX+HX)*k,(p[i+1]+SQ[1]*2*PZ+HZ)*k);g.fill()}const o=n?g.getImageData(0,0,w,h).data:null;if(o){const d=landT.image.data;for(let i=0;i<w*h;i++)if(o[i*4+3]>127){if(o[i*4+1]>127)d[i*4]=d[i*4+1]=d[i*4+2]=d[i*4+3]=0;else d[i*4+3]=140}landT.needsUpdate=true}return(x,z)=>!!o&&o[(min(h-1,max(0,floor((z+HZ)*k)))*w+min(w-1,max(0,floor((x+HX)*k))))*4+1]>127})();\nconst SEAP=")
+    t=t.replace("const BMK=","const BEACH="+open(os.path.dirname(os.path.abspath(__file__))+'/beach.json').read()+";const BMK=",1)
+    g("if(FLT.length){for(let i=TR.length-1;","for(const k of['plants','items','plots'])if(LAND[k])LAND[k]=LAND[k].filter(p=>{const c=k=='plots'?p.find(Array.isArray)??p:k=='items'?[p[1],p[2]]:p;for(let i=0;i<(k=='plots'?c.length:2);i+=2)for(const u of[-30,0,30])for(const v of[-30,0,30])if(BMK(c[i]/10+u,c[i+1]/10+v))return false;return true});if(FLT.length){for(let i=TR.length-1;")
+    g("if(!k||false","if(!k||BMK(X,Z)||false")
+    g("float dk=texture2D(pvd,","float bc=smoothstep(.62,.85,1.-texture2D(lnd,(wp.xz+vec2(4386.,2576.))/vec2(8772.,5152.)).a);bc=max(bc,smoothstep(.15,.4,1.-texture2D(lnd,(wp.xz+vec2(4386.,2576.))/vec2(8772.,5152.)).a)*smoothstep(2.9,2.,wp.y));float dk=texture2D(pvd,")
+    g("mix(a,gr,gm),op)*.82;}'","mix(a,gr,gm),op)*.82;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.325,.225)*(.8+.35*n2+.12*nz)*mix(.62,1.,smoothstep(.5,1.7,wp.y+.5*nz)),bc);}'")
+    # the ground between houses is concrete and paving in Mumbai, not sand
+    g("a0=a0/(dot(b,vec3(.33))+.02)*vec3(.27,.262,.245);","a0=mix(vec3(dot(a0,vec3(.33,.5,.17))),a0,.3)/(dot(b,vec3(.33))+.02)*vec3(.205,.203,.197);")
+    g("float pv=max(dk,smoothstep(.72,.5,fbm(wp.xz*.035+7.))*(1.-smoothstep(.15,.6,op)));","float pv=max(dk,mix(.55,1.,smoothstep(.74,.5,fbm(wp.xz*.035+7.)))*(1.-smoothstep(.15,.6,op)));")
     g("ribbon(k<4?DARK(r)?qMaj:qMaB:","ribbon(k<4?r.w<9?DARK(r)?qMj2:qMb2:DARK(r)?qMaj:qMaB:")
     g("const qMaj=new Quads,","const qMj2=new Quads,qMb2=new Quads,qMaj=new Quads,")
     g("n=one?(k<3?3:k<4?2:1)","n=one?(k<3?w<5.6?1:w<9?2:3:k<4?w<5.6?1:2:1)")
