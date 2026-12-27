@@ -1,11 +1,12 @@
 # Lets the generators (mumbai/gen) build the city on by themselves: every night, and whenever a generator changes.
 # newest open map -> every layer that is out of date -> checks -> real browser -> branch site-data -> Publish (which checks the whole city once more)
 name: Grow
+# PAUSED at the user's word on 27 Dec 2026: runs only when started by hand. To resume, put these lines back under "on:"
+#    schedule: [{ cron: '23 20 * * *' }]
+#    push:
+#      branches: [main]
+#      paths: ['mumbai/gen/**', 'mumbai/src/lm/**']
 on:
-  schedule: [{ cron: '23 20 * * *' }]
-  push:
-    branches: [main]
-    paths: ['mumbai/gen/**', 'mumbai/src/lm/**']
   workflow_dispatch:
     inputs: { force: { description: 'build everything again', type: boolean, default: false } }
 permissions: { contents: write, actions: write }
