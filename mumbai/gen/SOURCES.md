@@ -12,6 +12,8 @@ The approved list. A fetcher may use nothing that is not on it. Checked live on 
 | Mapillary photos | wall colour where a wall is really seen | CC BY-SA 4.0 | positions fetched: `gather.py photos` |
 | Mapillary map features | lights, poles, signs, banners, benches, bins | CC BY-SA 4.0 | `gather.py objects` |
 | Panoramax | a few hundred street photos | per photo, mostly CC BY-SA 4.0 | fetched: `gather.py panoramax` |
+| KartaView | street photos | CC BY-SA 4.0 | none at 27 points across the city (27 Dec 2026) |
+| Flickr, open licences only | photos with a position | per photo | needs its own key; not counted |
 | Wikidata | names, years, heights, pictures | CC0 | fetched: `gather.py wikidata` |
 | Wikimedia Commons | photos of known places | per file | limits fast callers: must go slowly |
 | OpenAerialMap | one drone picture, Lokhandwala Lake, 5 cm | CC BY 4.0 | to add |
